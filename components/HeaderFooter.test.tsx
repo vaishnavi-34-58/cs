@@ -70,7 +70,7 @@ describe("Footer", () => {
     render(<Footer />);
     expect(screen.getByAltText("Coral Swift Technologies")).toHaveAttribute(
       "src",
-      "/logo-white.png"
+      "/logo.png"
     );
     expect(
       screen.getByRole("heading", { name: "Solutions" })

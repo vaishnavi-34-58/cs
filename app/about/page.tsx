@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Globe, ShieldCheck } from "lucide-react";
 import { AboutPrinciplesCards } from "@/components/about/AboutPrinciplesCards";
 import { FlipDimensionCards } from "@/components/about/FlipDimensionCards";
-import { ServicesMetricRow } from "@/components/services/ServicesMetricRow";
+import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBorderDeliveryCorridor";
 import { Cta } from "@/components/ui";
 import { IMAGES } from "@/lib/images";
 
@@ -19,33 +17,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
-const ABOUT_METRICS = [
-  {
-    value: "13",
-    label:
-      "Delivery disciplines spanning enterprise IT engineering and specialized operational workflows.",
-    accent: "orange" as const,
-  },
-  {
-    value: "06",
-    label:
-      "Documented delivery stages with mandatory verification gates from initial scoping to continuous QA.",
-    accent: "magenta" as const,
-  },
-  {
-    value: "03",
-    label:
-      "Structured qualification pathways tailored for executive integration, direct allocation, and vendor scopes.",
-    accent: "orange" as const,
-  },
-  {
-    value: "02",
-    label:
-      "Connected international corridors linking enterprise project demand with vetted delivery organizations.",
-    accent: "magenta" as const,
-  },
-] as const;
 
 export default function AboutPage() {
   return (
@@ -104,81 +75,81 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Company Highlights / Factual Metrics Row */}
-      <div id="highlights" className="scroll-mt-32 border-t border-white/10">
-        <ServicesMetricRow
-          eyebrow="Platform Scale &amp; Governance"
-          heading="Operating highlights built on verifiable delivery architecture"
-          metrics={ABOUT_METRICS}
-          tone="dark"
-        />
-      </div>
-
-      {/* 4. Purpose, Vision & Mission (Accenture-Inspired 3-Card Value Grid) */}
-      <section id="purpose" className="scroll-mt-32 bg-white">
-        <div className="shell py-10 sm:py-12 lg:py-14">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-magenta">
-              Foundational Focus
-            </p>
-            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              Vision, mission, and operating pillars
+      {/* 4. Vision, Mission & Core Values — Three-Column Reference Layout */}
+      <section id="purpose" className="scroll-mt-32 bg-white py-14 sm:py-16 lg:py-20 border-t border-gray-100">
+        <div className="shell max-w-7xl mx-auto">
+          {/* Section Heading Area */}
+          <div className="max-w-4xl">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.15] tracking-tight text-navy">
+              The foundation we stand on
             </h2>
-            <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-navy2">
-              Our business model separates requirement validation, capability due
-              diligence, and milestone QA into disciplined operational stages.
-            </p>
           </div>
 
-          <div className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
-            {/* Vision Card */}
-            <div className="flex h-full flex-col justify-between rounded-xl border-t-2 border-orange bg-[#0B142B] p-7 text-white shadow-card transition-all duration-300 hover:-translate-y-1 sm:p-8">
+          {/* Three-Column Grid with Vertical Dividers */}
+          <div className="mt-12 sm:mt-16 grid grid-cols-1 divide-y divide-gray-200 md:grid-cols-3 md:divide-y-0 md:divide-x md:divide-gray-200">
+            {/* Column 1 – Vision */}
+            <div className="flex flex-col justify-between py-8 md:py-0 md:px-8 first:md:pl-0 last:md:pr-0 text-center">
               <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-orange">
+                <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-navy">
                   Vision
-                </span>
-                <h3 className="mt-3 font-heading text-2xl font-bold !text-white">
+                </h3>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
                   A trusted international ecosystem for qualified delivery.
-                </h3>
+                </p>
               </div>
-              <div className="mt-8 border-t border-white/15 pt-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-orange">
-                  Scalable Opportunity
-                </span>
+
+              <div className="mt-8 relative aspect-[16/10] w-full overflow-hidden border border-gray-200 bg-slate-100">
+                <Image
+                  src="/images/delivery-corridor-globe.jpg"
+                  alt="Coral Swift Vision — Global business connectivity and international enterprise network"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
               </div>
             </div>
 
-            {/* Mission Card */}
-            <div className="flex h-full flex-col justify-between rounded-xl border-t-2 border-orange bg-[#0B142B] p-7 text-white shadow-card transition-all duration-300 hover:-translate-y-1 sm:p-8">
+            {/* Column 2 – Mission */}
+            <div className="flex flex-col justify-between py-8 md:py-0 md:px-8 first:md:pl-0 last:md:pr-0 text-center">
               <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-orange">
+                <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-navy">
                   Mission
-                </span>
-                <h3 className="mt-3 font-heading text-2xl font-bold !text-white">
-                  Disciplined execution, from screening to delivery.
                 </h3>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
+                  Disciplined execution, from screening to delivery.
+                </p>
               </div>
-              <div className="mt-8 border-t border-white/15 pt-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-orange">
-                  Disciplined Governance
-                </span>
+
+              <div className="mt-8 relative aspect-[16/10] w-full overflow-hidden border border-gray-200 bg-slate-100">
+                <Image
+                  src="/images/it-engineering.jpg"
+                  alt="Coral Swift Mission — Professional technology engineering and operations"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
               </div>
             </div>
 
-            {/* Core Values Card */}
-            <div className="flex h-full flex-col justify-between rounded-xl border-t-2 border-orange bg-[#0B142B] p-7 text-white shadow-card transition-all duration-300 hover:-translate-y-1 sm:p-8">
+            {/* Column 3 – Core Values */}
+            <div className="flex flex-col justify-between py-8 md:py-0 md:px-8 first:md:pl-0 last:md:pr-0 text-center">
               <div>
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-orange">
+                <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-navy">
                   Core Values
-                </span>
-                <h3 className="mt-3 font-heading text-2xl font-bold !text-white">
-                  Mutual cross-border accountability.
                 </h3>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
+                  Mutual cross-border accountability.
+                </p>
               </div>
-              <div className="mt-8 border-t border-white/15 pt-4">
-                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-orange">
-                  Mutual Protection
-                </span>
+
+              <div className="mt-8 relative aspect-[16/10] w-full overflow-hidden border border-gray-200 bg-slate-100">
+                <Image
+                  src="/images/about-team.jpg"
+                  alt="Coral Swift Core Values — Corporate teamwork and professional collaboration"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
               </div>
             </div>
           </div>
@@ -200,15 +171,9 @@ export default function AboutPage() {
         />
 
         <div className="shell relative z-10 py-12 sm:py-14 lg:py-16">
-          {/* Centered Section Header with Orange Line Flanking Accents */}
+          {/* Centered Section Header */}
           <div className="mx-auto max-w-3xl text-center">
-            <div className="flex items-center justify-center">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange">
-                Core Principles &amp; Commitments
-              </p>
-            </div>
-
-            <h2 className="mt-3.5 font-heading text-2xl font-extrabold tracking-tight text-navy sm:text-3xl lg:text-4xl">
+            <h2 className="font-heading text-2xl font-extrabold tracking-tight text-navy sm:text-3xl lg:text-4xl">
               Disciplined standards governing every engagement
             </h2>
 
@@ -232,14 +197,7 @@ export default function AboutPage() {
       >
         <div className="shell py-10 sm:py-12 lg:py-14">
           <div className="max-w-3xl">
-            <span
-              aria-hidden="true"
-              className="block h-[3px] w-10 bg-magenta"
-            />
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-magenta">
-              Due Diligence Architecture
-            </p>
-            <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            <h2 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               Validation before engagement, governance throughout execution
             </h2>
           </div>
@@ -251,121 +209,7 @@ export default function AboutPage() {
       </section>
 
       {/* 7. Cross-Border Delivery Corridor & Transparent Disclosures */}
-      <section
-        id="corridor"
-        className="scroll-mt-32 border-t border-line bg-[#FAFBFD]"
-      >
-        <div className="shell py-10 sm:py-12 lg:py-14">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="space-y-6 sm:space-y-8 lg:col-span-7">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-magenta">
-                  Ecosystem Alignment
-                </p>
-                <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-                  Cross-border delivery corridor
-                </h2>
-                <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-navy2">
-                  Coral Swift focuses on connecting international project
-                  requirements with qualified delivery capacity through structured
-                  corridors.
-                </p>
-              </div>
-
-              <div className="grid gap-6 border-t border-navy/15 pt-6 sm:grid-cols-2">
-                <div className="border border-line bg-soft p-6">
-                  <div className="flex items-center gap-2 text-navy">
-                    <Globe className="h-5 w-5 text-orange" aria-hidden="true" />
-                    <h3 className="font-heading text-base font-bold">
-                      International Demand
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-navy2">
-                    Enterprise technology and operational scopes originating from
-                    international buyers across the US, UK, and Europe.
-                  </p>
-                </div>
-
-                <div className="border border-line bg-soft p-6">
-                  <div className="flex items-center gap-2 text-navy">
-                    <ShieldCheck className="h-5 w-5 text-magenta" aria-hidden="true" />
-                    <h3 className="font-heading text-base font-bold">
-                      India Delivery Ecosystem
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-navy2">
-                    Hyderabad is positioned as a proposed partner and delivery
-                    ecosystem for qualified technology engineering and operations firms.
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <Link
-                  href="/partnerships"
-                  className="inline-flex min-h-[42px] items-center gap-2 text-[15px] font-semibold text-navy hover:text-magenta"
-                >
-                  <span>Review the partnership qualification model</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="border border-navy/20 bg-[#0a1226] p-7 text-white shadow-lg sm:p-8">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-orange">
-                  Compliance &amp; Governance
-                </span>
-                <h3 className="mt-2 font-heading text-xl font-bold !text-white">
-                  Entity &amp; reference disclosures
-                </h3>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-white/80">
-                  Company registration identifiers, legal entity spelling,
-                  verified corporate addresses, and confirmed partner names are
-                  documented through formal business channels upon documentary
-                  sign-off.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3 border-t border-white/15 pt-6">
-                  <Cta href="/contact" variant="light" arrow>
-                    Contact our team
-                  </Cta>
-                  <Cta href="/partnerships/apply" variant="light-line">
-                    Apply as a partner
-                  </Cta>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. High-Impact Closing Section */}
-      <section
-        id="contact-cta"
-        className="scroll-mt-32 border-t border-white/10 bg-[#061028] text-white"
-      >
-        <div className="shell py-10 sm:py-12 lg:py-14">
-          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-            <div className="max-w-2xl">
-              <h2 className="font-heading text-2xl font-bold leading-tight !text-white sm:text-3xl lg:text-4xl">
-                Start with a defined requirement or capability conversation
-              </h2>
-              <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-white/80">
-                Our team reviews each submission through a structured qualification
-                path and responds with the appropriate next step.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Cta href="/project-opportunities" variant="light" arrow>
-                Submit a requirement
-              </Cta>
-              <Cta href="/contact" variant="light-line">
-                Contact Coral Swift
-              </Cta>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CrossBorderDeliveryCorridor />
     </>
   );
 }

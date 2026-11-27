@@ -212,7 +212,6 @@ export default function FormFlow({
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [submittingPhase, setSubmittingPhase] = useState("");
-  const [savedNotice, setSavedNotice] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>(() => {
     if (initialValues?.enquiryType) return String(initialValues.enquiryType);
     return categories?.[0]?.value ?? "services";
@@ -287,8 +286,7 @@ export default function FormFlow({
   };
 
   const handleSaveAndExit = () => {
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 5000);
+    // Form progress is kept in state
   };
 
   const setFieldValue = (name: string, nextVal: FieldValue) => {
@@ -1272,18 +1270,7 @@ export default function FormFlow({
                     {isReviewStep ? (reviewTitle ?? "Review & Submit") : currentStep.title}
                   </h2>
                 </div>
-                <div className="flex items-center gap-1.5 text-xs text-gray-400 font-medium">
-                  <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
-                  <span>Draft saved</span>
-                </div>
               </div>
-
-              {savedNotice && (
-                <div className="mb-6 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800">
-                  <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                  <span>Draft saved locally. You can resume anytime without losing progress.</span>
-                </div>
-              )}
 
               {renderFormFieldsContent(false)}
 

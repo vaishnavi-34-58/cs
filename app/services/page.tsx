@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { ItSolutionsAutoCarousel } from "@/components/services/ItSolutionsAutoCarousel";
 import { FinancialOperationsThreeCard } from "@/components/services/FinancialOperationsThreeCard";
 import { HealthcareAngledPanels } from "@/components/services/HealthcareAngledPanels";
-import { DocumentProcessingAlternatingRows } from "@/components/services/DocumentProcessingAlternatingRows";
+import { DocumentProcessingTwoColumnCards } from "@/components/services/DocumentProcessingTwoColumnCards";
 import { InteractiveCapabilityExplorer } from "@/components/services/InteractiveCapabilityExplorer";
 import { Cta } from "@/components/ui";
 import { getProjectCategories } from "@/lib/api";
@@ -156,14 +156,9 @@ export default async function ServicesPage() {
               <FinancialOperationsThreeCard />
             </div>
 
-            {/* 3. Document processing & corporate back-office (alternating left/right rows) */}
-            <div>
-              <div className="mb-8 border-t border-navy/15 pt-6">
-                <h3 className="font-heading text-2xl font-bold text-navy">
-                  Document processing &amp; corporate back-office
-                </h3>
-              </div>
-              <DocumentProcessingAlternatingRows />
+            {/* 3. Document processing & corporate back-office (Modern two-column card layout matching reference) */}
+            <div id="document-processing-back-office" className="border-t border-navy/15 pt-8 sm:pt-10">
+              <DocumentProcessingTwoColumnCards />
             </div>
           </div>
         </div>

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
 import ProjectOpportunityForm from "@/components/ProjectOpportunityForm";
 import { getProjectCategories } from "@/lib/api";
 import { COUNTRY_OPTIONS, PROJECT_CATEGORY_META } from "@/lib/content";
@@ -61,7 +59,7 @@ function buildSteps(categoryOptions: SelectOption[]): Step[] {
         },
         {
           name: "email",
-          label: "Business email",
+          label: "Email",
           type: "email",
           required: true,
           maxLength: 254,
@@ -197,35 +195,8 @@ export default async function ProjectOpportunitiesPage() {
   const steps = buildSteps(categoryOptions);
 
   return (
-    <>
-      <Suspense fallback={<div className="min-h-screen bg-[#F3F4F8]" />}>
-        <ProjectOpportunityForm steps={steps} />
-      </Suspense>
-
-      {/* Introductory Call Option */}
-      <section className="bg-white py-12 border-t border-gray-100">
-        <div className="shell max-w-5xl mx-auto">
-          <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-6 sm:p-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="font-heading text-base font-bold text-navy">
-                  Prefer an exploratory discussion first?
-                </h2>
-                <p className="mt-1 max-w-2xl text-xs sm:text-sm leading-relaxed text-gray-600">
-                  Share preferred dates and time zones via our consultation intake. Meeting requests create a record subject to reviewer calendar verification, not immediate automated booking.
-                </p>
-              </div>
-              <Link
-                href="/meetings"
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-navy bg-navy px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors hover:bg-navy/90"
-              >
-                <span>Request an introductory call</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    <Suspense fallback={<div className="min-h-screen bg-[#F3F4F8]" />}>
+      <ProjectOpportunityForm steps={steps} />
+    </Suspense>
   );
 }

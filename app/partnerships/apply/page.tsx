@@ -87,8 +87,8 @@ const steps: Step[] = [
       },
       {
         name: "email",
-        label: "Corporate email",
-        reviewLabel: "Business email",
+        label: "Email",
+        reviewLabel: "Email",
         type: "email",
         required: true,
         maxLength: 254,

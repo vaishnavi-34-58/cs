@@ -20,8 +20,6 @@ const PRIMARY_NAV = [
 
 export default function Header() {
   const pathname = usePathname();
-  const isHomepage = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<DropdownKey>(null);
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
@@ -33,19 +31,6 @@ export default function Header() {
     href === "/"
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
-
-  useEffect(() => {
-    if (!isHomepage) {
-      setScrolled(false);
-      return;
-    }
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isHomepage]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -88,24 +73,10 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`${
-        isHomepage
-          ? `fixed top-0 inset-x-0 transition-colors duration-300 ${
-              scrolled
-                ? "bg-[#080B2E]/95 backdrop-blur-md shadow-header"
-                : "bg-transparent"
-            }`
-          : "sticky top-0 bg-[#080B2E]/95 backdrop-blur-md shadow-header"
-      } z-50`}
+      className="sticky top-0 z-50 w-full bg-[#080B2E] text-white shadow-sm"
     >
       {/* Main header */}
-      <div
-        className={`border-b ${
-          isHomepage && !scrolled
-            ? "border-white/15"
-            : "border-white/10"
-        }`}
-      >
+      <div className="border-b border-white/10">
         <div className="shell flex h-[76px] items-center justify-between gap-4">
           <Link
             href="/"
@@ -117,7 +88,7 @@ export default function Header() {
               alt="Coral Swift Technologies"
               width={150}
               height={111}
-              className="h-[42px] w-auto sm:h-12 transition-all duration-300 drop-shadow-sm"
+              className="h-[42px] w-auto sm:h-12 drop-shadow-sm"
               priority
             />
           </Link>
@@ -125,7 +96,7 @@ export default function Header() {
           {/* Desktop navigation */}
           <nav
             aria-label="Main"
-            className="hidden items-center gap-0.5 text-[13.5px] font-medium text-white/85 lg:flex"
+            className="hidden items-center gap-1 xl:gap-2 text-[14px] font-serif font-medium text-white lg:flex"
           >
             {PRIMARY_NAV.map((item) => {
               if (item.dropdown === "solutions") {
@@ -138,10 +109,10 @@ export default function Header() {
                       aria-controls="desktop-solutions-menu"
                       aria-haspopup="true"
                       onClick={() => toggleDropdown("solutions")}
-                      className={`inline-flex items-center gap-1 px-2.5 py-6 xl:px-3 transition-colors duration-150 ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-6 xl:px-3 text-white transition-colors duration-150 ${
                         isActive("/services")
-                          ? "font-semibold text-white"
-                          : "text-white/85 hover:text-white"
+                          ? "font-bold text-white"
+                          : "text-white/90 hover:text-white"
                       }`}
                     >
                       <span>Solutions</span>
@@ -149,7 +120,7 @@ export default function Header() {
                         className={`h-4 w-4 transition-transform duration-150 ${
                           openDropdown === "solutions"
                             ? "rotate-180 text-white"
-                            : "text-white/60"
+                            : "text-white/70"
                         }`}
                         aria-hidden="true"
                       />
@@ -263,10 +234,10 @@ export default function Header() {
                       aria-controls="desktop-partnerships-menu"
                       aria-haspopup="true"
                       onClick={() => toggleDropdown("partnerships")}
-                      className={`inline-flex items-center gap-1 px-2.5 py-6 xl:px-3 transition-colors duration-150 ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-6 xl:px-3 text-white transition-colors duration-150 ${
                         isActive("/partnerships")
-                          ? "font-semibold text-white"
-                          : "text-white/85 hover:text-white"
+                          ? "font-bold text-white"
+                          : "text-white/90 hover:text-white"
                       }`}
                     >
                       <span>Partnerships</span>
@@ -274,7 +245,7 @@ export default function Header() {
                         className={`h-4 w-4 transition-transform duration-150 ${
                           openDropdown === "partnerships"
                             ? "rotate-180 text-white"
-                            : "text-white/60"
+                            : "text-white/70"
                         }`}
                         aria-hidden="true"
                       />
@@ -316,10 +287,10 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`whitespace-nowrap px-2.5 py-6 xl:px-3 transition-colors duration-150 ${
+                  className={`whitespace-nowrap px-2.5 py-6 xl:px-3 text-white transition-colors duration-150 ${
                     isActive(item.href)
-                      ? "font-semibold text-white"
-                      : "text-white/85 hover:text-white"
+                      ? "font-bold text-white"
+                      : "text-white/90 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -329,11 +300,11 @@ export default function Header() {
 
             <Link
               href="/partnerships/apply"
-              className="group relative ml-3 hidden items-center justify-center border border-white/40 bg-white/5 backdrop-blur-sm px-4 py-2 text-[13.5px] font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/15 lg:inline-flex xl:ml-4"
+              className="group relative ml-3 hidden items-center justify-center border border-white/40 bg-transparent px-4 py-2 text-[13.5px] font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/10 lg:inline-flex xl:ml-4"
             >
               <span>Become a Partner</span>
               <ArrowUpRight
-                className="ml-1.5 h-3.5 w-3.5 text-white/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="ml-1.5 h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </Link>

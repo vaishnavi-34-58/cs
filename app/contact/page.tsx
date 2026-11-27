@@ -61,7 +61,7 @@ const steps: Step[] = [
         ],
         required: true,
       },
-      // Row 1: Full name, Business email, Phone
+      // Row 1: Full name, Email, Phone
       {
         name: "contact",
         label: "Full name",
@@ -73,7 +73,7 @@ const steps: Step[] = [
       },
       {
         name: "email",
-        label: "Business email",
+        label: "Email",
         type: "email",
         required: true,
         maxLength: 254,

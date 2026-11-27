@@ -131,59 +131,47 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
       corridorSection.getByRole("link", { name: /Apply as a partner/i })
     ).toHaveAttribute("href", "/partnerships/apply");
 
-    // 2. IT Solutions carousel (horizontal strip + right peek) & Non-IT asymmetrical bento grid
+    // 2. Redesigned Services: Modern two-column card layout matching reference screenshot
+    const servicesSection = page.locator("section#services");
+    await expect(servicesSection).toBeVisible();
+    await expect(servicesSection.getByRole("heading", { name: /OUR.*SERVICES/i })).toBeVisible();
     await expect(
-      page.getByText(/Thirteen technology engineering and operational delivery capabilities/i)
-    ).toHaveCount(0);
-    await expect(
-      page.getByRole("heading", { name: /Partnership governance, coordinated across every engagement/i })
-    ).toHaveCount(0);
+      servicesSection.getByText(/Empowering Your Business with Tailored Solutions/i)
+    ).toBeVisible();
 
-    const itHeading = page.getByRole("heading", { name: "IT Solutions", exact: true });
-    const nonItHeading = page.getByRole("heading", {
-      name: /Non-IT & Business Operations/i,
+    // Verify filter pills
+    const allTab = servicesSection.getByRole("tab", { name: /All Solutions/i });
+    const itTab = servicesSection.getByRole("tab", { name: /Enterprise IT/i });
+    const nonItTab = servicesSection.getByRole("tab", { name: /Non-IT Operations/i });
+    await expect(allTab).toBeVisible();
+    await expect(itTab).toBeVisible();
+    await expect(nonItTab).toBeVisible();
+
+    // Default "All Solutions" tab shows all 13 service cards
+    const serviceCards = servicesSection.locator("a[href^='/services/']").filter({
+      has: page.locator("h3"),
     });
-    expect(
-      Number(await itHeading.evaluate((el) => getComputedStyle(el).fontWeight))
-    ).toBeGreaterThanOrEqual(700);
-    expect(
-      Number(await nonItHeading.evaluate((el) => getComputedStyle(el).fontWeight))
-    ).toBeGreaterThanOrEqual(700);
+    await expect(serviceCards).toHaveCount(13);
 
-    const itContainer = itHeading.locator("..").locator("xpath=following-sibling::div[1]");
-    const itTrack = itContainer.locator("div.hidden.sm\\:block > div").nth(1);
-    const itCardLinks = itTrack.locator("> a");
-    const itTrackBox = await itTrack.boundingBox();
-    const itBoxes = await itCardLinks.evaluateAll((els) =>
-      els.map((e) => e.getBoundingClientRect())
-    );
-    expect(itBoxes).toHaveLength(6);
-    expect(Math.abs(itBoxes[0].top - itBoxes[5].top)).toBeLessThanOrEqual(5);
-    expect(Math.abs(itBoxes[0].height - itBoxes[5].height)).toBeLessThanOrEqual(4);
-    expect(itBoxes[3].left).toBeLessThan(itTrackBox!.x + itTrackBox!.width);
-    expect(itBoxes[3].right).toBeGreaterThan(itTrackBox!.x + itTrackBox!.width);
-    await expect(itCardLinks.locator("p")).toHaveCount(0);
+    // Verify card structure: numbers, titles, links, images
+    await expect(servicesSection.getByRole("heading", { name: "ERP Solutions" })).toBeVisible();
+    await expect(servicesSection.getByRole("heading", { name: "Web Applications and Business Portals" })).toBeVisible();
+    await expect(servicesSection.getByRole("heading", { name: "Custom Software Development" })).toBeVisible();
 
-    await itContainer.getByRole("button", { name: "Scroll IT solutions right" }).click();
-    await page.waitForTimeout(400);
-    const itScrollAfter = await itTrack.evaluate((el) => el.scrollLeft);
-    expect(itScrollAfter).toBeGreaterThan(0);
+    // Filter to Enterprise IT
+    await itTab.click();
+    await expect(serviceCards).toHaveCount(6);
 
-    const nonItCardLinks = nonItHeading
-      .locator("..")
-      .locator("xpath=following-sibling::div[1]//div[contains(@class, 'lg:grid')]/a");
-    const nonItBoxes = await nonItCardLinks.evaluateAll((els) =>
-      els.map((e) => e.getBoundingClientRect())
-    );
-    expect(nonItBoxes).toHaveLength(7);
-    expect(nonItBoxes[0].height).toBeGreaterThan(nonItBoxes[1].height * 1.5);
-    expect(nonItBoxes[6].height).toBeGreaterThan(nonItBoxes[5].height * 1.5);
-    expect(Math.abs(nonItBoxes[0].height - nonItBoxes[6].height)).toBeLessThan(5);
-    await expect(nonItCardLinks.locator("p")).toHaveCount(0);
+    // Filter to Non-IT Operations
+    await nonItTab.click();
+    await expect(serviceCards).toHaveCount(7);
+
+    // Return to All Solutions
+    await allTab.click();
+    await expect(serviceCards).toHaveCount(13);
 
     if (SCREENSHOT_DIR) {
-      const nonItElem = nonItHeading.locator("..").locator("xpath=following-sibling::div[1]");
-      await nonItElem.screenshot({ path: path.join(SCREENSHOT_DIR, "updated-non-it-masonry.png") });
+      await servicesSection.screenshot({ path: path.join(SCREENSHOT_DIR, "updated-services-redesign.png") });
     }
 
     // 3. Six Structured Stages: removed completely from homepage as requested
@@ -531,7 +519,7 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await page.getByLabel(/Company name/i).fill("Global Ops Co");
     await page.getByLabel(/Contact person/i).fill("Jordan Blake");
     await page.getByLabel(/^Country/i).selectOption("US");
-    await page.getByLabel(/Business email/i).fill("jordan@globalops.com");
+    await page.getByLabel(/Business email|Email/i).fill("jordan@globalops.com");
     await page.getByLabel(/Phone number/i).fill("+1 555 234 5678");
     await page.getByRole("button", { name: "Next step" }).click();
 
@@ -654,7 +642,7 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await page.getByLabel(/Enquiry type/i).selectOption("general_information");
     await page.getByLabel(/Company name/i).fill("Meridian Systems");
     await page.getByLabel(/Contact person/i).fill("Samira Patel");
-    await page.getByLabel(/Business email/i).fill("samira@meridiansys.example");
+    await page.getByLabel(/Business email|Email/i).fill("samira@meridiansys.example");
     await page.getByLabel(/Phone number/i).fill("+1 555 222 3333");
     await page.getByLabel(/^Country/i).selectOption("US");
     await page.getByLabel(/Message/i).fill("Requesting introductory corporate overview.");
@@ -671,7 +659,7 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await page.getByLabel(/Company name/i).fill("Horizon Tech Holdings");
     await page.getByLabel(/Authorized contact person/i).fill("Rohan Kulkarni");
     await page.getByLabel(/Executive role/i).fill("Managing Director");
-    await page.getByLabel(/Business email/i).fill("rohan@horizontech.example");
+    await page.getByLabel(/Business email|Email/i).fill("rohan@horizontech.example");
     await page.getByLabel(/Phone number/i).fill("+91 98765 00000");
     await page.getByLabel(/^Country/i).selectOption("IN");
     await expect(page.getByText(/55% complete/i)).toBeVisible();
@@ -702,7 +690,7 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await page.goto("/meetings", { waitUntil: "networkidle" });
     await expect(page.getByText("International Overlap Clock (UTC Anchor)")).toBeVisible();
     await page.getByLabel(/Contact person/i).fill("Samira Patel");
-    await page.getByLabel(/Business email/i).fill("samira@meridiansys.example");
+    await page.getByLabel(/Business email|Email/i).fill("samira@meridiansys.example");
     await page.getByLabel(/Phone number/i).fill("+1 555 222 3333");
     await page.getByLabel(/^Country/i).selectOption("US");
     await page.getByLabel(/Preferred time zone/i).selectOption("America/New_York");
@@ -817,8 +805,14 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     // Verify Non-IT cards: 2 (Healthcare) + 3 (Financial editorial) + 2 (Back-office) = 7 visible
     const nonItCards = nonItSection.locator("a:visible");
     expect(await nonItCards.count()).toBe(7);
-    await expect(nonItCards.locator("p")).toHaveCount(0);
     await expect(nonItCards.locator("h4")).toHaveCount(7);
+    // Document processing cards now display concise capability descriptions
+    await expect(
+      nonItSection.getByRole("heading", { name: "Data Entry and Document Processing" })
+    ).toBeVisible();
+    await expect(
+      nonItSection.getByRole("heading", { name: "Back-office Support" })
+    ).toBeVisible();
 
     // Capture desktop services redesign & section snapshots
     await itSection.screenshot({ path: path.join(SCREENSHOT_DIR, "services-it-solutions-desktop.png") });
@@ -1031,13 +1025,8 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     // Verify secondary in-page navigation bar is removed from About page
     await expect(page.locator("nav[aria-label='Section navigation']")).toHaveCount(0);
 
-    // 3. Factual Highlights / Metrics Row
-    const highlightsSection = page.locator("div#highlights");
-    await expect(highlightsSection).toBeVisible();
-    await expect(highlightsSection.getByText("13", { exact: true })).toBeVisible();
-    await expect(highlightsSection.getByText("06", { exact: true })).toBeVisible();
-    await expect(highlightsSection.getByText("03", { exact: true })).toBeVisible();
-    await expect(highlightsSection.getByText("02", { exact: true })).toBeVisible();
+    // 3. Factual Highlights / Metrics Row - verified removed per client requirement
+    await expect(page.locator("div#highlights")).toHaveCount(0);
 
     // 4. Purpose, Vision & Mission 3-Card Value Grid
     const purposeSection = page.locator("section#purpose");
@@ -1099,15 +1088,8 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await expect(corridorSection.getByText("India Delivery Ecosystem")).toBeVisible();
     await expect(corridorSection.getByText("Entity & reference disclosures")).toBeVisible();
 
-    // 8. High-Impact Closing CTA
-    const closingSection = page.locator("section#contact-cta");
-    await expect(closingSection).toBeVisible();
-    await expect(
-      closingSection.getByRole("link", { name: "Submit a requirement" })
-    ).toHaveAttribute("href", "/project-opportunities");
-    await expect(
-      closingSection.getByRole("link", { name: "Contact Coral Swift" })
-    ).toHaveAttribute("href", "/contact");
+    // 8. High-Impact Closing CTA - verified removed per requirement
+    await expect(page.locator("section#contact-cta")).toHaveCount(0);
 
     // Check zero overflow on 1440, 1024, 768, 375, and 320
     for (const width of [1440, 1024, 768, 375, 320]) {

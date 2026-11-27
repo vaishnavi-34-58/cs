@@ -22,7 +22,7 @@ const singleSteps: Step[] = [
       },
       { name: "company", label: "Company name", maxLength: 200 },
       { name: "contact", label: "Contact person", required: true, maxLength: 150 },
-      { name: "email", label: "Business email", type: "email", required: true },
+      { name: "email", label: "Email", type: "email", required: true },
       { name: "phone", label: "Phone number", type: "tel", required: true },
       {
         name: "country",
@@ -96,7 +96,7 @@ async function fillValidContact(user: ReturnType<typeof userEvent.setup>) {
   await user.selectOptions(screen.getByLabelText(/Enquiry type/i), "general_information");
   await user.type(screen.getByLabelText(/Company name/i), "Northwind Systems");
   await user.type(screen.getByLabelText(/Contact person/i), "Alice Rivera");
-  await user.type(screen.getByLabelText(/Business email/i), "alice@northwind.io");
+  await user.type(screen.getByLabelText(/Business email|Email/i), "alice@northwind.io");
   await user.type(screen.getByLabelText(/Phone number/i), "+1 555 234 5678");
   await user.selectOptions(screen.getByLabelText(/Country/i), "US");
   await user.type(screen.getByLabelText(/Message/i), "Interested in ERP services.");
@@ -118,7 +118,7 @@ describe("FormFlow", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Fix the highlighted fields");
     expect(screen.getByText("Enter contact person.")).toBeInTheDocument();
 
-    await user.type(screen.getByLabelText(/Business email/i), "alice@gmail.com");
+    await user.type(screen.getByLabelText(/Business email|Email/i), "alice@gmail.com");
     await user.click(screen.getByRole("button", { name: "Send enquiry" }));
     expect(screen.getByText("Use a business email address.")).toBeInTheDocument();
   });

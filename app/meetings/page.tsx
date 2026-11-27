@@ -69,7 +69,7 @@ const steps: Step[] = [
       },
       {
         name: "email",
-        label: "Business email",
+        label: "Email",
         type: "email",
         required: true,
         maxLength: 254,
@@ -189,7 +189,7 @@ export default function MeetingsPage() {
                   <span className="font-semibold text-navy">Availability Audit:</span> Authorized Coral Swift staff review leadership calendar coverage and technical domain readiness.
                 </li>
                 <li className="py-3">
-                  <span className="font-semibold text-navy">Formal Invitation:</span> An invitation with secure video conferencing coordinates is delivered directly to your business email.
+                  <span className="font-semibold text-navy">Formal Invitation:</span> An invitation with secure video conferencing coordinates is delivered directly to your email.
                 </li>
               </ul>
             </div>

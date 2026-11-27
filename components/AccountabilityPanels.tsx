@@ -15,9 +15,10 @@ export type AccountabilityPanelItem = {
 };
 
 /**
- * Full-height expandable horizontal image panels inspired by HPE's
- * "Built for impact. Proven at scale." triptych. Hovered/tapped panel expands
- * cleanly while siblings adjust widths without vertical layout shift.
+ * Full-height expandable horizontal image panels.
+ * Hovering smoothly expands the active card horizontally, revealing its descriptive text,
+ * while sibling cards remain visible but proportionally narrower.
+ * Moving away restores the balanced 3-card layout.
  */
 export function AccountabilityPanels({
   items,
@@ -25,9 +26,6 @@ export function AccountabilityPanels({
   items: readonly AccountabilityPanelItem[];
 }) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [pinnedIndex, setPinnedIndex] = useState<number | null>(null);
-
-  const activeIndex = hoveredIndex ?? pinnedIndex;
 
   return (
     <div
@@ -35,28 +33,32 @@ export function AccountabilityPanels({
       onMouseLeave={() => setHoveredIndex(null)}
     >
       {items.map((item, idx) => {
-        const expanded = activeIndex === idx;
-        const siblingExpanded = activeIndex !== null && activeIndex !== idx;
+        const expanded = hoveredIndex === idx;
+        const siblingExpanded = hoveredIndex !== null && hoveredIndex !== idx;
 
         return (
           <div
             key={item.title}
             onMouseEnter={() => setHoveredIndex(idx)}
-            className={`group relative isolate flex flex-col justify-end overflow-hidden bg-navy text-white transition-[flex-grow,min-height] duration-300 ease-out ${
+            onFocus={() => setHoveredIndex(idx)}
+            onBlur={() => setHoveredIndex(null)}
+            className={`group relative isolate flex flex-col justify-end overflow-hidden bg-navy text-white transition-all duration-500 ease-in-out ${
               expanded
-                ? "min-h-[300px] md:min-h-0 md:flex-[1.75]"
+                ? "min-h-[300px] md:min-h-0 md:flex-[2]"
                 : siblingExpanded
-                  ? "min-h-[210px] md:min-h-0 md:flex-[0.82]"
+                  ? "min-h-[210px] md:min-h-0 md:flex-[0.75]"
                   : "min-h-[230px] md:min-h-0 md:flex-1"
             }`}
           >
-            {/* Full-area button for mobile tap & keyboard expand without nested links */}
+            {/* Full-area interactive element for mobile tap & keyboard navigation */}
             <button
               type="button"
               aria-expanded={expanded}
               aria-label={`${expanded ? "Collapse" : "Expand"} ${item.title}`}
+              onMouseEnter={() => setHoveredIndex(idx)}
+              onFocus={() => setHoveredIndex(idx)}
               onClick={() =>
-                setPinnedIndex((prev) => (prev === idx ? null : idx))
+                setHoveredIndex((prev) => (prev === idx ? null : idx))
               }
               className="absolute inset-0 z-10 cursor-pointer bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-orange"
             />
@@ -65,16 +67,16 @@ export function AccountabilityPanels({
               src={item.image.src}
               alt={item.image.alt}
               fill
-              sizes="(max-width: 768px) 100vw, 40vw"
-              className="pointer-events-none object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="pointer-events-none object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
 
             {/* Subtle dark scrim for crisp white typography contrast */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
                 expanded
-                  ? "bg-gradient-to-t from-navy/95 via-navy/55 to-navy/20"
+                  ? "bg-gradient-to-t from-navy/95 via-navy/60 to-navy/25"
                   : "bg-gradient-to-t from-navy/90 via-navy/40 to-navy/15"
               }`}
             />
@@ -85,7 +87,7 @@ export function AccountabilityPanels({
               </p>
 
               <h3
-                className={`mt-2 font-heading font-semibold leading-snug !text-white transition-all duration-200 ${
+                className={`mt-2 font-heading font-semibold leading-snug !text-white transition-all duration-300 ${
                   expanded ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
                 }`}
               >
@@ -93,10 +95,10 @@ export function AccountabilityPanels({
               </h3>
 
               <div
-                className={`overflow-hidden transition-all duration-300 ${
+                className={`overflow-hidden transition-all duration-500 ease-in-out ${
                   expanded
-                    ? "mt-3 max-h-48 opacity-100"
-                    : "mt-0 max-h-0 opacity-0"
+                    ? "mt-3 max-h-60 opacity-100"
+                    : "mt-0 max-h-0 opacity-0 pointer-events-none"
                 }`}
               >
                 <p className="max-w-md text-sm leading-relaxed text-white/85">

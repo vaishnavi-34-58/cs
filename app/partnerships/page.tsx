@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBorderDeliveryCorridor";
 import { QualificationPostureVerticalTabs } from "@/components/partnerships/QualificationPostureVerticalTabs";
 import { WhyPartnerTwoColumnGrid } from "@/components/partnerships/WhyPartnerTwoColumnGrid";
 import { MediaTile } from "@/components/media";
@@ -81,6 +82,8 @@ export default function PartnershipsPage() {
       <QualificationPostureVerticalTabs />
 
       <WhyPartnerTwoColumnGrid />
+
+      <CrossBorderDeliveryCorridor />
     </>
   );
 }
