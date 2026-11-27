@@ -1,0 +1,186 @@
+@import "@fontsource-variable/bodoni-moda/index.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::selection {
+  background-color: #F58220;
+  color: #FFFFFF;
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background-color: #F58220;
+  color: #FFFFFF;
+  text-shadow: none;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: var(--font-bodoni-moda), "Bodoni Moda Variable", "Bodoni Moda", "Bodoni MT", Didot, serif;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 7.75rem;
+    }
+  }
+
+  body {
+    @apply overflow-x-clip bg-white font-bodoni text-navy2 antialiased;
+    font-family: var(--font-bodoni-moda), "Bodoni Moda Variable", "Bodoni Moda", "Bodoni MT", Didot, serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bodoni text-navy;
+    font-family: var(--font-bodoni-moda), "Bodoni Moda Variable", "Bodoni Moda", "Bodoni MT", Didot, serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.magenta");
+    outline-offset: 3px;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+}
+
+@layer components {
+  .shell {
+    --shell-gutter: calc(max(0px, (100vw - 1246px) / 2) + 28px);
+    @apply mx-auto w-full max-w-shell px-5 sm:px-7;
+  }
+
+  .section-space {
+    @apply py-10 sm:py-12 lg:py-14;
+  }
+
+  .bleed-right {
+    @apply lg:w-auto;
+  }
+
+  .bleed-left {
+    @apply lg:w-auto;
+  }
+
+  .bleed-x {
+    @apply lg:w-auto;
+  }
+
+  @media (min-width: 1024px) {
+    .bleed-right {
+      margin-right: calc(-1 * var(--shell-gutter));
+    }
+
+    .bleed-left {
+      margin-left: calc(-1 * var(--shell-gutter));
+    }
+
+    .bleed-x {
+      margin-left: calc(-1 * var(--shell-gutter));
+      margin-right: calc(-1 * var(--shell-gutter));
+    }
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center text-xs font-semibold uppercase tracking-[0.16em] text-magenta;
+  }
+
+  .eyebrow-light {
+    @apply text-orange;
+  }
+
+  .field-input {
+    @apply mt-2 h-12 w-full rounded-sm border border-navy/15 bg-white px-3.5 text-sm text-navy placeholder:text-muted focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-soft disabled:text-muted;
+  }
+
+  .field-textarea {
+    @apply mt-2 min-h-[124px] w-full rounded-sm border border-navy/15 bg-white px-3.5 py-3 text-sm leading-relaxed text-navy placeholder:text-muted focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10;
+  }
+
+  .prose-editorial p {
+    @apply text-base leading-[1.85] text-navy2;
+  }
+
+  .prose-editorial p + p {
+    @apply mt-5;
+  }
+
+  .prose-editorial h2 {
+    @apply mt-12 text-2xl font-semibold tracking-[-0.02em];
+  }
+
+  .prose-editorial h3 {
+    @apply mt-8 text-xl font-semibold tracking-[-0.015em];
+  }
+
+  .prose-editorial ul {
+    @apply mt-5 list-disc space-y-2 pl-5 text-base leading-relaxed text-navy2;
+  }
+}
+
+@layer utilities {
+  .animate-panel-in {
+    opacity: 1;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

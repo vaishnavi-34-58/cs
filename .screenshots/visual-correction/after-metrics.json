@@ -1,0 +1,1132 @@
+[
+  {
+    "viewport": "1440x900",
+    "height": 9621,
+    "overflow": 0,
+    "header": {
+      "left": 0,
+      "right": 1440,
+      "width": 1440,
+      "top": 0,
+      "height": 117
+    },
+    "shell": {
+      "left": 97,
+      "right": 1343,
+      "width": 1246,
+      "top": 3,
+      "height": 36
+    },
+    "sections": [
+      {
+        "index": 1,
+        "bg": "rgb(8, 11, 46)",
+        "height": 700,
+        "top": 117,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 117,
+          "height": 700
+        },
+        "heading": "Connecting global opportunities with delivery excellence",
+        "headingBox": {
+          "left": 125,
+          "right": 1021,
+          "width": 896,
+          "top": 285,
+          "height": 204
+        }
+      },
+      {
+        "index": 2,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1075,
+        "top": 817,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 817,
+          "height": 1075
+        },
+        "heading": "Structured accountability between international demand and delivery execution",
+        "headingBox": {
+          "left": 125,
+          "right": 584,
+          "width": 459,
+          "top": 913,
+          "height": 179
+        }
+      },
+      {
+        "index": 3,
+        "bg": "rgb(8, 11, 46)",
+        "height": 307,
+        "top": 1892,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 1892,
+          "height": 307
+        },
+        "heading": "One governed path from demand to delivery",
+        "headingBox": {
+          "left": 125,
+          "right": 490,
+          "width": 365,
+          "top": 1956,
+          "height": 72
+        }
+      },
+      {
+        "index": 4,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1597,
+        "top": 2199,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 2199,
+          "height": 1597
+        },
+        "heading": "Integrated IT systems engineering and Non-IT business operations",
+        "headingBox": {
+          "left": 125,
+          "right": 803,
+          "width": 678,
+          "top": 2295,
+          "height": 164
+        }
+      },
+      {
+        "index": 5,
+        "bg": "rgb(8, 11, 46)",
+        "height": 330,
+        "top": 3796,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 3796,
+          "height": 330
+        },
+        "headingBox": null
+      },
+      {
+        "index": 6,
+        "bg": "rgb(245, 246, 250)",
+        "height": 930,
+        "top": 4126,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 4126,
+          "height": 930
+        },
+        "heading": "Six structured stages from requirement to continuous improvement",
+        "headingBox": {
+          "left": 125,
+          "right": 893,
+          "width": 768,
+          "top": 4222,
+          "height": 146
+        }
+      },
+      {
+        "index": 7,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1492,
+        "top": 5056,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 5056,
+          "height": 1492
+        },
+        "heading": "Illustrative project opportunity categories",
+        "headingBox": {
+          "left": 125,
+          "right": 797,
+          "width": 672,
+          "top": 5152,
+          "height": 90
+        }
+      },
+      {
+        "index": 8,
+        "bg": "rgb(255, 247, 242)",
+        "height": 1264,
+        "top": 6548,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 6548,
+          "height": 1264
+        },
+        "heading": "Three distinct pathways built on verified capability",
+        "headingBox": {
+          "left": 125,
+          "right": 797,
+          "width": 672,
+          "top": 6644,
+          "height": 198
+        }
+      },
+      {
+        "index": 9,
+        "bg": "rgb(255, 255, 255)",
+        "height": 634,
+        "top": 7811,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 7811,
+          "height": 634
+        },
+        "heading": "Insights & briefings",
+        "headingBox": {
+          "left": 125,
+          "right": 803,
+          "width": 678,
+          "top": 7907,
+          "height": 45
+        }
+      },
+      {
+        "index": 10,
+        "bg": "rgb(8, 11, 46)",
+        "height": 542,
+        "top": 8446,
+        "shell": {
+          "left": 97,
+          "right": 1343,
+          "width": 1246,
+          "top": 8446,
+          "height": 542
+        },
+        "heading": "Initiate a requirement review or qualification discussion",
+        "headingBox": {
+          "left": 125,
+          "right": 793,
+          "width": 668,
+          "top": 8542,
+          "height": 90
+        }
+      }
+    ],
+    "h1Count": 1,
+    "brokenImages": []
+  },
+  {
+    "viewport": "1280x800",
+    "height": 9477,
+    "overflow": 0,
+    "header": {
+      "left": 0,
+      "right": 1280,
+      "width": 1280,
+      "top": 0,
+      "height": 117
+    },
+    "shell": {
+      "left": 17,
+      "right": 1263,
+      "width": 1246,
+      "top": 3,
+      "height": 36
+    },
+    "sections": [
+      {
+        "index": 1,
+        "bg": "rgb(8, 11, 46)",
+        "height": 700,
+        "top": 117,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 117,
+          "height": 700
+        },
+        "heading": "Connecting global opportunities with delivery excellence",
+        "headingBox": {
+          "left": 45,
+          "right": 941,
+          "width": 896,
+          "top": 368,
+          "height": 121
+        }
+      },
+      {
+        "index": 2,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1056,
+        "top": 817,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 817,
+          "height": 1056
+        },
+        "heading": "Structured accountability between international demand and delivery execution",
+        "headingBox": {
+          "left": 45,
+          "right": 504,
+          "width": 459,
+          "top": 913,
+          "height": 161
+        }
+      },
+      {
+        "index": 3,
+        "bg": "rgb(8, 11, 46)",
+        "height": 307,
+        "top": 1873,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 1873,
+          "height": 307
+        },
+        "heading": "One governed path from demand to delivery",
+        "headingBox": {
+          "left": 45,
+          "right": 410,
+          "width": 365,
+          "top": 1937,
+          "height": 72
+        }
+      },
+      {
+        "index": 4,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1597,
+        "top": 2180,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 2180,
+          "height": 1597
+        },
+        "heading": "Integrated IT systems engineering and Non-IT business operations",
+        "headingBox": {
+          "left": 45,
+          "right": 723,
+          "width": 678,
+          "top": 2276,
+          "height": 164
+        }
+      },
+      {
+        "index": 5,
+        "bg": "rgb(8, 11, 46)",
+        "height": 330,
+        "top": 3778,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 3778,
+          "height": 330
+        },
+        "headingBox": null
+      },
+      {
+        "index": 6,
+        "bg": "rgb(245, 246, 250)",
+        "height": 930,
+        "top": 4107,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 4107,
+          "height": 930
+        },
+        "heading": "Six structured stages from requirement to continuous improvement",
+        "headingBox": {
+          "left": 45,
+          "right": 813,
+          "width": 768,
+          "top": 4203,
+          "height": 146
+        }
+      },
+      {
+        "index": 7,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1414,
+        "top": 5037,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 5037,
+          "height": 1414
+        },
+        "heading": "Illustrative project opportunity categories",
+        "headingBox": {
+          "left": 45,
+          "right": 717,
+          "width": 672,
+          "top": 5133,
+          "height": 80
+        }
+      },
+      {
+        "index": 8,
+        "bg": "rgb(255, 247, 242)",
+        "height": 1231,
+        "top": 6451,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 6451,
+          "height": 1231
+        },
+        "heading": "Three distinct pathways built on verified capability",
+        "headingBox": {
+          "left": 45,
+          "right": 717,
+          "width": 672,
+          "top": 6547,
+          "height": 198
+        }
+      },
+      {
+        "index": 9,
+        "bg": "rgb(255, 255, 255)",
+        "height": 630,
+        "top": 7682,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 7682,
+          "height": 630
+        },
+        "heading": "Insights & briefings",
+        "headingBox": {
+          "left": 45,
+          "right": 723,
+          "width": 678,
+          "top": 7778,
+          "height": 40
+        }
+      },
+      {
+        "index": 10,
+        "bg": "rgb(8, 11, 46)",
+        "height": 533,
+        "top": 8312,
+        "shell": {
+          "left": 17,
+          "right": 1263,
+          "width": 1246,
+          "top": 8312,
+          "height": 533
+        },
+        "heading": "Initiate a requirement review or qualification discussion",
+        "headingBox": {
+          "left": 45,
+          "right": 713,
+          "width": 668,
+          "top": 8408,
+          "height": 80
+        }
+      }
+    ],
+    "h1Count": 1,
+    "brokenImages": []
+  },
+  {
+    "viewport": "1024x768",
+    "height": 9753,
+    "overflow": 0,
+    "header": {
+      "left": 0,
+      "right": 1024,
+      "width": 1024,
+      "top": 0,
+      "height": 117
+    },
+    "shell": {
+      "left": 0,
+      "right": 1024,
+      "width": 1024,
+      "top": 3,
+      "height": 36
+    },
+    "sections": [
+      {
+        "index": 1,
+        "bg": "rgb(8, 11, 46)",
+        "height": 700,
+        "top": 117,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 117,
+          "height": 700
+        },
+        "heading": "Connecting global opportunities with delivery excellence",
+        "headingBox": {
+          "left": 28,
+          "right": 924,
+          "width": 896,
+          "top": 392,
+          "height": 97
+        }
+      },
+      {
+        "index": 2,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1050,
+        "top": 817,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 817,
+          "height": 1050
+        },
+        "heading": "Structured accountability between international demand and delivery execution",
+        "headingBox": {
+          "left": 28,
+          "right": 394,
+          "width": 366,
+          "top": 913,
+          "height": 128
+        }
+      },
+      {
+        "index": 3,
+        "bg": "rgb(8, 11, 46)",
+        "height": 343,
+        "top": 1867,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 1867,
+          "height": 343
+        },
+        "heading": "One governed path from demand to delivery",
+        "headingBox": {
+          "left": 28,
+          "right": 319,
+          "width": 291,
+          "top": 1931,
+          "height": 108
+        }
+      },
+      {
+        "index": 4,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1649,
+        "top": 2210,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 2210,
+          "height": 1649
+        },
+        "heading": "Integrated IT systems engineering and Non-IT business operations",
+        "headingBox": {
+          "left": 28,
+          "right": 576,
+          "width": 548,
+          "top": 2306,
+          "height": 216
+        }
+      },
+      {
+        "index": 5,
+        "bg": "rgb(8, 11, 46)",
+        "height": 349,
+        "top": 3859,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 3859,
+          "height": 349
+        },
+        "headingBox": null
+      },
+      {
+        "index": 6,
+        "bg": "rgb(245, 246, 250)",
+        "height": 1029,
+        "top": 4208,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 4208,
+          "height": 1029
+        },
+        "heading": "Six structured stages from requirement to continuous improvement",
+        "headingBox": {
+          "left": 28,
+          "right": 660,
+          "width": 632,
+          "top": 4304,
+          "height": 172
+        }
+      },
+      {
+        "index": 7,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1256,
+        "top": 5237,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 5237,
+          "height": 1256
+        },
+        "heading": "Illustrative project opportunity categories",
+        "headingBox": {
+          "left": 28,
+          "right": 576,
+          "width": 548,
+          "top": 5333,
+          "height": 32
+        }
+      },
+      {
+        "index": 8,
+        "bg": "rgb(255, 247, 242)",
+        "height": 1421,
+        "top": 6494,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 6494,
+          "height": 1421
+        },
+        "heading": "Three distinct pathways built on verified capability",
+        "headingBox": {
+          "left": 28,
+          "right": 576,
+          "width": 548,
+          "top": 6590,
+          "height": 280
+        }
+      },
+      {
+        "index": 9,
+        "bg": "rgb(255, 255, 255)",
+        "height": 670,
+        "top": 7915,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 7915,
+          "height": 670
+        },
+        "heading": "Insights & briefings",
+        "headingBox": {
+          "left": 28,
+          "right": 576,
+          "width": 548,
+          "top": 8011,
+          "height": 32
+        }
+      },
+      {
+        "index": 10,
+        "bg": "rgb(8, 11, 46)",
+        "height": 517,
+        "top": 8584,
+        "shell": {
+          "left": 0,
+          "right": 1024,
+          "width": 1024,
+          "top": 8584,
+          "height": 517
+        },
+        "heading": "Initiate a requirement review or qualification discussion",
+        "headingBox": {
+          "left": 28,
+          "right": 566,
+          "width": 538,
+          "top": 8680,
+          "height": 64
+        }
+      }
+    ],
+    "h1Count": 1,
+    "brokenImages": []
+  },
+  {
+    "viewport": "768x1024",
+    "height": 12698,
+    "overflow": 0,
+    "header": {
+      "left": 0,
+      "right": 768,
+      "width": 768,
+      "top": 0,
+      "height": 117
+    },
+    "shell": {
+      "left": 0,
+      "right": 768,
+      "width": 768,
+      "top": 3,
+      "height": 36
+    },
+    "sections": [
+      {
+        "index": 1,
+        "bg": "rgb(8, 11, 46)",
+        "height": 640,
+        "top": 117,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 117,
+          "height": 640
+        },
+        "heading": "Connecting global opportunities with delivery excellence",
+        "headingBox": {
+          "left": 28,
+          "right": 740,
+          "width": 712,
+          "top": 379,
+          "height": 82
+        }
+      },
+      {
+        "index": 2,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1476,
+        "top": 757,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 757,
+          "height": 1476
+        },
+        "heading": "Structured accountability between international demand and delivery execution",
+        "headingBox": {
+          "left": 28,
+          "right": 604,
+          "width": 576,
+          "top": 821,
+          "height": 63
+        }
+      },
+      {
+        "index": 3,
+        "bg": "rgb(8, 11, 46)",
+        "height": 509,
+        "top": 2233,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 2233,
+          "height": 509
+        },
+        "heading": "One governed path from demand to delivery",
+        "headingBox": {
+          "left": 28,
+          "right": 412,
+          "width": 384,
+          "top": 2289,
+          "height": 72
+        }
+      },
+      {
+        "index": 4,
+        "bg": "rgb(255, 255, 255)",
+        "height": 2290,
+        "top": 2742,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 2742,
+          "height": 2290
+        },
+        "heading": "Integrated IT systems engineering and Non-IT business operations",
+        "headingBox": {
+          "left": 28,
+          "right": 740,
+          "width": 712,
+          "top": 2806,
+          "height": 63
+        }
+      },
+      {
+        "index": 5,
+        "bg": "rgb(8, 11, 46)",
+        "height": 515,
+        "top": 5033,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 5033,
+          "height": 515
+        },
+        "headingBox": null
+      },
+      {
+        "index": 6,
+        "bg": "rgb(245, 246, 250)",
+        "height": 1179,
+        "top": 5548,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 5548,
+          "height": 1179
+        },
+        "heading": "Six structured stages from requirement to continuous improvement",
+        "headingBox": {
+          "left": 28,
+          "right": 740,
+          "width": 712,
+          "top": 5612,
+          "height": 63
+        }
+      },
+      {
+        "index": 7,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1183,
+        "top": 6727,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 6727,
+          "height": 1183
+        },
+        "heading": "Illustrative project opportunity categories",
+        "headingBox": {
+          "left": 28,
+          "right": 700,
+          "width": 672,
+          "top": 6791,
+          "height": 31
+        }
+      },
+      {
+        "index": 8,
+        "bg": "rgb(255, 247, 242)",
+        "height": 1833,
+        "top": 7910,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 7910,
+          "height": 1833
+        },
+        "heading": "Three distinct pathways built on verified capability",
+        "headingBox": {
+          "left": 28,
+          "right": 700,
+          "width": 672,
+          "top": 7974,
+          "height": 31
+        }
+      },
+      {
+        "index": 9,
+        "bg": "rgb(255, 255, 255)",
+        "height": 733,
+        "top": 9743,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 9743,
+          "height": 733
+        },
+        "heading": "Insights & briefings",
+        "headingBox": {
+          "left": 28,
+          "right": 740,
+          "width": 712,
+          "top": 9807,
+          "height": 31
+        }
+      },
+      {
+        "index": 10,
+        "bg": "rgb(8, 11, 46)",
+        "height": 739,
+        "top": 10476,
+        "shell": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "top": 10476,
+          "height": 739
+        },
+        "heading": "Initiate a requirement review or qualification discussion",
+        "headingBox": {
+          "left": 28,
+          "right": 700,
+          "width": 672,
+          "top": 10556,
+          "height": 63
+        }
+      }
+    ],
+    "h1Count": 1,
+    "brokenImages": []
+  },
+  {
+    "viewport": "375x812",
+    "height": 14099,
+    "overflow": 0,
+    "header": {
+      "left": 0,
+      "right": 375,
+      "width": 375,
+      "top": 0,
+      "height": 80
+    },
+    "shell": {
+      "left": 0,
+      "right": 0,
+      "width": 0,
+      "top": 0,
+      "height": 0
+    },
+    "sections": [
+      {
+        "index": 1,
+        "bg": "rgb(8, 11, 46)",
+        "height": 657,
+        "top": 80,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 80,
+          "height": 657
+        },
+        "heading": "Connecting global opportunities with delivery excellence",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 192,
+          "height": 165
+        }
+      },
+      {
+        "index": 2,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1312,
+        "top": 737,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 737,
+          "height": 1312
+        },
+        "heading": "Structured accountability between international demand and delivery execution",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 793,
+          "height": 125
+        }
+      },
+      {
+        "index": 3,
+        "bg": "rgb(8, 11, 46)",
+        "height": 769,
+        "top": 2049,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 2049,
+          "height": 769
+        },
+        "heading": "One governed path from demand to delivery",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 2097,
+          "height": 60
+        }
+      },
+      {
+        "index": 4,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1898,
+        "top": 2818,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 2818,
+          "height": 1898
+        },
+        "heading": "Integrated IT systems engineering and Non-IT business operations",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 2874,
+          "height": 94
+        }
+      },
+      {
+        "index": 5,
+        "bg": "rgb(8, 11, 46)",
+        "height": 732,
+        "top": 4716,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 4716,
+          "height": 732
+        },
+        "headingBox": null
+      },
+      {
+        "index": 6,
+        "bg": "rgb(245, 246, 250)",
+        "height": 1538,
+        "top": 5448,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 5448,
+          "height": 1538
+        },
+        "heading": "Six structured stages from requirement to continuous improvement",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 5504,
+          "height": 94
+        }
+      },
+      {
+        "index": 7,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1544,
+        "top": 6986,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 6986,
+          "height": 1544
+        },
+        "heading": "Illustrative project opportunity categories",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 7042,
+          "height": 63
+        }
+      },
+      {
+        "index": 8,
+        "bg": "rgb(255, 247, 242)",
+        "height": 2088,
+        "top": 8530,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 8530,
+          "height": 2088
+        },
+        "heading": "Three distinct pathways built on verified capability",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 8586,
+          "height": 63
+        }
+      },
+      {
+        "index": 9,
+        "bg": "rgb(255, 255, 255)",
+        "height": 1014,
+        "top": 10618,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 10618,
+          "height": 1014
+        },
+        "heading": "Insights & briefings",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 10674,
+          "height": 31
+        }
+      },
+      {
+        "index": 10,
+        "bg": "rgb(8, 11, 46)",
+        "height": 917,
+        "top": 11632,
+        "shell": {
+          "left": 0,
+          "right": 375,
+          "width": 375,
+          "top": 11632,
+          "height": 917
+        },
+        "heading": "Initiate a requirement review or qualification discussion",
+        "headingBox": {
+          "left": 20,
+          "right": 355,
+          "width": 335,
+          "top": 11696,
+          "height": 94
+        }
+      }
+    ],
+    "h1Count": 1,
+    "brokenImages": []
+  }
+]

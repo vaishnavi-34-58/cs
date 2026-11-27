@@ -1,0 +1,704 @@
+[
+  {
+    "viewport": 1440,
+    "route": "home",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 8136,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "services",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 6990,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "service-erp",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 5112,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "partnerships",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 5729,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "partner-apply",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 2244,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "project-opportunities",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 3165,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "strategic-discussions",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 3352,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "contact",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 2484,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "meetings",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 2984,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "about",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 4807,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "insights",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 2422,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "legal-privacy",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 3123,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1440,
+    "route": "privacy-verify",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "scrollHeight": 1838,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "home",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 8064,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "services",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 6926,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "service-erp",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 5088,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "partnerships",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 5656,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "partner-apply",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 2237,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "project-opportunities",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 3165,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "strategic-discussions",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 3336,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "contact",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 2478,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "meetings",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 2923,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "about",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 4784,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "insights",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 2417,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "legal-privacy",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 3112,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1280,
+    "route": "privacy-verify",
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "scrollHeight": 1832,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "home",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 8236,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "services",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 7023,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "service-erp",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 5118,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "partnerships",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 5629,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "partner-apply",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 2321,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "project-opportunities",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 3307,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "strategic-discussions",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 3422,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "contact",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 2541,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "meetings",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 2933,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "about",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 4859,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "insights",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 2406,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "legal-privacy",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 3182,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 1024,
+    "route": "privacy-verify",
+    "scrollWidth": 1024,
+    "clientWidth": 1024,
+    "scrollHeight": 1842,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "home",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 10972,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "services",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 10895,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "service-erp",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 6679,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "partnerships",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 7966,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "partner-apply",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 3749,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "project-opportunities",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 4858,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "strategic-discussions",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 4763,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "contact",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 4397,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "meetings",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 4364,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "about",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 6990,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "insights",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 4186,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "legal-privacy",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 4238,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 768,
+    "route": "privacy-verify",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "scrollHeight": 2573,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "home",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 13698,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "services",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 12790,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "service-erp",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 8995,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "partnerships",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 8937,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "partner-apply",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 4300,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "project-opportunities",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 5374,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "strategic-discussions",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 5915,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "contact",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 5009,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "meetings",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 5392,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "about",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 8162,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "insights",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 4508,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "legal-privacy",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 4713,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 375,
+    "route": "privacy-verify",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "scrollHeight": 2652,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "home",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 14944,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "services",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 13288,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "service-erp",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 9595,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "partnerships",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 9807,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "partner-apply",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 4557,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "project-opportunities",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 5586,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "strategic-discussions",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 6412,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "contact",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 5287,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "meetings",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 5752,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "about",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 8978,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "insights",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 4798,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "legal-privacy",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 5077,
+    "overflowCount": 0,
+    "overflowSample": []
+  },
+  {
+    "viewport": 320,
+    "route": "privacy-verify",
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "scrollHeight": 2910,
+    "overflowCount": 0,
+    "overflowSample": []
+  }
+]

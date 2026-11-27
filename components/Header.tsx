@@ -1,0 +1,525 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { PARTNERSHIPS_MENU, SOLUTIONS_MENU } from "@/lib/content";
+
+type DropdownKey = "solutions" | "partnerships" | null;
+
+const PRIMARY_NAV = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Solutions", dropdown: "solutions" as const },
+  { href: "/partnerships", label: "Partnerships", dropdown: "partnerships" as const },
+  { href: "/project-opportunities", label: "Opportunities" },
+  { href: "/strategic-discussions", label: "Strategic Discussions" },
+  { href: "/about", label: "About" },
+];
+
+export default function Header() {
+  const pathname = usePathname();
+  const isHomepage = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<DropdownKey>(null);
+  const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const solutionsBtnRef = useRef<HTMLButtonElement>(null);
+  const partnershipsBtnRef = useRef<HTMLButtonElement>(null);
+
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+
+  useEffect(() => {
+    if (!isHomepage) {
+      setScrolled(false);
+      return;
+    }
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isHomepage]);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setOpenDropdown(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    function handlePointerDown(event: MouseEvent) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setOpenDropdown(null);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpenDropdown((prev) => {
+          if (prev === "solutions") solutionsBtnRef.current?.focus();
+          if (prev === "partnerships") partnershipsBtnRef.current?.focus();
+          return null;
+        });
+        setMobileOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const toggleDropdown = (key: Exclude<DropdownKey, null>) => {
+    setOpenDropdown((prev) => (prev === key ? null : key));
+  };
+
+  return (
+    <header
+      ref={headerRef}
+      className={`${
+        isHomepage
+          ? `fixed top-0 inset-x-0 transition-colors duration-300 ${
+              scrolled
+                ? "bg-[#080B2E]/95 backdrop-blur-md shadow-header"
+                : "bg-transparent"
+            }`
+          : "sticky top-0 bg-[#080B2E]/95 backdrop-blur-md shadow-header"
+      } z-50`}
+    >
+      {/* Main header */}
+      <div
+        className={`border-b ${
+          isHomepage && !scrolled
+            ? "border-white/15"
+            : "border-white/10"
+        }`}
+      >
+        <div className="shell flex h-[76px] items-center justify-between gap-4">
+          <Link
+            href="/"
+            aria-label="Coral Swift home"
+            className="flex shrink-0 items-center py-1"
+          >
+            <Image
+              src="/logo-white.png"
+              alt="Coral Swift Technologies"
+              width={150}
+              height={111}
+              className="h-[42px] w-auto sm:h-12 transition-all duration-300 drop-shadow-sm"
+              priority
+            />
+          </Link>
+
+          {/* Desktop navigation */}
+          <nav
+            aria-label="Main"
+            className="hidden items-center gap-0.5 text-[13.5px] font-medium text-white/85 lg:flex"
+          >
+            {PRIMARY_NAV.map((item) => {
+              if (item.dropdown === "solutions") {
+                return (
+                  <div key={item.label} className="relative">
+                    <button
+                      ref={solutionsBtnRef}
+                      type="button"
+                      aria-expanded={openDropdown === "solutions"}
+                      aria-controls="desktop-solutions-menu"
+                      aria-haspopup="true"
+                      onClick={() => toggleDropdown("solutions")}
+                      className={`inline-flex items-center gap-1 px-2.5 py-6 xl:px-3 transition-colors duration-150 ${
+                        isActive("/services")
+                          ? "font-semibold text-white"
+                          : "text-white/85 hover:text-white"
+                      }`}
+                    >
+                      <span>Solutions</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-150 ${
+                          openDropdown === "solutions"
+                            ? "rotate-180 text-white"
+                            : "text-white/60"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {openDropdown === "solutions" && (
+                      <div
+                        id="desktop-solutions-menu"
+                        className="absolute left-1/2 top-full w-[720px] -translate-x-1/2 pt-1"
+                      >
+                        <div className="border border-line bg-white p-7 shadow-elevated text-navy">
+                          <div className="mb-6 flex items-end justify-between gap-6 border-b border-line pb-5">
+                            <div>
+                              <p className="font-heading text-base font-bold text-navy">
+                                {SOLUTIONS_MENU.overview.label}
+                              </p>
+                              <p className="mt-1 text-xs text-muted">
+                                {SOLUTIONS_MENU.overview.description}
+                              </p>
+                            </div>
+                            <Link
+                              href={SOLUTIONS_MENU.overview.href}
+                              onClick={() => setOpenDropdown(null)}
+                              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-magenta hover:text-navy"
+                            >
+                              View all solutions
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-10">
+                            <div>
+                              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                                IT Solutions
+                              </p>
+                              <ul className="space-y-0.5">
+                                {SOLUTIONS_MENU.it.map((item) => (
+                                  <li key={item.href}>
+                                    <Link
+                                      href={item.href}
+                                      onClick={() => setOpenDropdown(null)}
+                                      aria-current={
+                                        pathname === item.href ? "page" : undefined
+                                      }
+                                      className={`block border-l-2 px-3 py-1.5 text-[13px] ${
+                                        pathname === item.href
+                                          ? "border-magenta bg-warm font-semibold text-navy"
+                                          : "border-transparent text-navy2 hover:border-navy/30 hover:bg-soft hover:text-navy"
+                                      }`}
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div>
+                              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                                Non-IT &amp; Business Operations
+                              </p>
+                              <ul className="space-y-0.5">
+                                {SOLUTIONS_MENU.nonIt.map((item) => (
+                                  <li key={item.href}>
+                                    <Link
+                                      href={item.href}
+                                      onClick={() => setOpenDropdown(null)}
+                                      aria-current={
+                                        pathname === item.href ? "page" : undefined
+                                      }
+                                      className={`block border-l-2 px-3 py-1.5 text-[13px] ${
+                                        pathname === item.href
+                                          ? "border-magenta bg-warm font-semibold text-navy"
+                                          : "border-transparent text-navy2 hover:border-navy/30 hover:bg-soft hover:text-navy"
+                                      }`}
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+
+                          <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs">
+                            <span className="text-muted">
+                              Partner coordination, quality assurance &amp; governance
+                            </span>
+                            <Link
+                              href="/services#partnership-services"
+                              onClick={() => setOpenDropdown(null)}
+                              className="font-semibold text-navy hover:text-magenta"
+                            >
+                              Partnership services →
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              if (item.dropdown === "partnerships") {
+                return (
+                  <div key={item.label} className="relative">
+                    <button
+                      ref={partnershipsBtnRef}
+                      type="button"
+                      aria-expanded={openDropdown === "partnerships"}
+                      aria-controls="desktop-partnerships-menu"
+                      aria-haspopup="true"
+                      onClick={() => toggleDropdown("partnerships")}
+                      className={`inline-flex items-center gap-1 px-2.5 py-6 xl:px-3 transition-colors duration-150 ${
+                        isActive("/partnerships")
+                          ? "font-semibold text-white"
+                          : "text-white/85 hover:text-white"
+                      }`}
+                    >
+                      <span>Partnerships</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-150 ${
+                          openDropdown === "partnerships"
+                            ? "rotate-180 text-white"
+                            : "text-white/60"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {openDropdown === "partnerships" && (
+                      <div
+                        id="desktop-partnerships-menu"
+                        className="absolute left-0 top-full w-[380px] pt-1"
+                      >
+                        <div className="border border-line bg-white p-2 shadow-elevated text-navy">
+                          <ul className="divide-y divide-line">
+                            {PARTNERSHIPS_MENU.map((menuItem) => (
+                              <li key={menuItem.href}>
+                                <Link
+                                  href={menuItem.href}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className="group block px-4 py-3 hover:bg-soft"
+                                >
+                                  <p className="font-heading text-sm font-semibold text-navy group-hover:text-magenta">
+                                    {menuItem.label}
+                                  </p>
+                                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                                    {menuItem.description}
+                                  </p>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`whitespace-nowrap px-2.5 py-6 xl:px-3 transition-colors duration-150 ${
+                    isActive(item.href)
+                      ? "font-semibold text-white"
+                      : "text-white/85 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+
+            <Link
+              href="/partnerships/apply"
+              className="group relative ml-3 hidden items-center justify-center border border-white/40 bg-white/5 backdrop-blur-sm px-4 py-2 text-[13.5px] font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/15 lg:inline-flex xl:ml-4"
+            >
+              <span>Become a Partner</span>
+              <ArrowUpRight
+                className="ml-1.5 h-3.5 w-3.5 text-white/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </nav>
+
+          {/* Mobile menu trigger */}
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center border border-white/30 text-white transition-colors hover:bg-white/10 lg:hidden"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile navigation drawer */}
+      {mobileOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="absolute inset-x-0 top-full max-h-[calc(100vh-7rem)] overflow-y-auto overscroll-contain border-b border-line bg-white shadow-elevated lg:hidden"
+        >
+          <div className="shell py-4">
+            <ul className="divide-y divide-line">
+              <li>
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-[52px] items-center py-3 text-base font-semibold ${
+                    isActive("/") ? "text-magenta" : "text-navy"
+                  }`}
+                >
+                  Home
+                </Link>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  aria-expanded={mobileSection === "solutions"}
+                  aria-controls="mobile-solutions"
+                  onClick={() =>
+                    setMobileSection((prev) =>
+                      prev === "solutions" ? null : "solutions"
+                    )
+                  }
+                  className={`flex min-h-[52px] w-full items-center justify-between py-3 text-left text-base font-semibold ${
+                    isActive("/services") ? "text-magenta" : "text-navy"
+                  }`}
+                >
+                  <span>Solutions</span>
+                  <ChevronDown
+                    className={`h-4 w-4 ${
+                      mobileSection === "solutions" ? "rotate-180 text-magenta" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {mobileSection === "solutions" && (
+                  <div id="mobile-solutions" className="space-y-5 pb-5">
+                    <Link
+                      href="/services"
+                      onClick={() => setMobileOpen(false)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-magenta"
+                    >
+                      All solutions
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                    <div>
+                      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                        IT Solutions
+                      </p>
+                      <ul className="grid gap-1 sm:grid-cols-2">
+                        {SOLUTIONS_MENU.it.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setMobileOpen(false)}
+                              className="block py-1.5 text-sm text-navy2 hover:text-navy"
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                        Non-IT Operations
+                      </p>
+                      <ul className="grid gap-1 sm:grid-cols-2">
+                        {SOLUTIONS_MENU.nonIt.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setMobileOpen(false)}
+                              className="block py-1.5 text-sm text-navy2 hover:text-navy"
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  aria-expanded={mobileSection === "partnerships"}
+                  aria-controls="mobile-partnerships"
+                  onClick={() =>
+                    setMobileSection((prev) =>
+                      prev === "partnerships" ? null : "partnerships"
+                    )
+                  }
+                  className={`flex min-h-[52px] w-full items-center justify-between py-3 text-left text-base font-semibold ${
+                    isActive("/partnerships") ? "text-magenta" : "text-navy"
+                  }`}
+                >
+                  <span>Partnerships</span>
+                  <ChevronDown
+                    className={`h-4 w-4 ${
+                      mobileSection === "partnerships"
+                        ? "rotate-180 text-magenta"
+                        : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {mobileSection === "partnerships" && (
+                  <ul id="mobile-partnerships" className="space-y-1 pb-5">
+                    {PARTNERSHIPS_MENU.map((menuItem) => (
+                      <li key={menuItem.href}>
+                        <Link
+                          href={menuItem.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="block py-1.5 text-sm text-navy2 hover:text-navy"
+                        >
+                          {menuItem.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+
+              {[
+                { href: "/project-opportunities", label: "Opportunities" },
+                { href: "/strategic-discussions", label: "Strategic Discussions" },
+                { href: "/about", label: "About" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex min-h-[52px] items-center py-3 text-base font-semibold ${
+                      isActive(item.href) ? "text-magenta" : "text-navy"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href="/partnerships/apply"
+              onClick={() => setMobileOpen(false)}
+              className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 border border-navy bg-navy px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-magenta"
+            >
+              <span>Become a Partner</span>
+              <ArrowUpRight
+                className="h-4 w-4"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}

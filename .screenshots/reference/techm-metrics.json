@@ -1,0 +1,102 @@
+[
+  {
+    "width": 1440,
+    "status": 200,
+    "title": "Tech Mahindra | Scale at Speed",
+    "height": 7405,
+    "header": {
+      "top": 0,
+      "height": 113,
+      "left": 0,
+      "width": 1440
+    },
+    "main": null,
+    "footer": {
+      "top": 6938,
+      "height": 466,
+      "left": 0,
+      "width": 1440
+    },
+    "sections": [],
+    "h1": [
+      "Celebrating 40 Years of Progress. The Ascending Force."
+    ],
+    "bodyFont": "Poppins, arial, sans-serif"
+  },
+  {
+    "width": 1280,
+    "status": 200,
+    "title": "Tech Mahindra | Scale at Speed",
+    "height": 7279,
+    "header": {
+      "top": 0,
+      "height": 87,
+      "left": 0,
+      "width": 1280
+    },
+    "main": null,
+    "footer": {
+      "top": 6812,
+      "height": 466,
+      "left": 0,
+      "width": 1280
+    },
+    "sections": [],
+    "h1": [
+      "Celebrating 40 Years of Progress. The Ascending Force."
+    ],
+    "bodyFont": "Poppins, arial, sans-serif"
+  },
+  {
+    "width": 1024,
+    "status": 200,
+    "title": "Tech Mahindra | Scale at Speed",
+    "height": 7118,
+    "header": {
+      "top": 0,
+      "height": 77,
+      "left": 0,
+      "width": 1024
+    },
+    "main": null,
+    "footer": {
+      "top": 6511,
+      "height": 607,
+      "left": 0,
+      "width": 1024
+    },
+    "sections": [],
+    "h1": [
+      "Celebrating 40 Years of Progress. The Ascending Force."
+    ],
+    "bodyFont": "Poppins, arial, sans-serif"
+  },
+  {
+    "width": 768,
+    "status": 202,
+    "title": "Let's confirm you are human",
+    "height": 1032,
+    "header": null,
+    "main": null,
+    "footer": null,
+    "sections": [],
+    "h1": [
+      "Let's confirm you are human"
+    ],
+    "bodyFont": "Arial"
+  },
+  {
+    "width": 375,
+    "status": 202,
+    "title": "Let's confirm you are human",
+    "height": 820,
+    "header": null,
+    "main": null,
+    "footer": null,
+    "sections": [],
+    "h1": [
+      "Let's confirm you are human"
+    ],
+    "bodyFont": "Arial"
+  }
+]

@@ -1,0 +1,1623 @@
+{
+  "/api/v1/enquiries/contact": {
+    "POST": {
+      "summary": "Submit a general contact enquiry",
+      "headers": [
+        {
+          "name": "Idempotency-Key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional, 8-128 chars; same key and body returns the original result.",
+            "title": "Idempotency-Key"
+          }
+        },
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "ContactEnquiryIn",
+      "requestSchema": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Full Name"
+          },
+          "designation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Designation"
+          },
+          "business_email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Business Email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Phone"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Country"
+          },
+          "company_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Name"
+          },
+          "lead_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50,
+                "pattern": "^[A-Za-z0-9_.-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Source"
+          },
+          "privacy_consent": {
+            "type": "boolean",
+            "title": "Privacy Consent",
+            "description": "Must be true: the user accepted the privacy notice"
+          },
+          "enquiry_type": {
+            "$ref": "#/components/schemas/ContactTopic"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 5000,
+            "minLength": 5,
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "full_name",
+          "business_email",
+          "phone",
+          "country",
+          "privacy_consent",
+          "enquiry_type",
+          "message"
+        ],
+        "title": "ContactEnquiryIn"
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_SubmissionOut_"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "413": {
+          "description": "Request Entity Too Large",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/enquiries/project": {
+    "POST": {
+      "summary": "Submit a project enquiry (IT or Non-IT category)",
+      "headers": [
+        {
+          "name": "Idempotency-Key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional, 8-128 chars; same key and body returns the original result.",
+            "title": "Idempotency-Key"
+          }
+        },
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "ProjectEnquiryIn",
+      "requestSchema": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Full Name"
+          },
+          "designation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Designation"
+          },
+          "business_email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Business Email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Phone"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Country"
+          },
+          "company_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Company Name"
+          },
+          "lead_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50,
+                "pattern": "^[A-Za-z0-9_.-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Source"
+          },
+          "privacy_consent": {
+            "type": "boolean",
+            "title": "Privacy Consent",
+            "description": "Must be true: the user accepted the privacy notice"
+          },
+          "project_category": {
+            "$ref": "#/components/schemas/ProjectCategory",
+            "description": "Enquiry category, not a live project"
+          },
+          "requirement_summary": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Requirement Summary"
+          },
+          "scope": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Scope"
+          },
+          "expected_timeline": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Expected Timeline"
+          },
+          "estimated_volume": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Volume"
+          },
+          "geography": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Geography"
+          },
+          "security_constraints": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Constraints"
+          },
+          "document_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Document Ids",
+            "description": "From POST /documents/upload"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "full_name",
+          "business_email",
+          "phone",
+          "country",
+          "company_name",
+          "privacy_consent",
+          "project_category",
+          "requirement_summary",
+          "scope",
+          "expected_timeline",
+          "geography"
+        ],
+        "title": "ProjectEnquiryIn",
+        "description": "Business-level requirement only. Do NOT include patient, health or bank-account data."
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_SubmissionOut_"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "413": {
+          "description": "Request Entity Too Large",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/enquiries/partner": {
+    "POST": {
+      "summary": "Submit a partner application",
+      "headers": [
+        {
+          "name": "Idempotency-Key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional, 8-128 chars; same key and body returns the original result.",
+            "title": "Idempotency-Key"
+          }
+        },
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "PartnerApplicationIn",
+      "requestSchema": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Full Name"
+          },
+          "designation": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Designation"
+          },
+          "business_email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Business Email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Phone"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Country"
+          },
+          "company_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Company Name",
+            "description": "Legal company name"
+          },
+          "lead_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50,
+                "pattern": "^[A-Za-z0-9_.-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Source"
+          },
+          "privacy_consent": {
+            "type": "boolean",
+            "title": "Privacy Consent",
+            "description": "Must be true: the user accepted the privacy notice"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website"
+          },
+          "year_established": {
+            "type": "integer",
+            "minimum": 1800,
+            "title": "Year Established"
+          },
+          "registered_address": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Registered Address"
+          },
+          "company_country": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Company Country"
+          },
+          "preferred_engagement_pathway": {
+            "$ref": "#/components/schemas/EngagementPathway"
+          },
+          "workforce_range": {
+            "$ref": "#/components/schemas/WorkforceRange"
+          },
+          "turnover_range": {
+            "$ref": "#/components/schemas/TurnoverRange"
+          },
+          "service_categories": {
+            "items": {
+              "$ref": "#/components/schemas/ServiceCategory"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Service Categories"
+          },
+          "infrastructure_summary": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Infrastructure Summary"
+          },
+          "client_experience": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Client Experience"
+          },
+          "client_references": {
+            "items": {
+              "$ref": "#/components/schemas/ClientReference"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Client References"
+          },
+          "document_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Document Ids",
+            "description": "Evidence from POST /documents/upload"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "full_name",
+          "designation",
+          "business_email",
+          "phone",
+          "country",
+          "company_name",
+          "privacy_consent",
+          "year_established",
+          "registered_address",
+          "company_country",
+          "preferred_engagement_pathway",
+          "workforce_range",
+          "turnover_range",
+          "service_categories",
+          "infrastructure_summary",
+          "client_experience",
+          "client_references"
+        ],
+        "title": "PartnerApplicationIn",
+        "description": "Values are recorded for human review. They never trigger approval or rejection."
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_SubmissionOut_"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "413": {
+          "description": "Request Entity Too Large",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/enquiries/strategic": {
+    "POST": {
+      "summary": "Submit a confidential strategic / merger / integration enquiry",
+      "headers": [
+        {
+          "name": "Idempotency-Key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional, 8-128 chars; same key and body returns the original result.",
+            "title": "Idempotency-Key"
+          }
+        },
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "StrategicEnquiryIn",
+      "requestSchema": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Full Name"
+          },
+          "designation": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Designation"
+          },
+          "business_email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Business Email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Phone"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Country"
+          },
+          "company_name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Company Name"
+          },
+          "lead_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50,
+                "pattern": "^[A-Za-z0-9_.-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Source"
+          },
+          "privacy_consent": {
+            "type": "boolean",
+            "title": "Privacy Consent",
+            "description": "Must be true: the user accepted the privacy notice"
+          },
+          "discussion_type": {
+            "$ref": "#/components/schemas/DiscussionType"
+          },
+          "business_overview": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Business Overview"
+          },
+          "confidential_summary": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Confidential Summary"
+          },
+          "authorized_representative": {
+            "type": "boolean",
+            "title": "Authorized Representative",
+            "description": "Sender confirms they are authorised to make this enquiry"
+          },
+          "document_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Document Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "full_name",
+          "designation",
+          "business_email",
+          "phone",
+          "country",
+          "company_name",
+          "privacy_consent",
+          "discussion_type",
+          "business_overview",
+          "confidential_summary",
+          "authorized_representative"
+        ],
+        "title": "StrategicEnquiryIn",
+        "description": "Confidential. Free-text fields are never logged or emailed."
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_SubmissionOut_"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "413": {
+          "description": "Request Entity Too Large",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/meetings": {
+    "POST": {
+      "summary": "Request an introductory meeting (not a confirmed booking)",
+      "headers": [
+        {
+          "name": "Idempotency-Key",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional, 8-128 chars; same key and body returns the original result.",
+            "title": "Idempotency-Key"
+          }
+        },
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "MeetingRequestIn",
+      "requestSchema": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Full Name"
+          },
+          "designation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Designation"
+          },
+          "business_email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Business Email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30,
+            "title": "Phone"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 2,
+            "title": "Country"
+          },
+          "company_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Name"
+          },
+          "lead_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50,
+                "pattern": "^[A-Za-z0-9_.-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Source"
+          },
+          "privacy_consent": {
+            "type": "boolean",
+            "title": "Privacy Consent",
+            "description": "Must be true: the user accepted the privacy notice"
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Purpose"
+          },
+          "preferred_slots": {
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Preferred Slots"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Timezone"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "full_name",
+          "business_email",
+          "phone",
+          "country",
+          "privacy_consent",
+          "purpose",
+          "preferred_slots",
+          "timezone"
+        ],
+        "title": "MeetingRequestIn",
+        "description": "Request only: a meeting is confirmed later by staff after a real availability check."
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_SubmissionOut_"
+        },
+        "401": {
+          "description": "Unauthorized",
+          "schema": "ErrorResponse"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "404": {
+          "description": "Not Found",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/documents/upload": {
+    "POST": {
+      "summary": "Upload a supporting document (private storage, quarantined)",
+      "headers": [
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "Body_upload_api_v1_documents_upload_post",
+      "requestSchema": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "pdf, png, jpg, docx or xlsx"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/UploadPurpose"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvidenceCategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "purpose"
+        ],
+        "title": "Body_upload_api_v1_documents_upload_post"
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "schema": "app__common__responses__ApiResponse_DocumentOut___1"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "413": {
+          "description": "Request Entity Too Large",
+          "schema": "ErrorResponse"
+        },
+        "415": {
+          "description": "Unsupported Media Type",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        },
+        "503": {
+          "description": "Service Unavailable",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/privacy/requests": {
+    "POST": {
+      "summary": "Data access / correction / deletion request",
+      "headers": [
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "PrivacyRequestIn",
+      "requestSchema": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PrivacyRequestKind"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "kind"
+        ],
+        "title": "PrivacyRequestIn"
+      },
+      "responses": {
+        "201": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_dict_str__str__"
+        },
+        "401": {
+          "description": "Unauthorized",
+          "schema": "ErrorResponse"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "404": {
+          "description": "Not Found",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/privacy/requests/verify": {
+    "POST": {
+      "summary": "Confirm the email address of a privacy request (link from the email, single use)",
+      "headers": [],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "PrivacyVerifyIn",
+      "requestSchema": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 10,
+            "title": "Token"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "title": "PrivacyVerifyIn"
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_dict_str__str__"
+        },
+        "401": {
+          "description": "Unauthorized",
+          "schema": "ErrorResponse"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "404": {
+          "description": "Not Found",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/enquiries/{reference_number}/status": {
+    "GET": {
+      "summary": "Public status lookup (reference + lookup token)",
+      "headers": [
+        {
+          "name": "x-lookup-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Token returned at submission",
+            "title": "X-Lookup-Token"
+          }
+        }
+      ],
+      "pathParams": [
+        {
+          "name": "reference_number",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Reference Number"
+          }
+        }
+      ],
+      "queryParams": [],
+      "schemaName": null,
+      "requestSchema": null,
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_StatusOut_"
+        },
+        "404": {
+          "description": "Not Found",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Validation Error",
+          "schema": "HTTPValidationError"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/newsletter/subscribe": {
+    "POST": {
+      "summary": "Newsletter opt-in (consent recorded; nothing is sent by this API)",
+      "headers": [
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "NewsletterIn",
+      "requestSchema": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "consent": {
+            "type": "boolean",
+            "title": "Consent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "consent"
+        ],
+        "title": "NewsletterIn"
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_dict_str__str__"
+        },
+        "401": {
+          "description": "Unauthorized",
+          "schema": "ErrorResponse"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "404": {
+          "description": "Not Found",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/newsletter/unsubscribe": {
+    "POST": {
+      "summary": "Newsletter Unsubscribe",
+      "headers": [
+        {
+          "name": "x-bot-token",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X-Bot-Token"
+          }
+        }
+      ],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": "UnsubscribeIn",
+      "requestSchema": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "token": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 10,
+            "title": "Token"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "token"
+        ],
+        "title": "UnsubscribeIn"
+      },
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_NoneType_"
+        },
+        "401": {
+          "description": "Unauthorized",
+          "schema": "ErrorResponse"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "404": {
+          "description": "Not Found",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        },
+        "429": {
+          "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/content": {
+    "GET": {
+      "summary": "Published content: search, filter by type/category/tag",
+      "headers": [],
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q"
+          }
+        },
+        {
+          "name": "type",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContentType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          }
+        },
+        {
+          "name": "category",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          }
+        },
+        {
+          "name": "tag",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tag"
+          }
+        },
+        {
+          "name": "page",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "title": "Page"
+          }
+        },
+        {
+          "name": "page_size",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 1,
+            "default": 20,
+            "title": "Page Size"
+          }
+        }
+      ],
+      "schemaName": null,
+      "requestSchema": null,
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_list_PublicContent__"
+        },
+        "422": {
+          "description": "Validation Error",
+          "schema": "HTTPValidationError"
+        }
+      }
+    }
+  },
+  "/api/v1/content/{slug}": {
+    "GET": {
+      "summary": "Get Public",
+      "headers": [],
+      "pathParams": [
+        {
+          "name": "slug",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Slug"
+          }
+        }
+      ],
+      "queryParams": [],
+      "schemaName": null,
+      "requestSchema": null,
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_PublicContentDetail_"
+        },
+        "401": {
+          "description": "Unauthorized",
+          "schema": "ErrorResponse"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "404": {
+          "description": "Not Found",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/content/{slug}/download": {
+    "GET": {
+      "summary": "Download the attachment of published content",
+      "headers": [],
+      "pathParams": [
+        {
+          "name": "slug",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "title": "Slug"
+          }
+        }
+      ],
+      "queryParams": [],
+      "schemaName": null,
+      "requestSchema": null,
+      "responses": {
+        "200": {
+          "description": "Successful Response"
+        },
+        "401": {
+          "description": "Unauthorized",
+          "schema": "ErrorResponse"
+        },
+        "403": {
+          "description": "Forbidden",
+          "schema": "ErrorResponse"
+        },
+        "404": {
+          "description": "Not Found",
+          "schema": "ErrorResponse"
+        },
+        "409": {
+          "description": "Conflict",
+          "schema": "ErrorResponse"
+        },
+        "422": {
+          "description": "Unprocessable Entity",
+          "schema": "ErrorResponse"
+        }
+      }
+    }
+  },
+  "/api/v1/content/sitemap": {
+    "GET": {
+      "summary": "Slugs and last-modified times of published content (SEO)",
+      "headers": [],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": null,
+      "requestSchema": null,
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_list_SitemapEntry__"
+        }
+      }
+    }
+  },
+  "/api/v1/site/contact": {
+    "GET": {
+      "summary": "Verified contact details only; unconfirmed or omitted items are absent",
+      "headers": [],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": null,
+      "requestSchema": null,
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_dict_str__str__"
+        }
+      }
+    }
+  },
+  "/api/v1/catalog/project-categories": {
+    "GET": {
+      "summary": "Project categories, always labelled illustrative (PRD s.9, s.28)",
+      "headers": [],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": null,
+      "requestSchema": null,
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_list_ProjectCategoryOut__"
+        }
+      }
+    }
+  },
+  "/api/v1/catalog/partner-criteria": {
+    "GET": {
+      "summary": "Proposed screening criteria, pathways and submission checklist (PRD s.8)",
+      "headers": [],
+      "pathParams": [],
+      "queryParams": [],
+      "schemaName": null,
+      "requestSchema": null,
+      "responses": {
+        "200": {
+          "description": "Successful Response",
+          "schema": "ApiResponse_PartnerCriteriaOut_"
+        }
+      }
+    }
+  }
+}
