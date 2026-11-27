@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { CapabilityAccordion } from "@/components/services/AccentureEditorialGrid";
+import { DocumentProcessingTwoColumnCards } from "@/components/services/DocumentProcessingTwoColumnCards";
 import { Cta } from "@/components/ui";
 import {
   SERVICES,
@@ -60,6 +61,9 @@ export default function ServiceDetailPage({
   if (!service) notFound();
 
   const isIt = service.category === "it";
+  const isDocumentProcessingCategory =
+    service.slug === "data-entry-and-document-processing" ||
+    service.slug === "back-office-support";
 
   const categoryKey = SERVICE_TO_PROJECT_CATEGORY[service.slug];
   const enquiryHref = categoryKey
@@ -260,6 +264,18 @@ export default function ServiceDetailPage({
           />
         </div>
       </section>
+
+      {/* Relevant Solution Detail: Document processing & corporate back-office two-column pastel cards */}
+      {isDocumentProcessingCategory && (
+        <section
+          id="document-processing-back-office"
+          className="border-t border-navy/10 bg-white py-14 sm:py-18"
+        >
+          <div className="shell">
+            <DocumentProcessingTwoColumnCards />
+          </div>
+        </section>
+      )}
 
       {/* Structured Engagement CTA Banner */}
       <section className="border-t border-navy/10 bg-warm py-10 sm:py-12 lg:py-14">

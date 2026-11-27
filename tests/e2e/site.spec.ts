@@ -131,47 +131,59 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
       corridorSection.getByRole("link", { name: /Apply as a partner/i })
     ).toHaveAttribute("href", "/partnerships/apply");
 
-    // 2. Redesigned Services: Modern two-column card layout matching reference screenshot
-    const servicesSection = page.locator("section#services");
-    await expect(servicesSection).toBeVisible();
-    await expect(servicesSection.getByRole("heading", { name: /OUR.*SERVICES/i })).toBeVisible();
+    // 2. IT Solutions carousel (horizontal strip + right peek) & Non-IT asymmetrical bento grid
     await expect(
-      servicesSection.getByText(/Empowering Your Business with Tailored Solutions/i)
-    ).toBeVisible();
+      page.getByText(/Thirteen technology engineering and operational delivery capabilities/i)
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: /Partnership governance, coordinated across every engagement/i })
+    ).toHaveCount(0);
 
-    // Verify filter pills
-    const allTab = servicesSection.getByRole("tab", { name: /All Solutions/i });
-    const itTab = servicesSection.getByRole("tab", { name: /Enterprise IT/i });
-    const nonItTab = servicesSection.getByRole("tab", { name: /Non-IT Operations/i });
-    await expect(allTab).toBeVisible();
-    await expect(itTab).toBeVisible();
-    await expect(nonItTab).toBeVisible();
-
-    // Default "All Solutions" tab shows all 13 service cards
-    const serviceCards = servicesSection.locator("a[href^='/services/']").filter({
-      has: page.locator("h3"),
+    const itHeading = page.getByRole("heading", { name: "IT Solutions", exact: true });
+    const nonItHeading = page.getByRole("heading", {
+      name: /Non-IT & Business Operations/i,
     });
-    await expect(serviceCards).toHaveCount(13);
+    expect(
+      Number(await itHeading.evaluate((el) => getComputedStyle(el).fontWeight))
+    ).toBeGreaterThanOrEqual(700);
+    expect(
+      Number(await nonItHeading.evaluate((el) => getComputedStyle(el).fontWeight))
+    ).toBeGreaterThanOrEqual(700);
 
-    // Verify card structure: numbers, titles, links, images
-    await expect(servicesSection.getByRole("heading", { name: "ERP Solutions" })).toBeVisible();
-    await expect(servicesSection.getByRole("heading", { name: "Web Applications and Business Portals" })).toBeVisible();
-    await expect(servicesSection.getByRole("heading", { name: "Custom Software Development" })).toBeVisible();
+    const itContainer = itHeading.locator("..").locator("xpath=following-sibling::div[1]");
+    const itTrack = itContainer.locator("div.hidden.sm\\:block > div").nth(1);
+    const itCardLinks = itTrack.locator("> a");
+    const itTrackBox = await itTrack.boundingBox();
+    const itBoxes = await itCardLinks.evaluateAll((els) =>
+      els.map((e) => e.getBoundingClientRect())
+    );
+    expect(itBoxes).toHaveLength(6);
+    expect(Math.abs(itBoxes[0].top - itBoxes[5].top)).toBeLessThanOrEqual(5);
+    expect(Math.abs(itBoxes[0].height - itBoxes[5].height)).toBeLessThanOrEqual(4);
+    expect(itBoxes[3].left).toBeLessThan(itTrackBox!.x + itTrackBox!.width);
+    expect(itBoxes[3].right).toBeGreaterThan(itTrackBox!.x + itTrackBox!.width);
+    await expect(itCardLinks.locator("p")).toHaveCount(0);
 
-    // Filter to Enterprise IT
-    await itTab.click();
-    await expect(serviceCards).toHaveCount(6);
+    await itContainer.getByRole("button", { name: "Scroll IT solutions right" }).click();
+    await page.waitForTimeout(400);
+    const itScrollAfter = await itTrack.evaluate((el) => el.scrollLeft);
+    expect(itScrollAfter).toBeGreaterThan(0);
 
-    // Filter to Non-IT Operations
-    await nonItTab.click();
-    await expect(serviceCards).toHaveCount(7);
-
-    // Return to All Solutions
-    await allTab.click();
-    await expect(serviceCards).toHaveCount(13);
+    const nonItCardLinks = nonItHeading
+      .locator("..")
+      .locator("xpath=following-sibling::div[1]//div[contains(@class, 'lg:grid')]/a");
+    const nonItBoxes = await nonItCardLinks.evaluateAll((els) =>
+      els.map((e) => e.getBoundingClientRect())
+    );
+    expect(nonItBoxes).toHaveLength(7);
+    expect(nonItBoxes[0].height).toBeGreaterThan(nonItBoxes[1].height * 1.5);
+    expect(nonItBoxes[6].height).toBeGreaterThan(nonItBoxes[5].height * 1.5);
+    expect(Math.abs(nonItBoxes[0].height - nonItBoxes[6].height)).toBeLessThan(5);
+    await expect(nonItCardLinks.locator("p")).toHaveCount(0);
 
     if (SCREENSHOT_DIR) {
-      await servicesSection.screenshot({ path: path.join(SCREENSHOT_DIR, "updated-services-redesign.png") });
+      const nonItElem = nonItHeading.locator("..").locator("xpath=following-sibling::div[1]");
+      await nonItElem.screenshot({ path: path.join(SCREENSHOT_DIR, "updated-non-it-masonry.png") });
     }
 
     // 3. Six Structured Stages: removed completely from homepage as requested
@@ -805,14 +817,8 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     // Verify Non-IT cards: 2 (Healthcare) + 3 (Financial editorial) + 2 (Back-office) = 7 visible
     const nonItCards = nonItSection.locator("a:visible");
     expect(await nonItCards.count()).toBe(7);
+    await expect(nonItCards.locator("p")).toHaveCount(2);
     await expect(nonItCards.locator("h4")).toHaveCount(7);
-    // Document processing cards now display concise capability descriptions
-    await expect(
-      nonItSection.getByRole("heading", { name: "Data Entry and Document Processing" })
-    ).toBeVisible();
-    await expect(
-      nonItSection.getByRole("heading", { name: "Back-office Support" })
-    ).toBeVisible();
 
     // Capture desktop services redesign & section snapshots
     await itSection.screenshot({ path: path.join(SCREENSHOT_DIR, "services-it-solutions-desktop.png") });
@@ -866,6 +872,17 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await expect(
       page.getByText("Executed inside client-authorized operational & data access boundaries")
     ).toHaveCount(0);
+    // Confirm Document Processing section does NOT appear on unrelated service detail pages
+    await expect(page.locator("#document-processing-back-office")).toHaveCount(0);
+
+    // Confirm Document Processing section appears exclusively on relevant solution detail pages
+    await page.goto("/services/data-entry-and-document-processing", { waitUntil: "networkidle" });
+    await ensureImagesLoaded(page);
+    const docSection = page.locator("#document-processing-back-office");
+    await expect(docSection).toBeVisible();
+    await expect(docSection.getByRole("heading", { name: /Document processing/i })).toBeVisible();
+    await expect(docSection.getByRole("heading", { name: "Data Entry and Document Processing" })).toBeVisible();
+    await expect(docSection.getByRole("heading", { name: "Back-office Support" })).toBeVisible();
 
     // 4. Mobile inspection (375px)
     await page.setViewportSize({ width: 375, height: 812 });

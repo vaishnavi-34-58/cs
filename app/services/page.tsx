@@ -156,8 +156,8 @@ export default async function ServicesPage() {
               <FinancialOperationsThreeCard />
             </div>
 
-            {/* 3. Document processing & corporate back-office (Modern two-column card layout matching reference) */}
-            <div id="document-processing-back-office" className="border-t border-navy/15 pt-8 sm:pt-10">
+            {/* 3. Document processing & corporate back-office (modern two-column pastel cards) */}
+            <div className="border-t border-navy/15 pt-8 sm:pt-12">
               <DocumentProcessingTwoColumnCards />
             </div>
           </div>
