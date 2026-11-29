@@ -120,7 +120,15 @@ export const TurnstileWidget = forwardRef<TurnstileRef, TurnstileProps>(
       (code?: string) => {
         tokenRef.current = null;
         tokenConsumedRef.current = false;
-        const msg = code ? `Anti-bot check encountered an error (${code}).` : "Anti-bot check error.";
+        let msg = "Anti-bot check error.";
+        if (code === "110200" || (code && code.includes("110200"))) {
+          const host = typeof window !== "undefined" ? window.location.hostname : "this domain";
+          msg = `Domain not authorized (${code}). Add "${host}" to the Cloudflare Turnstile dashboard allowed hostnames.`;
+        } else if (code === "110100" || (code && code.includes("110100"))) {
+          msg = `Invalid Turnstile site key (${code}). Verify NEXT_PUBLIC_TURNSTILE_SITE_KEY.`;
+        } else if (code) {
+          msg = `Anti-bot check encountered an error (${code}).`;
+        }
         updateStatus("error", msg);
         onTokenChangeRef.current?.(null);
 

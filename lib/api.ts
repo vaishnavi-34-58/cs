@@ -165,7 +165,13 @@ export async function fetchBackendGet<T>(
     baseUrl?: string;
   }
 ): Promise<ApiResult<T>> {
-  const base = (options?.baseUrl || API_BASE_URL).replace(/\/$/, "");
+  const isLocalhost =
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1");
+  const base = (
+    options?.baseUrl ?? (isLocalhost ? "" : API_BASE_URL)
+  ).replace(/\/$/, "");
   const url = `${base}${path}`;
   try {
     const init: RequestInit & { next?: { revalidate: number } } = {
@@ -281,7 +287,13 @@ export async function fetchBackendPost<T>(
   body: unknown,
   options?: { headers?: Record<string, string>; baseUrl?: string }
 ): Promise<ApiResult<T>> {
-  const base = (options?.baseUrl || API_BASE_URL).replace(/\/$/, "");
+  const isLocalhost =
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1");
+  const base = (
+    options?.baseUrl ?? (isLocalhost ? "" : API_BASE_URL)
+  ).replace(/\/$/, "");
   const url = `${base}${path}`;
   try {
     const res = await fetch(url, {

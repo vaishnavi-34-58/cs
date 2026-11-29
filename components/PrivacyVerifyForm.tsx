@@ -55,8 +55,15 @@ export default function PrivacyVerifyForm({
     const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
 
     try {
+      const isLocalhost =
+        typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1");
       const targetUrl =
-        endpointOverride ?? `${API_BASE_URL}/api/v1/privacy/requests/verify`;
+        endpointOverride ??
+        (isLocalhost
+          ? "/api/v1/privacy/requests/verify"
+          : `${API_BASE_URL}/api/v1/privacy/requests/verify`);
       const res = await fetch(targetUrl, {
         method: "POST",
         headers: {

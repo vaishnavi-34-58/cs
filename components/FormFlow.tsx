@@ -358,16 +358,25 @@ export default function FormFlow({
       );
     }
 
+    const isLocalhost =
+      typeof window !== "undefined" &&
+      (window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1");
+
     const purpose = uploadPurpose ?? "project_attachment";
-    let baseApi = API_BASE_URL;
+    let baseApi = isLocalhost ? "" : API_BASE_URL;
     if (endpointOverride) {
       try {
         baseApi = new URL(endpointOverride).origin;
       } catch {
-        baseApi = API_BASE_URL;
+        baseApi = isLocalhost ? "" : API_BASE_URL;
       }
     }
-    const uploadUrl = `${baseApi}/api/v1/documents/upload`;
+    const uploadUrl = endpointOverride
+      ? `${baseApi}/api/v1/documents/upload`
+      : isLocalhost
+        ? "/api/v1/documents/upload"
+        : `${baseApi}/api/v1/documents/upload`;
     const uploadedIds: string[] = [];
 
     for (let idx = 0; idx < queue.length; idx += 1) {
@@ -506,7 +515,13 @@ export default function FormFlow({
       }
 
       setSubmittingPhase("Submitting to Coral Swift…");
-      const targetUrl = endpointOverride ?? `${API_BASE_URL}${submitPath}`;
+      const isLocalhost =
+        typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1");
+      const targetUrl =
+        endpointOverride ??
+        (isLocalhost ? submitPath : `${API_BASE_URL}${submitPath}`);
       const headers: Record<string, string> = {
         Accept: "application/json",
         "Content-Type": "application/json",
