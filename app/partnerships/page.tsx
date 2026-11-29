@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { PartnershipsReinhartHero } from "@/components/partnerships/PartnershipsReinhartHero";
 import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBorderDeliveryCorridor";
 import { QualificationPostureVerticalTabs } from "@/components/partnerships/QualificationPostureVerticalTabs";
 import { WhyPartnerTwoColumnGrid } from "@/components/partnerships/WhyPartnerTwoColumnGrid";
 import { MediaTile } from "@/components/media";
-import { Cta, PageHero } from "@/components/ui";
 import { PATHWAYS } from "@/lib/content";
 import { IMAGES } from "@/lib/images";
 
@@ -28,22 +28,7 @@ const PATHWAY_IMAGES: Record<string, { src: string; alt: string }> = {
 export default function PartnershipsPage() {
   return (
     <>
-      <PageHero
-        title="A structured partner ecosystem built for mutual credibility"
-        image={{
-          ...IMAGES.partnershipsHero,
-          priority: true,
-        }}
-      >
-        <div className="flex flex-wrap gap-3">
-          <Cta href="/partnerships/apply" arrow>
-            Start a partner application
-          </Cta>
-          <Cta href="/strategic-discussions" variant="line">
-            Strategic &amp; M&amp;A discussion
-          </Cta>
-        </div>
-      </PageHero>
+      <PartnershipsReinhartHero />
 
       <section id="pathways" className="bg-white">
         <div className="shell pt-4 sm:pt-6 lg:pt-8 pb-10 sm:pb-12 lg:pb-14">
@@ -67,7 +52,6 @@ export default function PartnershipsPage() {
                   image={PATHWAY_IMAGES[pathway.key]}
                   title={pathway.title}
                   support={pathway.criteriaNote}
-                  label={pathway.tag}
                   aspect="photo"
                   className="aspect-[0.85] rounded-xl md:aspect-auto md:min-h-[220px] md:h-[310px] md:rounded-none"
                   sizes="(max-width: 768px) 85vw, 33vw"

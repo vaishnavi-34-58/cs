@@ -25,27 +25,25 @@ const CARDS_DATA = [
   },
 ] as const;
 
-export function DocumentProcessingTwoColumnCards() {
+export function DocumentProcessingTwoColumnCards({
+  hideHeader = false,
+}: {
+  hideHeader?: boolean;
+} = {}) {
   return (
     <div
       className={`w-full ${SANS} [&_h3]:![font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] [&_h4]:![font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] [&_p]:![font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] [&_span]:![font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif]`}
     >
-      {/* Centered Section Header Matching Reference Layout */}
-      <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-14">
-        <div className="flex items-center justify-center gap-2 sm:gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-magenta mb-2.5">
-          <span>Operational Workflows</span>
-          <span className="text-slate-300 font-light select-none" aria-hidden="true">⇢</span>
-          <span>Enterprise Execution</span>
+      {!hideHeader && (
+        <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-14">
+          <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-navy">
+            Document processing &amp; corporate back-office
+          </h3>
+          <p className="mt-3 text-[14.5px] sm:text-base text-navy2/80 max-w-2xl mx-auto leading-relaxed">
+            High-volume data capture, document indexing, schema-compliant format conversion, and structured corporate back-office administration workflows.
+          </p>
         </div>
-        <h3 className="text-2xl sm:text-3xl lg:text-[38px] font-bold tracking-tight text-navy flex items-center justify-center gap-2.5 sm:gap-3.5 flex-wrap">
-          <span>Document processing</span>
-          <span className="text-slate-300 font-light text-xl sm:text-2xl select-none" aria-hidden="true">⇢</span>
-          <span>Corporate back-office</span>
-        </h3>
-        <p className="mt-3 text-[14.5px] sm:text-base text-navy2/80 max-w-2xl mx-auto leading-relaxed">
-          High-volume data capture, document indexing, schema-compliant format conversion, and structured corporate back-office administration workflows.
-        </p>
-      </div>
+      )}
 
       {/* Two-Column Responsive Card Grid: Desktop 2 cols, Tablet 2 cols, Mobile 1 col */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-8 items-stretch">

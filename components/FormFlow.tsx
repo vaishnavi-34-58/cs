@@ -2116,7 +2116,7 @@ function FieldControl({
                     id={`${id}-${idx}-contact`}
                     type="text"
                     value={ref.contact}
-                    placeholder="ref@client.com"
+                    placeholder="ref@example.com"
                     onChange={(e) => updateRef(idx, "contact", e.target.value)}
                     className={`${baseInputClass} ${borderClass}`}
                   />

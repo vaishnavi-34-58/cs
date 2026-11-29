@@ -22,10 +22,10 @@ describe("Header", () => {
     expect(linkLabels[0]).toBe("Home");
     expect(linkLabels).toContain("Solutions");
     expect(linkLabels).toContain("Partnerships");
-    expect(linkLabels).toContain("Opportunities");
-    expect(linkLabels).toContain("Strategic Discussions");
+    expect(linkLabels).not.toContain("Opportunities");
+    expect(linkLabels).not.toContain("Strategic Discussions");
     expect(linkLabels[linkLabels.length - 2]).toBe("About");
-    expect(linkLabels[linkLabels.length - 1]).toContain("Become a Partner");
+    expect(linkLabels[linkLabels.length - 1]).toContain("Partnerships");
 
     // Header no longer renders the top utility strip
     expect(

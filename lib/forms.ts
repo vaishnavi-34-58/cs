@@ -93,7 +93,6 @@ export const FILE_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".docx", ".xlsx
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_CHARS_RE = /^\+?[0-9][0-9\s\-().]{5,29}$/;
-const FREE_EMAIL_RE = /@(gmail|yahoo|hotmail|outlook)\./i;
 const URL_RE = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/[^\s]*)?$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^\d{2}:\d{2}$/;
@@ -338,9 +337,7 @@ export function validate(fields: Field[], values: Values): Record<string, string
       if (email.length > 254) {
         errors[field.name] = "Email address must be 254 characters or fewer.";
       } else if (!EMAIL_RE.test(email)) {
-        errors[field.name] = "Enter a valid email address, like name@company.com.";
-      } else if (!field.allowFreeEmail && FREE_EMAIL_RE.test(email)) {
-        errors[field.name] = "Use a business email address.";
+        errors[field.name] = "Enter a valid email address, like name@example.com.";
       }
     }
 

@@ -474,16 +474,16 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    // Verify primary navigation exact sequence: 1. About, 2. Solutions, 3. Partnerships, 4. Opportunities, 5. Strategic Discussions
+    // Verify primary navigation sequence: Home, Solutions, Partnerships, About (Opportunities and Strategic Discussions removed)
     const mainNav = page.locator("header nav[aria-label='Main']");
     const navText = await mainNav.innerText();
     const navItems = navText.split("\n").map((s) => s.trim()).filter(Boolean);
     expect(navItems[0]).toBe("Home");
     expect(navItems[1]).toBe("Solutions");
     expect(navItems[2]).toBe("Partnerships");
-    expect(navItems[3]).toBe("Opportunities");
-    expect(navItems[4]).toBe("Strategic Discussions");
-    expect(navItems[5]).toBe("About");
+    expect(navItems[3]).toBe("About");
+    expect(navItems).not.toContain("Opportunities");
+    expect(navItems).not.toContain("Strategic Discussions");
 
     // Verify top utility strip is removed completely from header
     await expect(
@@ -700,8 +700,8 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
 
     // 4. Meetings request form (+ TimezoneHelper, slot conversion preview, & optional 3rd slot)
     await page.goto("/meetings", { waitUntil: "networkidle" });
-    await expect(page.getByText("International Overlap Clock (UTC Anchor)")).toBeVisible();
-    await page.getByLabel(/Contact person/i).fill("Samira Patel");
+    await expect(page.getByText("Schedule a structured capability conversation")).toBeVisible();
+    await page.getByLabel(/Contact person|Full name/i).fill("Samira Patel");
     await page.getByLabel(/Business email|Email/i).fill("samira@meridiansys.example");
     await page.getByLabel(/Phone number/i).fill("+1 555 222 3333");
     await page.getByLabel(/^Country/i).selectOption("US");
@@ -762,7 +762,7 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await ensureImagesLoaded(page);
 
     // Hero and badges
-    await expect(page.locator("h1")).toContainText(/IT and Non[-‑]IT solutions coordinated/i);
+    await expect(page.locator("h1")).toContainText(/Technology that/i);
     await expect(page.getByText("Coral Swift · Enterprise Solutions")).toBeVisible();
 
     // Verify secondary navigation bar is removed from Solutions page
@@ -776,31 +776,9 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
       page.locator("text='Partnership services & delivery coordination'")
     ).toHaveCount(0);
 
-    // Interactive capability explorer
-    const explorer = page.locator("section#capability-explorer");
-    await expect(explorer).toBeVisible();
-    // Filter tabs
-    const nonItFilter = explorer.getByRole("tab", { name: /Non-IT/i });
-    await nonItFilter.click();
-    // After clicking Non-IT, Medical Coding and Billing should be present and selectable
-    const medicalBtn = explorer.getByRole("button", { name: /Medical Coding and Billing/i });
-    await expect(medicalBtn).toBeVisible();
-    await medicalBtn.click();
-    // Spotlight preview should update
-    const spotlight = explorer.locator("[aria-live='polite']");
-    await expect(spotlight).toContainText("Medical Coding and Billing");
-    await expect(spotlight.getByRole("link", { name: /Inspect full capability/i })).toHaveAttribute(
-      "href",
-      "/services/medical-coding-and-billing"
-    );
-
-    // Switch back to IT filter
-    const itFilter = explorer.getByRole("tab", { name: /IT Solutions/i });
-    await itFilter.click();
-    const erpBtn = explorer.getByRole("button", { name: /ERP Solutions/i });
-    await expect(erpBtn).toBeVisible();
-    await erpBtn.click();
-    await expect(spotlight).toContainText("ERP Solutions");
+    // Capability explorer removed completely as requested
+    await expect(page.locator("section#capability-explorer")).toHaveCount(0);
+    await expect(page.getByText("Thirteen capabilities to execute with discipline")).toHaveCount(0);
 
     // IT & Technology Solutions horizontal carousel & Non-IT sections
     const itSection = page.locator("section#it-solutions");
@@ -851,7 +829,9 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     const accordionSection = page.locator("section#capabilities");
     await expect(accordionSection).toBeVisible();
     await expect(accordionSection.locator("button[aria-expanded]")).toHaveCount(0);
-    await expect(accordionSection.getByText("Assessed Capability").first()).toBeVisible();
+    await expect(accordionSection.getByRole("heading", { name: "What This Service Covers" })).toBeVisible();
+    await expect(accordionSection.getByText("Assessed Capability")).toHaveCount(0);
+    await expect(accordionSection.getByText("Active scope")).toHaveCount(0);
 
     if (SCREENSHOT_DIR) {
       await accordionSection.screenshot({ path: path.join(SCREENSHOT_DIR, "updated-core-capabilities.png") });
@@ -880,7 +860,7 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await ensureImagesLoaded(page);
     const docSection = page.locator("#document-processing-back-office");
     await expect(docSection).toBeVisible();
-    await expect(docSection.getByRole("heading", { name: /Document processing/i })).toBeVisible();
+    await expect(docSection.getByRole("heading", { name: "Document processing & corporate back-office" })).toBeVisible();
     await expect(docSection.getByRole("heading", { name: "Data Entry and Document Processing" })).toBeVisible();
     await expect(docSection.getByRole("heading", { name: "Back-office Support" })).toBeVisible();
 

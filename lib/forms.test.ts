@@ -53,14 +53,19 @@ describe("validate()", () => {
     expect(errors.consent).toBe("You need to agree to continue.");
   });
 
-  it("enforces maxLength, business email domain rules, and phone constraints", () => {
-    for (const domain of ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com"]) {
+  it("enforces maxLength, allows both personal and business email domains, and checks phone constraints", () => {
+    for (const domain of ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "company.com"]) {
       expect(
         validate([{ name: "email", label: "Business email", type: "email", required: true }], {
           email: `user@${domain}`,
         }).email
-      ).toBe("Use a business email address.");
+      ).toBeUndefined();
     }
+    expect(
+      validate([{ name: "email", label: "Business email", type: "email", required: true }], {
+        email: "invalid-email-string",
+      }).email
+    ).toBe("Enter a valid email address, like name@example.com.");
 
     const tooLong = validate(
       [

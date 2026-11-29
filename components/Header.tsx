@@ -13,8 +13,6 @@ const PRIMARY_NAV = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Solutions", dropdown: "solutions" as const },
   { href: "/partnerships", label: "Partnerships", dropdown: "partnerships" as const },
-  { href: "/project-opportunities", label: "Opportunities" },
-  { href: "/strategic-discussions", label: "Strategic Discussions" },
   { href: "/about", label: "About" },
 ];
 
@@ -96,7 +94,7 @@ export default function Header() {
           {/* Desktop navigation */}
           <nav
             aria-label="Main"
-            className="hidden items-center gap-1 xl:gap-2 text-[14px] font-serif font-medium text-white lg:flex"
+            className="hidden items-center gap-2 xl:gap-4 text-[14px] font-serif font-medium text-white lg:flex"
           >
             {PRIMARY_NAV.map((item) => {
               if (item.dropdown === "solutions") {
@@ -109,7 +107,7 @@ export default function Header() {
                       aria-controls="desktop-solutions-menu"
                       aria-haspopup="true"
                       onClick={() => toggleDropdown("solutions")}
-                      className={`inline-flex items-center gap-1 px-2.5 py-6 xl:px-3 text-white transition-colors duration-150 ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-6 xl:px-4 text-white transition-colors duration-150 ${
                         isActive("/services")
                           ? "font-bold text-white"
                           : "text-white/90 hover:text-white"
@@ -234,7 +232,7 @@ export default function Header() {
                       aria-controls="desktop-partnerships-menu"
                       aria-haspopup="true"
                       onClick={() => toggleDropdown("partnerships")}
-                      className={`inline-flex items-center gap-1 px-2.5 py-6 xl:px-3 text-white transition-colors duration-150 ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-6 xl:px-4 text-white transition-colors duration-150 ${
                         isActive("/partnerships")
                           ? "font-bold text-white"
                           : "text-white/90 hover:text-white"
@@ -287,7 +285,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`whitespace-nowrap px-2.5 py-6 xl:px-3 text-white transition-colors duration-150 ${
+                  className={`whitespace-nowrap px-3 py-6 xl:px-4 text-white transition-colors duration-150 ${
                     isActive(item.href)
                       ? "font-bold text-white"
                       : "text-white/90 hover:text-white"
@@ -300,9 +298,9 @@ export default function Header() {
 
             <Link
               href="/partnerships/apply"
-              className="group relative ml-3 hidden items-center justify-center border border-white/40 bg-transparent px-4 py-2 text-[13.5px] font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/10 lg:inline-flex xl:ml-4"
+              className="group relative ml-4 hidden items-center justify-center border border-white/40 bg-transparent px-4 py-2 text-[13.5px] font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/10 lg:inline-flex xl:ml-6"
             >
-              <span>Become a Partner</span>
+              <span>Partnerships</span>
               <ArrowUpRight
                 className="ml-1.5 h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
@@ -459,8 +457,6 @@ export default function Header() {
               </li>
 
               {[
-                { href: "/project-opportunities", label: "Opportunities" },
-                { href: "/strategic-discussions", label: "Strategic Discussions" },
                 { href: "/about", label: "About" },
               ].map((item) => (
                 <li key={item.href}>
@@ -482,7 +478,7 @@ export default function Header() {
               onClick={() => setMobileOpen(false)}
               className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 border border-navy bg-navy px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-magenta"
             >
-              <span>Become a Partner</span>
+              <span>Partnerships</span>
               <ArrowUpRight
                 className="h-4 w-4"
                 aria-hidden="true"

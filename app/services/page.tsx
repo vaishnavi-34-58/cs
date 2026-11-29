@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { ServicesNewfrontHero } from "@/components/services/ServicesNewfrontHero";
 import { ItSolutionsAutoCarousel } from "@/components/services/ItSolutionsAutoCarousel";
 import { FinancialOperationsThreeCard } from "@/components/services/FinancialOperationsThreeCard";
 import { HealthcareAngledPanels } from "@/components/services/HealthcareAngledPanels";
 import { DocumentProcessingTwoColumnCards } from "@/components/services/DocumentProcessingTwoColumnCards";
-import { InteractiveCapabilityExplorer } from "@/components/services/InteractiveCapabilityExplorer";
 import { Cta } from "@/components/ui";
 import { getProjectCategories } from "@/lib/api";
 import { PROJECT_CATEGORY_META } from "@/lib/content";
-import { IMAGES } from "@/lib/images";
 import {
   IT_SERVICES,
-  SERVICES,
 } from "@/lib/services-data";
 
 export const metadata: Metadata = {
@@ -56,58 +53,8 @@ export default async function ServicesPage() {
 
   return (
     <>
-      {/* Accenture-inspired dark editorial split hero */}
-      <section className="relative overflow-hidden bg-[#061028] text-white">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-magenta/15 blur-3xl"
-        />
-        <div className="shell relative z-10 min-h-[500px] lg:min-h-[540px] xl:min-h-[560px] flex items-center py-16 sm:py-20 lg:py-24 xl:py-28">
-          <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
-                Coral Swift · Enterprise Solutions
-              </p>
-              <h1 className="mt-3 text-balance font-heading text-3xl font-bold leading-[1.1] tracking-tight !text-white sm:text-4xl lg:text-[46px]">
-                IT and Non&#8209;IT solutions coordinated for predictable execution
-              </h1>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Cta href="/project-opportunities" variant="light" arrow>
-                  Submit a requirement
-                </Cta>
-                <a
-                  href="#capability-explorer"
-                  className="inline-flex min-h-[44px] items-center gap-2 border border-white/25 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-orange hover:text-orange"
-                >
-                  <span>Browse all 13 capabilities</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[360px] xl:h-[400px] w-full overflow-hidden rounded-xl sm:rounded-2xl border border-white/15 bg-navy shadow-2xl">
-                <Image
-                  src={IMAGES.servicesHero.src}
-                  alt={IMAGES.servicesHero.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-tr from-[#061028]/60 via-transparent to-transparent"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive 13-Capability Index & Live Spotlight */}
-      <InteractiveCapabilityExplorer services={SERVICES} />
+      {/* NEWFRONT-inspired dark minimal technology hero */}
+      <ServicesNewfrontHero />
 
       {/* IT & Technology Solutions: Clean horizontal card-carousel with slow automatic scrolling */}
       <section id="it-solutions" className="scroll-mt-32 overflow-hidden bg-white">
@@ -157,8 +104,13 @@ export default async function ServicesPage() {
             </div>
 
             {/* 3. Document processing & corporate back-office (modern two-column pastel cards) */}
-            <div className="border-t border-navy/15 pt-8 sm:pt-12">
-              <DocumentProcessingTwoColumnCards />
+            <div>
+              <div className="mb-6 border-t border-navy/15 pt-6">
+                <h3 className="font-heading text-2xl font-bold text-navy">
+                  Document processing &amp; corporate back-office
+                </h3>
+              </div>
+              <DocumentProcessingTwoColumnCards hideHeader />
             </div>
           </div>
         </div>
@@ -169,9 +121,6 @@ export default async function ServicesPage() {
         <div className="shell py-10 sm:py-12 lg:py-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-magenta">
-                Representative Scopes
-              </p>
               <h2 className="mt-2 font-heading text-2xl font-bold text-navy sm:text-3xl">
                 Illustrative project opportunity categories
               </h2>

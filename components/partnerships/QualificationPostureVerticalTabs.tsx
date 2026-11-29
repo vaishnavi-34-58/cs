@@ -7,7 +7,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 export type QualificationTrack = {
   key: string;
   index: string; // e.g. "01"
-  tag: string; // e.g. "Executive Track"
+  tag?: string;
   title: string;
   shortSummary: string;
   supportingLabel: string;
@@ -24,7 +24,7 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
   {
     key: "strategic_merger_integration",
     index: "01",
-    tag: "Executive Track",
+    tag: "",
     title: "Strategic merger / integration",
     shortSummary: "Confidential executive review for structural alignment.",
     supportingLabel: "CONFIDENTIAL EXECUTIVE REVIEW",
@@ -42,7 +42,7 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
   {
     key: "direct_project_engagement",
     index: "02",
-    tag: "Direct Track",
+    tag: "",
     title: "Direct project engagement",
     shortSummary: "Direct delivery allocation for established partners.",
     supportingLabel: "PROPOSED CRITERIA APPLY",
@@ -60,7 +60,7 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
   {
     key: "vendor_subcontracting",
     index: "03",
-    tag: "Specialized Track",
+    tag: "",
     title: "Vendor / subcontracting",
     shortSummary: "Scoped package allocation for specialized domain teams.",
     supportingLabel: "DOMAIN & SLA APPROVAL",
@@ -151,21 +151,9 @@ export function QualificationPostureVerticalTabs({
                   >
                     {/* Content Block */}
                     <div className="pl-5 sm:pl-6 w-full">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
-                            isSelected
-                              ? "text-orange"
-                              : "text-navy/50 group-hover:text-navy/70"
-                          }`}
-                        >
-                          {track.tag}
-                        </span>
-                      </div>
-
                       {/* Main Title */}
                       <h3
-                        className={`mt-2 font-heading text-xl sm:text-2xl font-bold transition-colors duration-200 ${
+                        className={`font-heading text-xl sm:text-2xl font-bold transition-colors duration-200 ${
                           isSelected
                             ? "text-navy"
                             : "text-navy/40 group-hover:text-navy/70"

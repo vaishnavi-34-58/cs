@@ -290,7 +290,7 @@ export const SERVICE_CATEGORY_OPTIONS = [
 export const PATHWAYS = [
   {
     key: "strategic_merger_integration",
-    tag: "Executive Track",
+    tag: "",
     title: "Strategic merger / integration",
     description:
       "For established organizations exploring deeper structural alignment, shared international reach, or strategic integration, subject to comprehensive legal, financial, and operational due diligence.",
@@ -300,7 +300,7 @@ export const PATHWAYS = [
   },
   {
     key: "direct_project_engagement",
-    tag: "Direct Track",
+    tag: "",
     title: "Direct project engagement",
     description:
       "For financially established delivery partners meeting proposed direct-allocation thresholds (including INR 2 crore turnover benchmark) and project-specific technical qualifications.",
@@ -310,7 +310,7 @@ export const PATHWAYS = [
   },
   {
     key: "vendor_subcontracting",
-    tag: "Specialized Track",
+    tag: "",
     title: "Vendor / subcontracting",
     description:
       "For specialized technology or operational firms demonstrating strong domain execution and service-level discipline, subject to separate scoping and commercial approval.",

@@ -32,10 +32,6 @@ export function HealthcareAngledPanels() {
             clipPath: "polygon(0 0, 100% 0, calc(100% - 40px) 100%, 0 100%)",
           }}
         >
-          <span
-            className="block h-1 w-12 rounded-full bg-orange mb-4"
-            aria-hidden="true"
-          />
           <h3 className="font-heading text-2xl font-bold leading-[1.15] tracking-tight !text-white lg:text-[28px]">
             Healthcare administration &amp; coding
           </h3>
@@ -114,10 +110,6 @@ export function HealthcareAngledPanels() {
       <div className="md:hidden flex flex-col w-full divide-y divide-white/15">
         {/* Navy Header Panel */}
         <div className="bg-[#080B2E] p-6 text-white">
-          <span
-            className="block h-1 w-10 rounded-full bg-orange mb-3"
-            aria-hidden="true"
-          />
           <h3 className="font-heading text-xl font-bold leading-tight !text-white">
             Healthcare administration &amp; coding
           </h3>

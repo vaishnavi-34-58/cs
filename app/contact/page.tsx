@@ -78,7 +78,7 @@ const steps: Step[] = [
         required: true,
         maxLength: 254,
         span: 1,
-        placeholder: "name@company.com",
+        placeholder: "name@example.com",
       },
       {
         name: "phone",

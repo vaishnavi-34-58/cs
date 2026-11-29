@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { AboutWalkerHero } from "@/components/about/AboutWalkerHero";
 import { AboutPrinciplesCards } from "@/components/about/AboutPrinciplesCards";
 import { FlipDimensionCards } from "@/components/about/FlipDimensionCards";
 import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBorderDeliveryCorridor";
-import { Cta } from "@/components/ui";
-import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "About",
@@ -21,59 +20,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      {/* 1. Accenture-Inspired Dark Editorial Split Hero */}
-      <section
-        id="overview"
-        className="relative overflow-hidden bg-[#061028] text-white"
-      >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange/10 blur-3xl"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-magenta/10 blur-3xl"
-        />
-
-        <div className="shell relative z-10 min-h-[500px] lg:min-h-[540px] xl:min-h-[560px] flex items-center py-16 sm:py-20 lg:py-24 xl:py-28">
-          <div className="grid w-full gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
-                Coral Swift · Cross-Border Platform
-              </p>
-              <h1 className="mt-3 text-balance font-heading text-3xl font-bold leading-[1.1] tracking-tight !text-white sm:text-4xl lg:text-[46px]">
-                A platform built on disciplined cross-border delivery
-              </h1>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Cta href="/services" variant="light" arrow>
-                  Explore solutions
-                </Cta>
-                <Cta href="/partnerships" variant="light-line">
-                  Review partnerships
-                </Cta>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[360px] xl:h-[400px] w-full overflow-hidden rounded-2xl border border-white/15 bg-navy shadow-2xl">
-                <Image
-                  src={IMAGES.aboutHero.src}
-                  alt={IMAGES.aboutHero.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-tr from-[#061028]/70 via-transparent to-transparent"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Walker & Dunlop-Inspired Editorial Full-Bleed Hero */}
+      <AboutWalkerHero />
 
       {/* 4. Vision, Mission & Core Values — Three-Column Reference Layout */}
       <section id="purpose" className="scroll-mt-32 bg-white py-14 sm:py-16 lg:py-20 border-t border-gray-100">

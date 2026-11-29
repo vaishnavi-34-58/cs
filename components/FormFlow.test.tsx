@@ -104,7 +104,7 @@ async function fillValidContact(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe("FormFlow", () => {
-  it("validates required fields and blocks free consumer email providers", async () => {
+  it("validates required fields and accepts both personal and business email addresses", async () => {
     const user = userEvent.setup();
     render(
       <FormFlow
@@ -118,9 +118,14 @@ describe("FormFlow", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Fix the highlighted fields");
     expect(screen.getByText("Enter contact person.")).toBeInTheDocument();
 
+    await user.type(screen.getByLabelText(/Business email|Email/i), "invalid-email");
+    await user.click(screen.getByRole("button", { name: "Send enquiry" }));
+    expect(screen.getByText("Enter a valid email address, like name@example.com.")).toBeInTheDocument();
+
+    await user.clear(screen.getByLabelText(/Business email|Email/i));
     await user.type(screen.getByLabelText(/Business email|Email/i), "alice@gmail.com");
     await user.click(screen.getByRole("button", { name: "Send enquiry" }));
-    expect(screen.getByText("Use a business email address.")).toBeInTheDocument();
+    expect(screen.queryByText("Use a business email address.")).not.toBeInTheDocument();
   });
 
   it("shows honest blocked state and preserves answers when bot verification is unconfigured", async () => {

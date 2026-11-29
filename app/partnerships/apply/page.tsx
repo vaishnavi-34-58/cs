@@ -93,8 +93,7 @@ const steps: Step[] = [
         required: true,
         maxLength: 254,
         span: 1,
-        placeholder: "name@company.com",
-        help: "Corporate domain email address required.",
+        placeholder: "name@example.com",
       },
       {
         name: "phone",
@@ -323,12 +322,6 @@ export default function PartnerApplicationPage() {
       sidebarEyebrow="PARTNER QUALIFICATION"
       sidebarTitle="Become a Coral Swift delivery partner"
       sidebarDescription="Four short steps. Save and continue anytime."
-      sidebarChecklist={[
-        "Registration proof",
-        "3-year history",
-        "Financial statements",
-        "Two references",
-      ]}
       reviewTitle="Review & submit"
       reviewButtonLabel="Review application"
       submitLabel="Submit application"
