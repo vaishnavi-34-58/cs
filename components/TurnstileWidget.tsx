@@ -64,8 +64,10 @@ export const TurnstileWidget = forwardRef<TurnstileRef, TurnstileProps>(
     const widgetIdRef = useRef<string | null>(null);
     const tokenRef = useRef<string | null>(null);
     const tokenConsumedRef = useRef<boolean>(false);
-    const pendingTokenResolverRef = useRef<((token: string) => void) | null>(null);
-    const pendingTokenRejecterRef = useRef<((err: Error) => void) | null>(null);
+    const pendingResolversRef = useRef<
+      Array<{ resolve: (token: string) => void; reject: (err: Error) => void }>
+    >([]);
+    const pendingTokenPromiseRef = useRef<Promise<string> | null>(null);
     const resetTimerRef = useRef<NodeJS.Timeout | null>(null);
 
     const onTokenChangeRef = useRef(onTokenChange);
@@ -97,13 +99,17 @@ export const TurnstileWidget = forwardRef<TurnstileRef, TurnstileProps>(
         updateStatus("ready");
         onTokenChangeRef.current?.(tok);
 
-        if (pendingTokenResolverRef.current) {
-          if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-          const resolve = pendingTokenResolverRef.current;
-          pendingTokenResolverRef.current = null;
-          pendingTokenRejecterRef.current = null;
+        if (resetTimerRef.current) {
+          clearTimeout(resetTimerRef.current);
+          resetTimerRef.current = null;
+        }
+        pendingTokenPromiseRef.current = null;
+
+        if (pendingResolversRef.current.length > 0) {
+          const waiting = pendingResolversRef.current.slice();
+          pendingResolversRef.current = [];
           tokenConsumedRef.current = true;
-          resolve(tok);
+          waiting.forEach((p) => p.resolve(tok));
         }
       },
       [updateStatus]
@@ -132,12 +138,16 @@ export const TurnstileWidget = forwardRef<TurnstileRef, TurnstileProps>(
         updateStatus("error", msg);
         onTokenChangeRef.current?.(null);
 
-        if (pendingTokenRejecterRef.current) {
-          if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-          const reject = pendingTokenRejecterRef.current;
-          pendingTokenResolverRef.current = null;
-          pendingTokenRejecterRef.current = null;
-          reject(new Error(msg));
+        if (resetTimerRef.current) {
+          clearTimeout(resetTimerRef.current);
+          resetTimerRef.current = null;
+        }
+        pendingTokenPromiseRef.current = null;
+
+        if (pendingResolversRef.current.length > 0) {
+          const waiting = pendingResolversRef.current.slice();
+          pendingResolversRef.current = [];
+          waiting.forEach((p) => p.reject(new Error(msg)));
         }
       },
       [updateStatus]
@@ -147,6 +157,14 @@ export const TurnstileWidget = forwardRef<TurnstileRef, TurnstileProps>(
       tokenRef.current = null;
       tokenConsumedRef.current = false;
       onTokenChangeRef.current?.(null);
+
+      if (resetTimerRef.current) {
+        clearTimeout(resetTimerRef.current);
+        resetTimerRef.current = null;
+      }
+      pendingTokenPromiseRef.current = null;
+      pendingResolversRef.current = [];
+
       if (typeof window !== "undefined" && window.turnstile && widgetIdRef.current) {
         try {
           window.turnstile.reset(widgetIdRef.current);
@@ -160,7 +178,22 @@ export const TurnstileWidget = forwardRef<TurnstileRef, TurnstileProps>(
     useImperativeHandle(
       ref,
       () => ({
-        getToken: () => (tokenConsumedRef.current ? null : tokenRef.current),
+        getToken: () => {
+          if (tokenConsumedRef.current) return null;
+          if (tokenRef.current) return tokenRef.current;
+          if (typeof window !== "undefined" && window.turnstile && widgetIdRef.current) {
+            try {
+              const liveResp = window.turnstile.getResponse(widgetIdRef.current);
+              if (liveResp && liveResp.length > 0) {
+                tokenRef.current = liveResp;
+                return liveResp;
+              }
+            } catch {
+              // ignore
+            }
+          }
+          return null;
+        },
         isConfigured: Boolean(siteKey),
         reset: resetWidget,
         getFreshToken: async (): Promise<string> => {
@@ -168,6 +201,26 @@ export const TurnstileWidget = forwardRef<TurnstileRef, TurnstileProps>(
             throw new Error(
               "Cloudflare Turnstile site key is not configured. Missing NEXT_PUBLIC_TURNSTILE_SITE_KEY."
             );
+          }
+
+          // 1. If we already have an unused valid token, use and mark as consumed
+          if (tokenRef.current && !tokenConsumedRef.current) {
+            tokenConsumedRef.current = true;
+            return tokenRef.current;
+          }
+
+          // 2. Check if widget already has an active live token via getResponse
+          if (!tokenConsumedRef.current && typeof window !== "undefined" && window.turnstile && widgetIdRef.current) {
+            try {
+              const liveResp = window.turnstile.getResponse(widgetIdRef.current);
+              if (liveResp && liveResp.length > 0) {
+                tokenRef.current = liveResp;
+                tokenConsumedRef.current = true;
+                return liveResp;
+              }
+            } catch {
+              // ignore
+            }
           }
 
           if (status === "expired") {
@@ -178,48 +231,57 @@ export const TurnstileWidget = forwardRef<TurnstileRef, TurnstileProps>(
 
           if (status === "error") {
             throw new Error(
-              "Anti-bot check encountered an error. Please refresh and try again."
+              errorMessage || "Anti-bot check encountered an error. Please refresh and try again."
             );
           }
 
-          // If we have an unused, valid token, use and mark as consumed
-          if (tokenRef.current && !tokenConsumedRef.current) {
-            tokenConsumedRef.current = true;
-            return tokenRef.current;
+          // 3. Return existing in-flight acquisition promise if already pending
+          if (pendingTokenPromiseRef.current) {
+            return pendingTokenPromiseRef.current;
           }
 
-          // Need a fresh token (e.g. prior token was consumed or widget is waiting):
-          // If widget has not yet produced a token and is not ready:
-          if (!tokenRef.current && !widgetIdRef.current) {
+          // 4. Need a fresh token from Turnstile (e.g. prior token was consumed):
+          if (!widgetIdRef.current) {
             throw new Error(
-              "Anti-bot check is loading. Please wait a moment and try again."
+              "Anti-bot check is initializing. Please wait a moment and try again."
             );
           }
 
-          return new Promise<string>((resolve, reject) => {
-            pendingTokenResolverRef.current = resolve;
-            pendingTokenRejecterRef.current = reject;
+          const promise = new Promise<string>((resolve, reject) => {
+            pendingResolversRef.current.push({ resolve, reject });
 
-            if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-            resetTimerRef.current = setTimeout(() => {
-              pendingTokenResolverRef.current = null;
-              pendingTokenRejecterRef.current = null;
-              reject(
-                new Error(
-                  "Turnstile verification timed out while acquiring anti-bot token. Please complete the verification."
-                )
-              );
-            }, 25_000);
+            if (!resetTimerRef.current) {
+              resetTimerRef.current = setTimeout(() => {
+                resetTimerRef.current = null;
+                pendingTokenPromiseRef.current = null;
+                const waiting = pendingResolversRef.current.slice();
+                pendingResolversRef.current = [];
+                waiting.forEach((p) =>
+                  p.reject(
+                    new Error(
+                      "Turnstile verification timed out while acquiring anti-bot token. Please complete the verification."
+                    )
+                  )
+                );
+              }, 20_000);
+            }
 
             if (typeof window !== "undefined" && window.turnstile && widgetIdRef.current) {
-              window.turnstile.reset(widgetIdRef.current);
+              try {
+                window.turnstile.reset(widgetIdRef.current);
+              } catch {
+                // ignore reset error
+              }
             } else {
               reject(new Error("Turnstile widget is not ready."));
             }
           });
+
+          pendingTokenPromiseRef.current = promise;
+          return promise;
         },
       }),
-      [siteKey, resetWidget, status]
+      [siteKey, resetWidget, status, errorMessage]
     );
 
     useEffect(() => {

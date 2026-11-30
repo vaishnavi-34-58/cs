@@ -21,7 +21,7 @@ const CARDS_DATA = [
     slug: "back-office-support",
     title: "Back-office Support",
     shortSummary:
-      "Structured corporate administration, order management, vendor coordination, billing reconciliation, and operational queues.",
+      "Structured office administration, order management, vendor coordination, billing record matching, and daily operational tasks.",
   },
 ] as const;
 

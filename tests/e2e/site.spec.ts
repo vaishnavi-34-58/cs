@@ -251,13 +251,13 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     expect(footerCols).toHaveLength(4);
     expect(Math.abs(footerCols[0].top - footerCols[3].top)).toBeLessThanOrEqual(5);
 
-    // Official partnership statement and address are visible
+    // Official partnership statement is visible; address removed
     await expect(
       page.locator("footer").getByText(/Officially partnered with VPD Technologies/i)
     ).toBeVisible();
     await expect(
       page.locator("footer").getByText(/JQ CHAMBERS/i)
-    ).toBeVisible();
+    ).toHaveCount(0);
 
     // Old legal disclaimer must be completely removed
     await expect(

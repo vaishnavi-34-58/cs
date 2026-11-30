@@ -42,7 +42,7 @@ const FOOTER_COLUMNS = [
   {
     heading: "Engagement",
     links: [
-      { label: "Partnership ecosystem", href: "/partnerships" },
+      { label: "Partnership network", href: "/partnerships" },
       { label: "Partner application", href: "/partnerships/apply" },
       { label: "Project opportunities", href: "/project-opportunities" },
       { label: "Strategic discussions", href: "/strategic-discussions" },
@@ -69,7 +69,10 @@ interface FooterProps {
 export default function Footer({ forceShowQuickActions = false }: FooterProps) {
   const pathname = usePathname();
   const isHomepage = pathname === "/";
-  const showQuickActions = forceShowQuickActions || !isHomepage;
+  const isServiceDetailPage =
+    Boolean(pathname?.startsWith("/services/")) && pathname !== "/services";
+  const showQuickActions =
+    forceShowQuickActions || (!isHomepage && !isServiceDetailPage);
 
   return (
     <footer className="border-t border-gray-200 bg-white text-[#080D2E]">
@@ -127,16 +130,6 @@ export default function Footer({ forceShowQuickActions = false }: FooterProps) {
               Officially partnered with{" "}
               <span className="font-semibold text-[#080D2E]">VPD Technologies</span>.
             </p>
-
-            {/* 3. Official Registered Address */}
-            <address className="mt-4 not-italic text-xs sm:text-[12.5px] leading-relaxed text-[#080D2E]/70">
-              <span className="block font-semibold text-[#080D2E]">
-                JQ CHAMBERS
-              </span>
-              <span className="block">Dr No. 3-50/5, Plot No. 5,</span>
-              <span className="block">Serilingampalle (M), Gachibowli,</span>
-              <span className="block">Hyderabad, Telangana – 500032.</span>
-            </address>
           </div>
 
           {/* Columns 2–4: Solutions, Engagement, Company & Legal */}
@@ -162,13 +155,6 @@ export default function Footer({ forceShowQuickActions = false }: FooterProps) {
               </ul>
             </nav>
           ))}
-        </div>
-
-        {/* Horizontal divider + Copyright */}
-        <div className="mt-8 border-t border-gray-200 pt-4">
-          <p className="text-xs leading-relaxed text-[#080D2E]/60">
-            &copy; Coral Swift. All rights reserved.
-          </p>
         </div>
       </div>
     </footer>

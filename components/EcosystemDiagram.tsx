@@ -29,18 +29,18 @@ const CORRIDOR_NODES = [
     specs: [
       "Multi-stage partner screening & two references",
       "Pathway routing (direct, vendor, strategic)",
-      "Cadence reporting & corrective-action tracking",
+      "Scheduled progress reporting & issue resolution",
     ],
     href: "/partnerships",
-    cta: "Explore governance model",
+    cta: "How we work",
   },
   {
     code: "03",
-    kicker: "Delivery ecosystem",
+    kicker: "Delivery network",
     region: "Hyderabad & partner markets",
-    title: "Vetted delivery organizations",
+    title: "Qualified delivery partners",
     summary:
-      "Established technology and operational delivery firms execute committed deliverables under agreed commercial accountability.",
+      "Experienced technology and operations firms deliver agreed project work under clear commercial agreements.",
     specs: [
       "6 IT engineering & cloud disciplines",
       "7 Non-IT healthcare, financial & ops workflows",

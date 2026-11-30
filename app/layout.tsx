@@ -4,32 +4,42 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const bodoniModa = localFont({
+const plusJakartaSans = localFont({
   src: [
     {
-      path: "./fonts/bodoni-moda-latin-wght-normal.woff2",
+      path: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
       style: "normal",
-      weight: "300 900",
+      weight: "200 800",
     },
     {
-      path: "./fonts/bodoni-moda-latin-ext-wght-normal.woff2",
+      path: "./fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2",
       style: "normal",
-      weight: "300 900",
+      weight: "200 800",
     },
     {
-      path: "./fonts/bodoni-moda-latin-wght-italic.woff2",
+      path: "./fonts/plus-jakarta-sans-latin-wght-italic.woff2",
       style: "italic",
-      weight: "300 900",
+      weight: "200 800",
     },
     {
-      path: "./fonts/bodoni-moda-latin-ext-wght-italic.woff2",
+      path: "./fonts/plus-jakarta-sans-latin-ext-wght-italic.woff2",
       style: "italic",
-      weight: "300 900",
+      weight: "200 800",
     },
   ],
-  variable: "--font-bodoni-moda",
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
-  fallback: ["Bodoni Moda Variable", "Bodoni Moda", "Bodoni MT", "Didot", "serif"],
+  fallback: [
+    "Plus Jakarta Sans Variable",
+    "Plus Jakarta Sans",
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Segoe UI",
+    "Roboto",
+    "Helvetica Neue",
+    "Arial",
+    "sans-serif",
+  ],
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -84,8 +94,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={bodoniModa.variable}>
-      <body className="flex min-h-screen flex-col font-bodoni">
+    <html lang="en" className={plusJakartaSans.variable}>
+      <body className="flex min-h-screen flex-col font-sans">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-navy focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-elevated"

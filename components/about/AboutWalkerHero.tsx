@@ -70,21 +70,21 @@ export function AboutWalkerHero() {
                 CORAL SWIFT TECHNOLOGIES
               </p>
               <p className="mt-1 text-xs sm:text-sm text-white/75 tracking-wide font-sans">
-                Disciplined cross-border technology and operational delivery platform
+                Clear cross-border technology and business operations platform
               </p>
             </div>
 
-            {/* Main Elegant Serif Heading */}
-            <h1 className="mt-6 sm:mt-8 font-heading font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-2xl">
+            {/* Main Elegant Heading */}
+            <h1 className="mt-6 sm:mt-8 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-2xl">
               A platform built on disciplined{" "}
               <span className="text-orange">cross-border delivery</span>
             </h1>
 
             {/* Concise Supporting Description */}
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/80 max-w-xl">
-              Connecting international enterprise requirements with qualified
-              delivery organizations through structured governance, technical
-              evaluation, and milestone accountability.
+              Connecting international business projects with skilled delivery
+              teams through clear standards, practical checks, and step-by-step
+              progress tracking.
             </p>
 
             {/* Single Prominent Action CTA Button as requested */}

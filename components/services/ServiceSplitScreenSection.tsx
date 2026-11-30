@@ -36,53 +36,53 @@ export interface CapabilityCard {
 const SERVICE_CAPABILITY_MAP: Record<string, CapabilityCard[]> = {
   "custom-software-development": [
     {
-      title: "Workflow Automation",
+      title: "Custom Workflow Automation",
       description:
-        "Automated workflow engines and approval routing tailored to internal operational policies.",
+        "We build custom systems that automate your team's repetitive tasks, approvals, and daily business processes.",
       icon: Workflow,
     },
     {
-      title: "System Integration",
+      title: "System & Database Integration",
       description:
-        "Middleware layers synchronizing disparate legacy databases, APIs, and reporting stores.",
+        "We connect your separate software tools, databases, and apps so information moves automatically between them.",
       icon: Cpu,
     },
     {
-      title: "Custom Application Development",
+      title: "Custom Software Engineering",
       description:
-        "Bespoke backend services, schemas, and processing pipelines built to exact specifications.",
+        "We design and build secure web services, data tools, and custom applications built for your exact needs.",
       icon: Code,
     },
     {
-      title: "Application Modernization",
+      title: "Software Modernization",
       description:
-        "Incremental refactoring of legacy utilities into maintainable, modular service components.",
+        "We upgrade older software programs to faster, more secure, and easier-to-maintain cloud platforms.",
       icon: RefreshCw,
     },
   ],
   "erp-solutions": [
     {
-      title: "Finance & Reconciliation",
+      title: "Finance & Accounting Systems",
       description:
-        "Automated multi-entity consolidation, general ledger, and accounting reconciliation workflows.",
+        "We set up automated accounting systems to track expenses, match bank payments, and organize corporate books.",
       icon: FileSpreadsheet,
     },
     {
-      title: "HRMS & Payroll Operations",
+      title: "HR & Payroll Operations",
       description:
-        "Employee lifecycle records, payroll integrations, and role-based access management.",
+        "We connect employee records, work schedules, and payroll systems to calculate pay and benefits accurately.",
       icon: Users,
     },
     {
-      title: "Supply Chain & Inventory",
+      title: "Inventory & Supply Management",
       description:
-        "Vendor order orchestration, procurement tracking, and automated inventory reporting.",
+        "We set up tools to track warehouse stock, monitor supplier orders, and alert you when items run low.",
       icon: Boxes,
     },
     {
-      title: "Enterprise Bridges",
+      title: "System Connections & APIs",
       description:
-        "Custom API bridges connecting ERP cores to CRM, billing, and operational systems.",
+        "We connect your central ERP software with your sales tools, websites, and customer management systems.",
       icon: Layers,
     },
   ],
@@ -116,259 +116,259 @@ const SERVICE_CAPABILITY_MAP: Record<string, CapabilityCard[]> = {
     {
       title: "Cloud Workload Migration",
       description:
-        "Systematic workload assessment, dependency mapping, and staged cutovers with rollback paths.",
+        "We move your company's servers, databases, and apps to secure cloud platforms in careful, planned stages.",
       icon: Cloud,
     },
     {
-      title: "CI/CD & Release Automation",
+      title: "Automated Software Releases",
       description:
-        "Automated build pipelines, test gating, and controlled rollback deployment automation.",
+        "We set up automated deployment pipelines that test and release software updates safely without manual delays.",
       icon: Workflow,
     },
     {
-      title: "Observability & Runbooks",
+      title: "24/7 Monitoring & Backups",
       description:
-        "Centralized logging, uptime alerting, backup verification, and disaster-recovery rehearsals.",
+        "We set up round-the-clock server health monitoring, instant alert notifications, and automated daily data backups.",
       icon: Activity,
     },
     {
-      title: "Infrastructure Hardening",
+      title: "Cloud Security & Cost Control",
       description:
-        "Environment isolation, cloud cost hygiene reviews, and access-control security policies.",
+        "We review your cloud setup to remove unused resources, lower monthly hosting bills, and protect your data.",
       icon: ShieldCheck,
     },
   ],
   "software-testing-and-maintenance": [
     {
-      title: "Automated Regression Suites",
+      title: "Automated Software Testing",
       description:
-        "Unit, component, and end-to-end test suites preventing regressions during releases.",
+        "We write test scripts that automatically check your software for bugs and errors before releases go live.",
       icon: CheckCircle2,
     },
     {
-      title: "Performance & Load Testing",
+      title: "Performance & Stress Testing",
       description:
-        "Simulated throughput checks, database index benchmarking, and API latency testing.",
+        "We test how your website or app handles heavy traffic and slow connections to prevent crashes and slowdowns.",
       icon: BarChart3,
     },
     {
-      title: "Scheduled Maintenance",
+      title: "Scheduled Maintenance & Updates",
       description:
-        "Dependency upgrades, vulnerability remediation, and scheduled operational maintenance.",
+        "We install routine security updates, update third-party libraries, and keep your software running reliably.",
       icon: Settings,
     },
     {
-      title: "Defect Triage & SLA Support",
+      title: "Bug Fixes & Technical Support",
       description:
-        "Structured bug reproduction environments, prioritization queues, and turnaround tracking.",
+        "We investigate user-reported issues, fix software bugs quickly, and track all fixes with clear documentation.",
       icon: ClipboardCheck,
     },
   ],
   "digital-transformation": [
     {
-      title: "Process Digitization",
+      title: "Paper to Digital Workflows",
       description:
-        "Translating manual, paper-heavy workflows into auditable, digital operational paths.",
+        "We convert paper forms, spreadsheets, and manual filing steps into simple, auditable digital workflows.",
       icon: Workflow,
     },
     {
-      title: "Legacy Architecture Evolution",
+      title: "Step-by-Step Modernization",
       description:
-        "Staged re-platforming of legacy tools to modern cloud and web architecture.",
+        "We update legacy business software in planned stages so your daily operations continue without disruption.",
       icon: RefreshCw,
     },
     {
-      title: "Data & Analytics Unification",
+      title: "Unified Business Reporting",
       description:
-        "Connecting siloed data stores into standardized operational dashboards and executive feeds.",
+        "We combine data from different business tools into clear, easy-to-read charts and reports for management.",
       icon: BarChart3,
     },
     {
-      title: "Operational Enablement",
+      title: "Team Training & Support",
       description:
-        "Structured transition runbooks, role-based training, and post-rollout stabilization.",
+        "We prepare simple guides, checklists, and training sessions so your staff can use new digital tools with ease.",
       icon: FileText,
     },
   ],
   "medical-coding-and-billing": [
     {
-      title: "ICD-10 & CPT Coding",
+      title: "Clinical Chart Coding",
       description:
-        "Accurate diagnostic and procedural coding reviewed by credentialed medical coding specialists.",
+        "We translate doctor notes and treatment records into accurate ICD-10, CPT, and HCPCS medical billing codes.",
       icon: FileText,
     },
     {
-      title: "Claims Intake & Scrubbing",
+      title: "Insurance Claim Checking",
       description:
-        "Pre-submission charge capture, demographic validation, and clearinghouse error scrubbing.",
+        "We review medical claims for missing details, correct coding, and payer guidelines before submission.",
       icon: CheckCircle2,
     },
     {
       title: "Denial Management & Appeals",
       description:
-        "Root-cause analysis of rejected claims with structured, documented appeal resubmissions.",
+        "We review rejected claims, fix documentation errors, and submit formal appeal letters to recover payments.",
       icon: ClipboardCheck,
     },
     {
-      title: "Revenue Cycle Auditing",
+      title: "Payment Posting & Records",
       description:
-        "Continuous compliance reviews, documentation checks, and quality-assurance metric tracking.",
+        "We log daily insurance reimbursements, track unpaid balances, and keep clear billing records for your practice.",
       icon: BarChart3,
     },
   ],
   "healthcare-support": [
     {
-      title: "Patient Intake Verification",
+      title: "Patient Scheduling & Intake",
       description:
-        "Demographic verification, insurance eligibility checks, and structured pre-authorization intake.",
+        "We handle appointment bookings, verify patient contact information, and send reminders to reduce missed visits.",
       icon: Users,
     },
     {
-      title: "Prior Authorization Tracking",
+      title: "Prior Authorization Requests",
       description:
-        "Managing payer authorization requests, clinical documentation packets, and follow-up queues.",
+        "We work with health insurance companies to submit medical records and secure treatment approvals on time.",
       icon: ClipboardCheck,
     },
     {
-      title: "Clinical Record Indexing",
+      title: "Medical Records Management",
       description:
-        "Organizing medical records, indexing incoming physician documentation, and EHR filing.",
+        "We organize, index, and file patient medical records into electronic health record systems safely and securely.",
       icon: FileText,
     },
     {
-      title: "Provider Credentialing",
+      title: "Doctor & Staff Credentialing",
       description:
-        "Maintaining provider dossiers, licensing verification, and payer re-credentialing schedules.",
+        "We organize medical license renewals, hospital privileges, and insurance network paperwork for your staff.",
       icon: ShieldCheck,
     },
   ],
   "data-entry-and-document-processing": [
     {
-      title: "High-Volume Data Capture",
+      title: "High-Volume Data Entry",
       description:
-        "Structured transcription, dual-key verification, and indexing across high-volume intake batches.",
+        "We enter information from paper forms, receipts, and invoices into your computer systems with double-check accuracy.",
       icon: Database,
     },
     {
-      title: "Document Classification & OCR",
+      title: "Document Scanning & OCR",
       description:
-        "Automated document indexing, metadata tagging, and optical character recognition scrubbing.",
+        "We scan paper documents, convert image text into searchable computer files, and sort them into digital folders.",
       icon: FileText,
     },
     {
-      title: "Form Extraction & Validation",
+      title: "Form Data Extraction",
       description:
-        "Extracting structured data from application forms, invoices, and legal correspondence.",
+        "We extract structured data from PDF applications, billing statements, and contracts into organized spreadsheets.",
       icon: ClipboardCheck,
     },
     {
-      title: "Exception Queue Remediation",
+      title: "Data Cleanup & Verification",
       description:
-        "Specialist manual triage for flagged, low-confidence, or mismatched intake records.",
+        "We remove duplicate entries, correct typing errors, and update outdated contact information across your records.",
       icon: Workflow,
     },
   ],
   "banking-kyc-operations": [
     {
-      title: "Customer Due Diligence (CDD)",
+      title: "Customer Identity Checks",
       description:
-        "Identity document review, address proof cross-referencing, and beneficial ownership checks.",
+        "We check government IDs, proof of address, and corporate registrations to confirm customer identities.",
       icon: ShieldCheck,
     },
     {
-      title: "Sanctions & PEP Screening",
+      title: "Sanctions & Watchlist Screening",
       description:
-        "Screening entity records against international sanction lists and adverse media databases.",
+        "We screen customer and business names against official global sanctions lists and adverse news reports.",
       icon: Lock,
     },
     {
-      title: "Remediation Queue Processing",
+      title: "Account Record Updates",
       description:
-        "Systematic outreach, refresh of expired KYC documentation, and record remediation.",
+        "We contact account holders to refresh expired identity documents and keep customer files up to date.",
       icon: RefreshCw,
     },
     {
-      title: "Transaction Monitoring Support",
+      title: "Transaction Review Support",
       description:
-        "First-level triage of flagged transaction alerts under documented escalation rules.",
+        "We review transaction alerts for unusual activity and prepare clear documentation for compliance officers.",
       icon: Activity,
     },
   ],
   "mortgage-operations": [
     {
-      title: "Loan File Setup & Indexing",
+      title: "Loan File Setup & Stacking",
       description:
-        "Reviewing incoming loan packages, indexing closing disclosures, and borrower documents.",
+        "We organize incoming loan applications, stack required legal disclosures, and check that all initial forms are signed.",
       icon: FileText,
     },
     {
       title: "Income & Asset Verification",
       description:
-        "Cross-referencing W-2s, paystubs, tax transcripts, and bank statements for underwriting.",
+        "We review paystubs, W-2 tax forms, tax transcripts, and bank statements to confirm borrower income.",
       icon: CheckCircle2,
     },
     {
-      title: "Title & Appraisal Tracking",
+      title: "Title & Property Tracking",
       description:
-        "Coordinating title commitment reviews, appraisal receipt verification, and order tracking.",
+        "We coordinate property title reviews, check for property liens, and track appraisal report deliveries.",
       icon: ClipboardCheck,
     },
     {
-      title: "Post-Closing Document Audit",
+      title: "Post-Closing Document Audits",
       description:
-        "Audit-ready file assembly, trailing document retrieval, and quality-control verification.",
+        "We inspect final signed closing packets for missing initials and verify county deed recording confirmations.",
       icon: ShieldCheck,
     },
   ],
   "mutual-fund-operations": [
     {
-      title: "Account Onboarding & KYC",
+      title: "Investor Account Setup",
       description:
-        "Processing retail and institutional investor onboarding, FATCA, and AML documentation.",
+        "We process new shareholder account applications, verify tax forms (FATCA/CRS), and check identity details.",
       icon: Users,
     },
     {
-      title: "Trade Order Processing",
+      title: "Trade & Order Processing",
       description:
-        "Processing subscription, redemption, and switch orders within documented cut-off windows.",
+        "We record mutual fund share purchases, redemptions, and class transfers within official market cut-off times.",
       icon: TrendingUp,
     },
     {
-      title: "Reconciliation & Settlement",
+      title: "Daily Cash & Asset Balancing",
       description:
-        "Daily reconciliation of bank accounts, unit balances, and clearinghouse settlements.",
+        "We compare daily fund bank accounts and custodian records against internal ledgers to ensure accuracy.",
       icon: FileSpreadsheet,
     },
     {
-      title: "Dividend & Corporate Actions",
+      title: "Dividend Payouts & Statements",
       description:
-        "Execution of dividend distributions, reinvestment orders, and corporate action notices.",
+        "We calculate dividend distributions, process automatic reinvestments, and send quarterly account statements.",
       icon: BarChart3,
     },
   ],
   "back-office-support": [
     {
-      title: "Operational Queue Management",
+      title: "Office Task Management",
       description:
-        "Triage, assignment, and processing of routine corporate back-office administrative tasks.",
+        "We manage routine administrative work queues, route incoming requests, and support your daily team tasks.",
       icon: Briefcase,
     },
     {
-      title: "Vendor Invoice Verification",
+      title: "Vendor Bill Verification",
       description:
-        "Matching purchase orders, delivery receipts, and invoices prior to accounts payable entry.",
+        "We check incoming supplier bills against purchase orders and delivery slips before sending them for payment.",
       icon: FileCheck,
     },
     {
-      title: "Data Hygiene & Enrichment",
+      title: "Customer Database Cleanup",
       description:
-        "Ongoing database clean-up, contact deduplication, and CRM data enrichment.",
+        "We clean up customer lists, remove duplicate records, and add missing company details to your CRM software.",
       icon: Database,
     },
     {
-      title: "Reporting & SLA Tracking",
+      title: "Business Reporting & Logs",
       description:
-        "Compiling periodic operational reports, audit logs, and SLA adherence dashboards.",
+        "We prepare regular business performance summaries, track task completion times, and maintain organized digital archives.",
       icon: BarChart3,
     },
   ],
@@ -403,13 +403,13 @@ export function ServiceSplitScreenSection({
   return (
     <section
       id="capabilities"
-      aria-label={`${service.title} capabilities overview`}
-      className="border-t border-navy/10 bg-white py-14 sm:py-16 lg:py-20 text-navy"
+      aria-label={`${service.title} service overview`}
+      className="bg-white py-12 sm:py-16 lg:py-20 text-navy"
     >
-      <div className="shell">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14 xl:gap-16">
-          {/* LEFT COLUMN: Main Service Introduction */}
-          <div className="lg:col-span-5 xl:col-span-5 flex flex-col">
+      <div className="shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-stretch lg:gap-14 xl:gap-16">
+          {/* LEFT COLUMN: Main Service Introduction & Visual */}
+          <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-between">
             <div>
               {/* Category Eyebrow */}
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
@@ -417,7 +417,7 @@ export function ServiceSplitScreenSection({
               </p>
 
               {/* Prominent Service Heading */}
-              <h2 className="mt-3 font-heading text-2xl sm:text-3xl lg:text-[38px] font-bold leading-tight text-navy">
+              <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-navy">
                 <span>{primaryTitle} </span>
                 {highlightWord && (
                   <span className="text-orange">{highlightWord}</span>
@@ -425,7 +425,7 @@ export function ServiceSplitScreenSection({
               </h2>
 
               {/* Concise Description (2-3 lines) */}
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-navy2/85 max-w-lg">
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-navy2/85 max-w-lg font-sans">
                 {service.shortSummary}
               </p>
 
@@ -433,7 +433,7 @@ export function ServiceSplitScreenSection({
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href={enquiryHref}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-orange px-6 py-2.5 text-xs sm:text-sm font-semibold text-navy transition-all duration-200 hover:bg-navy hover:text-white shadow-xs"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-orange px-6 py-2.5 text-xs sm:text-sm font-semibold text-navy transition-all duration-200 hover:bg-[#F05E47] hover:text-white shadow-xs"
                 >
                   <span>Discuss This Service</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -448,8 +448,8 @@ export function ServiceSplitScreenSection({
               </div>
             </div>
 
-            {/* Bottom Visual Element: Restrained Horizontal Image Strip inspired by reference */}
-            <div className="relative mt-6 sm:mt-8 overflow-hidden rounded-xl border border-navy/10 shadow-xs h-32 sm:h-36 w-full group">
+            {/* Bottom Visual Element: Restrained Horizontal Image Strip aligned vertically with right column */}
+            <div className="relative mt-8 lg:mt-auto overflow-hidden rounded-xl border border-navy/10 shadow-xs h-36 sm:h-40 w-full group">
               <Image
                 src={heroImage.src}
                 alt={heroImage.alt}
@@ -459,7 +459,7 @@ export function ServiceSplitScreenSection({
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/25 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/20 to-transparent"
               />
               <div className="absolute bottom-3 left-4 right-4 text-white">
                 <span className="font-semibold text-[11px] uppercase tracking-wider text-white/90">
@@ -469,16 +469,16 @@ export function ServiceSplitScreenSection({
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Service Capabilities (2x2 Grid) */}
+          {/* RIGHT COLUMN: Service Offerings (2x2 Grid) */}
           <div className="lg:col-span-7 xl:col-span-7">
             {/* Right Column Heading */}
             <div className="mb-6">
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy">
                 What This Service Covers
-              </h3>
+              </h2>
             </div>
 
-            {/* 2x2 Grid of 4 Capability Cards */}
+            {/* 2x2 Grid of 4 Offering Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {cards.map((card) => {
                 const IconComponent = card.icon;
@@ -487,18 +487,18 @@ export function ServiceSplitScreenSection({
                     key={card.title}
                     className="group rounded-2xl border border-navy/10 bg-[#FAFBFD] p-5 sm:p-6 transition-all duration-200 hover:border-orange/40 hover:bg-white hover:shadow-md"
                   >
-                    {/* Icon */}
+                    {/* Icon Chip */}
                     <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-orange/10 text-orange transition-colors group-hover:bg-orange group-hover:text-navy">
                       <IconComponent className="h-5 w-5" aria-hidden="true" />
                     </div>
 
                     {/* Title */}
-                    <h4 className="mt-4 font-heading text-base font-bold text-navy transition-colors group-hover:text-orange">
+                    <h3 className="mt-4 font-heading text-base font-bold text-navy transition-colors group-hover:text-orange">
                       {card.title}
-                    </h4>
+                    </h3>
 
-                    {/* Concise Description (1-2 lines) */}
-                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-navy2/75">
+                    {/* Concise Plain-English Description */}
+                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-navy2/75 font-sans">
                       {card.description}
                     </p>
                   </div>

@@ -45,13 +45,12 @@ export function HomeHero() {
       {/* Hero Content Container */}
       <div className="relative shell my-auto w-full py-12 sm:py-16 lg:py-20">
         <div className="max-w-5xl xl:max-w-6xl">
-          {/* Headline in Bodoni Moda with intentional editorial line breaks */}
+          {/* Headline in Plus Jakarta Sans with intentional editorial line breaks */}
           <h1
-            className="font-bodoni font-normal text-white text-[2.25rem] xs:text-[2.65rem] sm:text-[3.25rem] md:text-[3.75rem] lg:text-[4.25rem] xl:text-[4.75rem] 2xl:text-[5.25rem] leading-[1.08] tracking-[-0.02em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)]"
-            style={{ fontFamily: "var(--font-bodoni-moda), 'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni MT', Didot, serif" }}
+            className="font-heading font-bold text-white text-[2.25rem] xs:text-[2.65rem] sm:text-[3.25rem] md:text-[3.75rem] lg:text-[4.25rem] xl:text-[4.75rem] 2xl:text-[5.25rem] leading-[1.08] tracking-[-0.02em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)]"
           >
             <span className="block whitespace-normal lg:whitespace-nowrap">Connecting Global Opportunities</span>
-            <span className="block font-light text-white/95">with Delivery Excellence</span>
+            <span className="block font-medium text-white/95">with Delivery Excellence</span>
           </h1>
 
           {/* Supporting text in Manrope */}

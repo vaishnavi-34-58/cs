@@ -17,51 +17,51 @@ export const DEFAULT_PRINCIPLES: readonly PrincipleItem[] = [
     id: "scope-governance",
     number: "01",
     tag: "Governance",
-    title: "Documented Scope Governance Before Partner Allocation",
+    title: "Clear Project Planning Before Selecting Partners",
     summary:
-      "Every engagement starts with validated requirements and clear operational boundaries before partner commitment.",
+      "Every project starts with verified goals and clear responsibilities before selecting delivery partners.",
     details:
-      "We replace ambiguous vendor matching with documented technical discovery, milestone acceptance criteria, and clear separation of responsibilities. Delivery organizations are mobilized only after scope, architecture, and timeline benchmarks are mutually confirmed.",
+      "We replace guesswork with clear technical planning, agreed milestone sign-offs, and well-defined roles. Delivery teams start work only after project scope, technical design, and timelines are fully agreed upon.",
   },
   {
     id: "partner-due-diligence",
     number: "02",
     tag: "Due Diligence",
-    title: "Disciplined Technical & Operational Due Diligence",
+    title: "Thorough Technical & Operational Partner Reviews",
     summary:
-      "Delivery organizations are rigorously assessed against verifiable track record and domain depth.",
+      "Delivery organizations are thoroughly reviewed based on proven project experience and team expertise.",
     details:
-      "Candidate delivery organizations must provide verifiable client references, audited scale indicators, and demonstrated competency in targeted technologies or back-office queues. We verify leadership depth, staff retention, and infrastructure capacity before onboarding.",
+      "Prospective delivery partners provide verifiable client references, team size details, and hands-on experience in their field. We check leadership experience, team consistency, and technical setup before onboarding.",
   },
   {
     id: "data-hygiene",
     number: "03",
     tag: "Security & Trust",
-    title: "Strict Information Security & Client Access Boundaries",
+    title: "Strict Information Security & Data Protection",
     summary:
-      "Zero collection of sensitive records on website forms; strict operational containment during delivery.",
+      "No collection of sensitive data on website forms; strict data protection during delivery.",
     details:
-      "Our website forms strictly prohibit patient health information (PHI), banking credentials, and private financial records. Engagement execution operates strictly within client-authorized security perimeters, VPNs, and role-based data hygiene standards.",
+      "Our website forms do not collect private health information, banking logins, or confidential financial records. All delivery work operates strictly inside client-approved systems, secure VPNs, and clear data protection rules.",
   },
   {
     id: "milestone-accountability",
     number: "04",
     tag: "Execution",
-    title: "Milestone-Gated Accountability Through Hypercare",
+    title: "Milestone-Based Delivery with Post-Launch Support",
     summary:
-      "Independent QA reviews and milestone sign-offs govern delivery from inception through post-launch stability.",
+      "Quality checks and milestone sign-offs guide delivery from start through post-launch stability.",
     details:
-      "Project solutions and operational workflows progress through structured stage gates. Milestone sign-offs, sprint demonstrations, UAT validation, and defect tracking ensure high-quality delivery with transparent executive status visibility.",
+      "Projects progress through clear stages. Milestone sign-offs, regular demos, user acceptance testing, and prompt bug fixes ensure high quality with clear status visibility for leadership.",
   },
   {
     id: "transparent-disclosures",
     number: "05",
     tag: "Integrity",
-    title: "Transparent Commercial & Entity Disclosures",
+    title: "Transparent Business Practices and Open Terms",
     summary:
-      "Honest communication about our operating model, partner ecosystem, and official entity status.",
+      "Honest communication about how we work, our partner network, and our business structure.",
     details:
-      "We describe Coral Swift in terms of verified commercial focus, vetted partner networks, and milestone governance. Regulatory registration numbers, verified corporate addresses, and partner disclosures remain documented through formal business channels.",
+      "We clearly explain Coral Swift's services, qualified partner network, and milestone-based project management. Registration details, verified office addresses, and partnership details are openly documented.",
   },
 ] as const;
 

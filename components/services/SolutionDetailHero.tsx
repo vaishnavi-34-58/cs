@@ -124,12 +124,12 @@ export function SolutionDetailHero({
           {/* Left Column: Solution Title, Category, Description, and CTA */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center">
             {/* Category Eyebrow */}
-            <p className="font-[system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] text-xs font-semibold uppercase tracking-[0.2em] text-orange">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
               {service.categoryLabel}
             </p>
 
-            {/* Main Heading: Large, Bold, Uppercase with Orange Keyword Highlighting */}
-            <h1 className="mt-4 font-[system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-black uppercase leading-[1.18] tracking-tight text-white">
+            {/* Main Heading: Large, Bold, Uppercase in Plus Jakarta Sans with Orange Keyword Highlighting */}
+            <h1 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-bold uppercase leading-[1.18] tracking-tight text-white">
               <span className="text-white">{titleParts.primary} </span>
               {titleParts.highlight && (
                 <>
@@ -140,7 +140,7 @@ export function SolutionDetailHero({
             </h1>
 
             {/* Solution-specific concise description */}
-            <p className="mt-5 max-w-xl font-[system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] text-base sm:text-lg leading-relaxed text-white/80">
+            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-white/80">
               {service.heroLead}
             </p>
 
@@ -148,7 +148,7 @@ export function SolutionDetailHero({
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href={enquiryHref}
-                className="inline-flex items-center justify-center rounded-md bg-white px-8 py-3.5 font-[system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] text-xs sm:text-sm font-bold uppercase tracking-wider text-[#090C28] shadow-lg transition-all duration-200 hover:bg-orange hover:text-white hover:shadow-orange/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#090C28]"
+                className="inline-flex items-center justify-center rounded-md bg-white px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#090C28] shadow-lg transition-all duration-200 hover:bg-orange hover:text-white hover:shadow-orange/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#090C28]"
               >
                 Discuss This Service
               </Link>

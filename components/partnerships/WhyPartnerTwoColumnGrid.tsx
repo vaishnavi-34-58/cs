@@ -15,19 +15,19 @@ import { ArrowRight, Globe, Handshake, ShieldCheck, TrendingUp } from "lucide-re
 const BENEFITS = [
   {
     icon: Globe,
-    title: "Pre-Validated International Requirements",
+    title: "Pre-Checked Client Requirements",
   },
   {
     icon: ShieldCheck,
-    title: "Structured Qualification & Fairness",
+    title: "Fair & Transparent Evaluation",
   },
   {
     icon: Handshake,
-    title: "Transparent Commercial Governance",
+    title: "Clear Pricing & Contracts",
   },
   {
     icon: TrendingUp,
-    title: "Measurable Quality & Long-Term Continuity",
+    title: "Dependable Work & Long-Term Growth",
   },
 ] as const;
 
@@ -49,7 +49,7 @@ export function WhyPartnerTwoColumnGrid() {
                 Why delivery organizations work with Coral Swift
               </h2>
               <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-white/80">
-                Qualified organizations gain structured access to international project demand without speculative bid cycles.
+                Reviewed partner teams gain direct access to international client projects without wasted sales pitches.
               </p>
               <div className="mt-7">
                 <Link

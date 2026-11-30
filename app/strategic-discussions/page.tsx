@@ -6,11 +6,11 @@ import type { Field, Step } from "@/lib/forms";
 export const metadata: Metadata = {
   title: "Strategic Discussions",
   description:
-    "Initiate confidential executive enquiries with Coral Swift covering strategic partnerships, business integration, or merger discussions.",
+    "Start confidential executive discussions with Coral Swift covering strategic partnerships, business collaboration, or mergers.",
   openGraph: {
     title: "Strategic Discussions | Coral Swift",
     description:
-      "Confidential intake for organizations evaluating deeper strategic partnerships, integration, or M&A discussions.",
+      "Confidential discussions for leadership teams exploring strategic collaboration, mergers, or joint ventures.",
     type: "website",
   },
 };
@@ -127,7 +127,7 @@ const reviewFields: Field[] = [
   {
     name: "authorized_representative",
     label:
-      "I confirm I am an authorized representative of this organization empowered to initiate this confidential enquiry.",
+      "I confirm I am an authorized representative of this organization with authority to start this confidential discussion.",
     type: "checkbox",
     required: true,
     span: 2,
@@ -156,7 +156,7 @@ export default function StrategicDiscussionsPage() {
         variant="executive"
         sidebarEyebrow="RESTRICTED EXECUTIVE TRACK"
         sidebarTitle="Confidential Strategic Discussions"
-        sidebarDescription="Segregated executive intake for organizations evaluating deeper structural integration, international scale, or M&A alignment."
+        sidebarDescription="Dedicated executive discussions for leadership teams exploring deeper partnerships, international growth, or mergers."
         sidebarChecklist={[
           "Corporate profile",
           "Operating scale",

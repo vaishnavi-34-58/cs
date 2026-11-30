@@ -921,16 +921,26 @@ export function parseBackendFormError(
       if (!summaryMessage) summaryMessage = msg;
     }
 
-    if (code === "BOT_CHECK_FAILED" || httpStatus === 403) {
-      summaryMessage = "Please complete the verification and try again.";
-    } else if (typeof rec.message === "string" && rec.message.trim().length > 0) {
-      summaryMessage = code ? `${rec.message.trim()} (${code})` : rec.message.trim();
+    const serverMessage =
+      typeof rec.message === "string" && rec.message.trim().length > 0
+        ? rec.message.trim()
+        : "";
+
+    if (code === "BOT_CHECK_FAILED") {
+      summaryMessage =
+        serverMessage && !/bot check failed/i.test(serverMessage)
+          ? `${serverMessage} Please complete the verification and try again.`
+          : "Please complete the verification and try again.";
+    } else if (serverMessage) {
+      summaryMessage = code ? `${serverMessage} (${code})` : serverMessage;
     }
   }
 
   if (!summaryMessage) {
-    if (httpStatus === 403 || code === "BOT_CHECK_FAILED") {
+    if (code === "BOT_CHECK_FAILED" || (httpStatus === 403 && !code)) {
       summaryMessage = "Please complete the verification and try again.";
+    } else if (httpStatus === 403) {
+      summaryMessage = code ? `Access forbidden (${code}).` : "Access forbidden (HTTP 403).";
     } else if (httpStatus === 409) {
       summaryMessage = "A conflicting or duplicate submission was detected. Review your details or wait briefly before retrying.";
     } else if (httpStatus === 413) {
@@ -944,8 +954,6 @@ export function parseBackendFormError(
     } else {
       summaryMessage = `Request failed with HTTP ${httpStatus}.`;
     }
-  } else if (httpStatus === 403) {
-    summaryMessage = "Please complete the verification and try again.";
   } else if (httpStatus === 429 && !/wait|rate|many/i.test(summaryMessage)) {
     summaryMessage = `${summaryMessage} Wait a moment before retrying.`;
   }

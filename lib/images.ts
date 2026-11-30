@@ -267,8 +267,8 @@ export const SERVICE_IMAGES: Record<ServiceImageKey, ImageAsset> = {
   },
   "mutual-fund-operations": {
     src: "/images/mutual-fund-operations.jpg",
-    alt: "Fund operations analyst presenting reconciliation charts during a review",
-    subject: "Mutual fund operations — reconciliation review",
+    alt: "Fund operations analyst presenting account matching charts during a review",
+    subject: "Mutual fund operations — account balance review",
     source: "https://www.pexels.com/photo/7877023/",
     credit: "Pexels",
     license: "Pexels License (free commercial use)",

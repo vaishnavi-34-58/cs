@@ -326,6 +326,14 @@ describe("buildSubmissionPayload() & PrivacyVerify helpers", () => {
     expect(parseBackendFormError("partner-application", null, 403).summaryMessage).toBe(
       "Please complete the verification and try again."
     );
+    // Non-bot 403 with server message must not be masked into verification error
+    expect(
+      parseBackendFormError("contact", { message: "Origin not permitted", error: { code: "CORS_FORBIDDEN" } }, 403).summaryMessage
+    ).toBe("Origin not permitted (CORS_FORBIDDEN)");
+    // Bot check with custom server detail includes the verification instruction
+    expect(
+      parseBackendFormError("contact", { message: "Token expired on Cloudflare", error: { code: "BOT_CHECK_FAILED" } }, 403).summaryMessage
+    ).toBe("Token expired on Cloudflare Please complete the verification and try again.");
   });
 
   it("formats file size labels cleanly", () => {

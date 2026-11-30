@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   title:
     "Coral Swift | Connecting Global Opportunities with Delivery Excellence",
   description:
-    "International IT and Non-IT project solutions and a structured delivery partnership platform connecting enterprise requirements with qualified delivery organizations in India and partner markets.",
+    "International IT and business operations services connecting company projects with experienced delivery teams in India and partner markets.",
   openGraph: {
     title:
       "Coral Swift | Connecting Global Opportunities with Delivery Excellence",
     description:
-      "International IT and Non-IT project solutions built on structured qualification, commercial governance, and outcome-based delivery.",
+      "International IT and business operations solutions built on clear standards, transparent agreements, and dependable delivery.",
     type: "website",
   },
 };
@@ -46,40 +46,48 @@ const CORRIDOR = [
   {
     step: "01",
     region: "International markets",
-    title: "Enterprise requirements & constraints",
+    title: "Project needs & requirements",
     href: "/project-opportunities",
     cta: "Submit a requirement",
   },
   {
     step: "02",
     region: "Coral Swift operating core",
-    title: "Qualification, alignment & QA",
+    title: "Review, matching & quality checks",
     href: "/partnerships",
-    cta: "Explore governance",
+    cta: "How we work",
   },
   {
     step: "03",
     region: "Hyderabad & partner markets",
-    title: "Vetted delivery organizations",
+    title: "Qualified delivery teams",
     href: "/partnerships/apply",
     cta: "Apply as a partner",
   },
 ] as const;
 
-const PILLAR_IMAGES = {
+const PILLAR_IMAGES: Record<string, { src: string; alt: string }> = {
   "Project Solutions": {
     src: IMAGES.servicesHero.src,
     alt: "Delivery specialists aligning an enterprise project scope on a laptop",
+  },
+  "Delivery Partners": {
+    src: "/images/about-team.jpg",
+    alt: "Delivery partners and operations leads in a capability review meeting",
   },
   "Partner Ecosystem": {
     src: "/images/about-team.jpg",
     alt: "Delivery partners and operations leads in a capability review meeting",
   },
+  "Open & Dependable Operations": {
+    src: IMAGES.governance.src,
+    alt: "Executive governance board reviewing delivery performance",
+  },
   "Governance & Growth": {
     src: IMAGES.governance.src,
     alt: "Executive governance board reviewing delivery performance",
   },
-} as const;
+};
 
 const PATHWAY_IMAGES: Record<string, { src: string; alt: string }> = {
   strategic_merger_integration: {
@@ -112,8 +120,8 @@ const CLOSING_CARDS = [
   {
     href: "/project-opportunities",
     icon: "handshake" as const,
-    title: "Scope a Project Requirement",
-    description: "Discuss project requirements, delivery expectations, and potential scope.",
+    title: "Submit a Project Requirement",
+    description: "Share your project goals, timelines, and technical requirements with our team.",
   },
 ] as const;
 
@@ -161,8 +169,7 @@ export default async function HomePage() {
       <section className="bg-white">
         <div className="shell section-space">
           <h2 className="max-w-3xl text-balance text-section-title font-semibold text-navy">
-            Structured accountability between international demand and
-            delivery execution
+            Clear accountability between global clients and delivery teams
           </h2>
 
           <div className="mt-8">
@@ -196,7 +203,7 @@ export default async function HomePage() {
             </div>
 
             <h2 className="mt-4 text-balance font-heading text-3xl font-bold leading-tight tracking-tight !text-white sm:text-4xl lg:text-[42px]">
-              One governed path from demand to delivery
+              A clear, dependable path from project need to delivery
             </h2>
           </div>
 
@@ -294,7 +301,7 @@ export default async function HomePage() {
         <div className="shell section-space">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="max-w-2xl text-balance text-section-title font-semibold text-navy">
-              Illustrative project opportunity categories
+              Sample project categories
             </h2>
             <Cta href="/project-opportunities" variant="line" arrow>
               Submit a requirement
@@ -312,7 +319,7 @@ export default async function HomePage() {
         <div className="shell section-space">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="max-w-2xl text-balance text-section-title font-semibold text-navy">
-              Three distinct pathways built on verified capability
+              Three partnership paths based on proven experience
             </h2>
             <Cta href="/partnerships" variant="line" arrow>
               Compare tracks
@@ -366,7 +373,7 @@ export default async function HomePage() {
               Coral Swift · Get in Touch
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy sm:text-3xl lg:text-[34px]">
-              Initiate a requirement review
+              Connect with our team
             </h2>
           </div>
 

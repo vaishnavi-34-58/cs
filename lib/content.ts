@@ -19,7 +19,7 @@ export const SOLUTIONS_MENU = {
   overview: {
     href: "/services",
     label: "Solutions Overview",
-    description: "IT delivery, Non-IT operations, and partnership governance.",
+    description: "Software development, business operations, and delivery management.",
   },
   it: IT_SERVICES.map((s) => ({
     href: `/services/${s.slug}`,
@@ -34,156 +34,156 @@ export const SOLUTIONS_MENU = {
 export const PARTNERSHIPS_MENU = [
   {
     href: "/partnerships",
-    label: "Partnership Ecosystem",
-    description: "Global-to-local delivery model and evaluation workflow.",
+    label: "Partner Network",
+    description: "How we connect international clients with qualified delivery partners.",
   },
   {
     href: "/partnerships#pathways",
-    label: "Engagement Pathways",
-    description: "Strategic merger, direct project, and vendor/subcontracting tracks.",
+    label: "Partnership Tracks",
+    description: "Mergers, direct project delivery, or subcontractor partnerships.",
   },
   {
     href: "/partnerships#criteria",
-    label: "Proposed Screening Criteria",
-    description: "Live catalog benchmarks pending pathway confirmation.",
+    label: "Partner Requirements",
+    description: "Clear checks on experience, team size, and delivery readiness.",
   },
   {
     href: "/partnerships/apply",
     label: "Partner Application",
-    description: "Multi-step qualification intake and capability submission.",
+    description: "Apply to join our qualified delivery partner network.",
   },
   {
     href: "/strategic-discussions",
-    label: "Strategic & M&A Discussions",
-    description: "Confidential structural integration and long-term alignment.",
+    label: "Strategic & Merger Talks",
+    description: "Confidential discussions on mergers, acquisitions, and deep collaboration.",
   },
 ];
 
 export const PILLARS = [
   {
-    eyebrow: "Demand & Delivery",
+    eyebrow: "Client Delivery",
     title: "Project Solutions",
     description:
-      "International project requirement discovery, scope validation, technical alignment, and structured delivery coordination across IT and Non-IT domains.",
+      "We help international businesses define their software, cloud, and operational needs, match them with verified teams, and oversee delivery from start to finish.",
     href: "/services",
-    cta: "Explore IT & Non-IT solutions",
+    cta: "Explore all solutions",
   },
   {
-    eyebrow: "Qualification",
-    title: "Partner Ecosystem",
+    eyebrow: "Partner Network",
+    title: "Delivery Partners",
     description:
-      "Disciplined vendor discovery, capability assessment, operational due diligence, staffing alignment, and structured onboarding of qualified delivery firms.",
+      "We carefully review and onboard experienced engineering and back-office partners so clients work with proven teams.",
     href: "/partnerships",
-    cta: "Review partnership pathways",
+    cta: "Explore partnership tracks",
   },
   {
-    eyebrow: "Governance & Growth",
-    title: "Governance & Growth",
+    eyebrow: "Clear Governance",
+    title: "Open & Dependable Operations",
     description:
-      "Transparent commercial frameworks, milestone reporting, client-aligned quality assurance, and sustainable cross-border business relationships.",
+      "Clear contracts, transparent pricing, regular progress reports, and strict quality checks ensure every project delivers real value.",
     href: "/about",
-    cta: "Learn about our governance",
+    cta: "Learn how we work",
   },
 ] as const;
 
 export const STAGES = [
   [
-    "International demand",
-    "An international business defines a software, infrastructure, or operational delivery need.",
+    "Client project needs",
+    "An international business defines a software, infrastructure, or operational need.",
   ],
   [
-    "Requirement validation",
-    "Scope boundaries, expected volumes, security expectations, and timelines are clarified.",
+    "Scope & requirement check",
+    "We confirm project goals, technical needs, security rules, and clear delivery timelines.",
   ],
   [
-    "Partner due diligence",
-    "Candidate delivery organizations are assessed against technical, operational, and financial criteria.",
+    "Partner review & matching",
+    "We evaluate candidate delivery partners on technical skills, team capacity, and proven track record.",
   ],
   [
-    "Scoping and contracting",
-    "Responsibilities, commercial milestones, confidentiality, and governance terms are formally agreed.",
+    "Clear terms & contracts",
+    "Roles, delivery milestones, pricing, and confidentiality terms are agreed in writing.",
   ],
   [
-    "Delivery and QA",
-    "Execution proceeds against agreed deliverables, turnaround metrics, and quality controls.",
+    "Delivery & quality checks",
+    "Work proceeds against clear milestones, regular reviews, and agreed quality benchmarks.",
   ],
   [
-    "Reporting and improvement",
-    "Progress is reviewed regularly, bottlenecks are resolved, and long-term capacity scales thoughtfully.",
+    "Reporting & continuous growth",
+    "We review progress regularly, remove blockers, and help teams scale smoothly over time.",
   ],
 ] as const;
 
 export const PROCESS = [
   {
     step: "01",
-    title: "Expression of Interest & Discovery",
+    title: "Initial Application & Profile Review",
     detail:
-      "Submission of company profile, core service portfolio, infrastructure overview, and preferred engagement pathway.",
-    gate: "Initial Track & Portfolio Intake",
+      "Submit your company background, core service strengths, office locations, and preferred partnership track.",
+    gate: "Initial Profile Review",
     outputs: [
-      "Organization identity & year-established record",
-      "Selected IT / Non-IT service capabilities",
-      "Preferred engagement track selection",
+      "Company background and operating history",
+      "Selected IT or Non-IT services",
+      "Preferred partnership track",
     ],
   },
   {
     step: "02",
-    title: "Eligibility Verification",
+    title: "Background & Registration Check",
     detail:
-      "Review of registration records, operating history, workforce evidence, and turnover thresholds where applicable.",
-    gate: "Registration & Baseline Confirmation",
+      "We verify corporate registration, operating history, full-time staff count, and annual revenue.",
+    gate: "Registration & Baseline Check",
     outputs: [
-      "Corporate registration documentation review",
-      "Workforce scale & operating age verification",
-      "Annual turnover threshold check for direct track",
+      "Verified corporate registration documents",
+      "Active team size and operating history",
+      "Annual revenue review for direct project allocation",
     ],
   },
   {
     step: "03",
-    title: "Capability & Reference Review",
+    title: "Track Record & Reference Check",
     detail:
-      "Evaluation of domain depth, management strength, technical governance, information security practices, and references.",
-    gate: "Reference & Operational Readiness",
+      "We evaluate real project experience, engineering standards, data security practices, and past client feedback.",
+    gate: "Quality & Security Review",
     outputs: [
-      "Domain delivery track-record assessment",
-      "Two client reference checks",
-      "Infrastructure & data-boundary summary review",
+      "Past project delivery track record",
+      "Two verified client references",
+      "Data security and workspace review",
     ],
   },
   {
     step: "04",
-    title: "Commercial & Legal Alignment",
+    title: "Commercial & Legal Terms",
     detail:
-      "Structured review of scope boundaries, pricing transparency, confidentiality, IP terms, and payment milestones.",
-    gate: "Commercial Terms & Confidentiality",
+      "We agree on clear milestone pricing, intellectual property rights, non-disclosure terms, and payment schedules.",
+    gate: "Commercial & Legal Agreement",
     outputs: [
-      "Clear milestone pricing & acceptance alignment",
-      "IP ownership & confidentiality obligations",
-      "Mutual governance escalation boundaries",
+      "Clear pricing milestones and sign-off rules",
+      "Full IP ownership and confidentiality terms",
+      "Mutual escalation and communication guidelines",
     ],
   },
   {
     step: "05",
-    title: "Pilot / Structured Onboarding",
+    title: "Pilot Project & Onboarding",
     detail:
-      "Controlled kickoff anchored by documented milestones, reporting cadence, and acceptance criteria.",
-    gate: "Controlled Mobilization Gate",
+      "New partners begin with a structured pilot project with defined milestones and dedicated support.",
+    gate: "Pilot Launch Gate",
     outputs: [
-      "Documented initial pilot deliverables",
-      "Authorized portal invitation upon reviewer approval",
-      "Kickoff reporting cadence establishment",
+      "Documented pilot deliverables and goals",
+      "Partner portal access after review approval",
+      "Regular check-ins and progress updates",
     ],
   },
   {
     step: "06",
-    title: "Scale-Up & Ongoing Evaluation",
+    title: "Ongoing Work & Growth",
     detail:
-      "Measured expansion of assignments aligned to verified delivery quality, capacity, and international client demand.",
-    gate: "Sustained QA & Capacity Expansion",
+      "Partners with proven quality and dependable delivery receive larger, recurring client projects.",
+    gate: "Long-Term Growth Review",
     outputs: [
-      "Ongoing turnaround and quality reviews",
-      "Measured expansion matched to buyer demand",
-      "Long-term commercial partnership continuity",
+      "Ongoing delivery quality and turnaround reviews",
+      "Expanded project allocation based on client demand",
+      "Long-term partnership continuity",
     ],
   },
 ] as const;
@@ -217,12 +217,12 @@ export const PROJECT_CATEGORY_META: Record<
   },
   custom_software: {
     title: "Custom Software Development",
-    scope: "Bespoke backend services, middleware integrations, and workflow automation.",
+    scope: "Custom backend services, system integrations, and automated workflows.",
     serviceSlug: "custom-software-development",
   },
   cloud_infrastructure: {
     title: "Cloud & Infrastructure Support",
-    scope: "Environment architecture, migrations, CI/CD pipelines, and observability.",
+    scope: "Cloud setup, system migrations, automated updates, and system monitoring.",
     serviceSlug: "cloud-and-infrastructure",
   },
   testing_maintenance: {
@@ -262,12 +262,12 @@ export const PROJECT_CATEGORY_META: Record<
   },
   mutual_fund_operations: {
     title: "Mutual Fund Operations",
-    scope: "Reconciliation preparation, transfer-agency admin, and reporting checks.",
+    scope: "Account and transaction matching, transfer-agency admin, and reporting checks.",
     serviceSlug: "mutual-fund-operations",
   },
   back_office: {
     title: "Back-Office Support",
-    scope: "Order administration, invoice matching, vendor onboarding, and CRM hygiene.",
+    scope: "Order processing, invoice matching, vendor onboarding, and CRM data cleanup.",
     serviceSlug: "back-office-support",
   },
 };
@@ -293,7 +293,7 @@ export const PATHWAYS = [
     tag: "",
     title: "Strategic merger / integration",
     description:
-      "For established organizations exploring deeper structural alignment, shared international reach, or strategic integration, subject to comprehensive legal, financial, and operational due diligence.",
+      "For established organizations exploring deeper collaboration, shared international reach, or mergers, supported by clear legal, financial, and operational reviews.",
     href: "/strategic-discussions",
     cta: "Start a confidential discussion",
     criteriaNote: "Confidential executive review",
@@ -301,19 +301,19 @@ export const PATHWAYS = [
   {
     key: "direct_project_engagement",
     tag: "",
-    title: "Direct project engagement",
+    title: "Direct project delivery",
     description:
-      "For financially established delivery partners meeting proposed direct-allocation thresholds (including INR 2 crore turnover benchmark) and project-specific technical qualifications.",
+      "For financially sound delivery partners meeting our baseline revenue and team size criteria, ready to manage and deliver full client projects.",
     href: "/partnerships/apply",
-    cta: "Apply for direct engagement",
-    criteriaNote: "Proposed criteria apply",
+    cta: "Apply for direct delivery",
+    criteriaNote: "Baseline criteria apply",
   },
   {
     key: "vendor_subcontracting",
     tag: "",
-    title: "Vendor / subcontracting",
+    title: "Vendor / subcontractor partner",
     description:
-      "For specialized technology or operational firms demonstrating strong domain execution and service-level discipline, subject to separate scoping and commercial approval.",
+      "For specialized technology or operations teams delivering focused project modules with dependable quality and clear service standards.",
     href: "/partnerships/apply",
     cta: "Apply as a vendor partner",
     criteriaNote: "Domain & SLA approval",
@@ -324,58 +324,58 @@ export const OPPS = [
   {
     domain: "IT",
     title: "Enterprise ERP implementation",
-    scope: "HRMS, finance, workflow automation, reporting, and enterprise integrations.",
+    scope: "HR systems, finance workflows, process automation, reporting, and enterprise software connections.",
     serviceSlug: "erp-solutions",
   },
   {
     domain: "IT",
     title: "Web and application development",
-    scope: "Corporate portals, customer-facing applications, APIs, QA, and long-term maintenance.",
+    scope: "Business portals, client web apps, internal dashboards, secure APIs, and ongoing technical support.",
     serviceSlug: "web-applications-and-business-portals",
   },
   {
     domain: "Non-IT operations",
     title: "Healthcare operations",
     scope:
-      "Medical coding, billing, and administrative documentation workflows under client-defined quality controls.",
+      "Medical coding, billing claims, and administrative paperwork workflows under verified quality standards.",
     serviceSlug: "medical-coding-and-billing",
   },
   {
     domain: "Non-IT operations",
     title: "Financial process operations",
     scope:
-      "KYC review support, mortgage documentation, mutual-fund data processing, and reconciliation.",
+      "Customer identity checks, mortgage file processing, mutual fund recordkeeping, and daily account balancing.",
     serviceSlug: "banking-kyc-operations",
   },
   {
     domain: "Non-IT operations",
     title: "High-volume document operations",
     scope:
-      "Data entry, XML conversion, taxonomy indexing, multi-pass verification, and quality control.",
+      "Data entry, digital conversion, file indexing, multi-pass review, and quality control.",
     serviceSlug: "data-entry-and-document-processing",
   },
 ] as const;
 
 export const WHY_PARTNER = [
   {
-    title: "Pre-Validated International Requirements",
+    title: "Pre-Checked Client Requirements",
     description:
-      "Scopes are clarified with international buyers prior to partner allocation, reducing ambiguity and wasted pre-sales cycles.",
+      "We clarify project goals, technical needs, and budgets with clients before matching partners, saving you wasted sales time.",
   },
   {
-    title: "Structured Qualification & Fairness",
+    title: "Fair & Transparent Evaluation",
     description:
-      "Every partner is evaluated consistently on verifiable capabilities, operational depth, and execution readiness—never automated black-box scoring.",
+      "Every partner is evaluated fairly on real capabilities, team depth, and proven work—never black-box algorithms.",
   },
   {
-    title: "Transparent Commercial Governance",
+    title: "Clear Pricing & Contracts",
     description:
-      "Clear milestone definitions, commercial alignment, and documented acceptance gates protect both buyers and delivery partners.",
+      "Milestone-based payments, well-defined sign-offs, and fair commercial terms protect both clients and delivery partners.",
   },
   {
-    title: "Measurable Quality & Long-Term Continuity",
+    title: "Long-Term Growth",
     description:
-      "Structured QA reviews and continuous improvement loops support pilot-to-scale growth grounded in real delivery outcomes.",
+      "Consistent delivery quality leads to repeat projects, larger engagements, and long-term multi-year collaboration.",
   },
 ] as const;
 
@@ -496,7 +496,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
   "partner-guidelines": {
     title: "Partner Guidelines",
     eyebrow: "Legal & Governance",
-    lead: "Indicative submission standards and conduct expectations for organizations engaging with the Coral Swift partner ecosystem.",
+    lead: "Basic submission standards and code of conduct for organizations working with the Coral Swift partner network.",
     summary:
       "Prospective delivery organizations are asked to submit accurate, verifiable corporate information and refrain from sharing confidential third-party client or individual records during initial screening.",
     points: [

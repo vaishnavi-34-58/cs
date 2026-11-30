@@ -8,11 +8,11 @@ import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBord
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Coral Swift's vision, mission, disciplined operating model, and cross-border IT and Non-IT project delivery platform.",
+    "Learn about Coral Swift's vision, mission, operating model, and cross-border IT and Non-IT project delivery platform.",
   openGraph: {
-    title: "About Coral Swift | Disciplined Cross-Border Delivery",
+    title: "About Coral Swift | Cross-Border Delivery Platform",
     description:
-      "A platform built on disciplined delivery: connecting international enterprise requirements with qualified delivery organizations.",
+      "A platform built on dependable delivery: connecting international clients with qualified delivery partners.",
     type: "website",
   },
 };
@@ -42,7 +42,7 @@ export default function AboutPage() {
                   Vision
                 </h3>
                 <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
-                  A trusted international ecosystem for qualified delivery.
+                  A trusted international network for qualified delivery.
                 </p>
               </div>
 
@@ -64,7 +64,7 @@ export default function AboutPage() {
                   Mission
                 </h3>
                 <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
-                  Disciplined execution, from screening to delivery.
+                  Careful execution, from initial review to delivery.
                 </p>
               </div>
 
@@ -86,7 +86,7 @@ export default function AboutPage() {
                   Core Values
                 </h3>
                 <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
-                  Mutual cross-border accountability.
+                  Shared trust and accountability across borders.
                 </p>
               </div>
 
@@ -122,12 +122,12 @@ export default function AboutPage() {
           {/* Centered Section Header */}
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="font-heading text-2xl font-extrabold tracking-tight text-navy sm:text-3xl lg:text-4xl">
-              Disciplined standards governing every engagement
+              Clear standards guiding every project
             </h2>
 
             <p className="mt-3.5 text-[15px] sm:text-base leading-relaxed text-navy2">
-              Five foundational commitments that guide how requirements are
-              clarified, partners are qualified, and outcomes are delivered.
+              Five clear commitments that guide how we define project goals,
+              review delivery partners, and deliver results.
             </p>
           </div>
 
@@ -146,7 +146,7 @@ export default function AboutPage() {
         <div className="shell py-10 sm:py-12 lg:py-14">
           <div className="max-w-3xl">
             <h2 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              Validation before engagement, governance throughout execution
+              Clear checks before starting, steady oversight throughout delivery
             </h2>
           </div>
 

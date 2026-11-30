@@ -16,11 +16,11 @@ import {
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "Explore Coral Swift's IT solutions, Non-IT business operations, and partnership governance services delivered through vetted partner organizations.",
+    "Explore Coral Swift's IT solutions, Non-IT business operations, and delivery management services provided through qualified partner teams.",
   openGraph: {
     title: "IT & Non-IT Solutions | Coral Swift",
     description:
-      "6 IT delivery disciplines, 7 Non-IT operational workflows, and structured partnership governance services.",
+      "6 IT engineering fields, 7 business operations workflows, and clear delivery management.",
     type: "website",
   },
 };
@@ -72,7 +72,7 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* Non-IT & Business Operations: Bespoke editorial layouts per section */}
+      {/* Non-IT & Business Operations: Custom layouts per section */}
       <section
         id="non-it-operations"
         className="scroll-mt-32 overflow-hidden bg-[#FAFBFD] text-navy"
@@ -80,7 +80,7 @@ export default async function ServicesPage() {
         <div className="shell py-10 sm:py-12 lg:py-14">
           <div className="mb-8 max-w-3xl sm:mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange">
-              Regulated-Adjacent &amp; Back-Office Workflows
+              Back-Office &amp; Operational Workflows
             </p>
             <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               Non&#8209;IT &amp; business operations

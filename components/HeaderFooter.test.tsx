@@ -107,24 +107,24 @@ describe("Footer", () => {
       screen.getByText("VPD Technologies")
     ).toBeInTheDocument();
 
-    // Official office address
-    expect(screen.getByText("JQ CHAMBERS")).toBeInTheDocument();
+    // Official office address and copyright removed
+    expect(screen.queryByText("JQ CHAMBERS")).not.toBeInTheDocument();
     expect(
-      screen.getByText(/Serilingampalle \(M\), Gachibowli/i)
-    ).toBeInTheDocument();
+      screen.queryByText(/Serilingampalle \(M\), Gachibowli/i)
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByText(/Hyderabad, Telangana – 500032/i)
-    ).toBeInTheDocument();
+      screen.queryByText(/Hyderabad, Telangana – 500032/i)
+    ).not.toBeInTheDocument();
 
     // Old legal disclaimer must be completely removed
     expect(
       screen.queryByText(/regulatory disclosures pending business confirmation/i)
     ).not.toBeInTheDocument();
 
-    // Copyright
+    // Copyright removed
     expect(
-      screen.getByText(/© Coral Swift\. All rights reserved\./i)
-    ).toBeInTheDocument();
+      screen.queryByText(/© Coral Swift\. All rights reserved\./i)
+    ).not.toBeInTheDocument();
   });
 
   it("renders quick actions when forceShowQuickActions is enabled or on other pages", () => {

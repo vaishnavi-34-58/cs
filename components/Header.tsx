@@ -94,7 +94,7 @@ export default function Header() {
           {/* Desktop navigation */}
           <nav
             aria-label="Main"
-            className="hidden items-center gap-2 xl:gap-4 text-[14px] font-serif font-medium text-white lg:flex"
+            className="hidden items-center gap-2 xl:gap-4 text-[14px] font-medium text-white lg:flex"
           >
             {PRIMARY_NAV.map((item) => {
               if (item.dropdown === "solutions") {

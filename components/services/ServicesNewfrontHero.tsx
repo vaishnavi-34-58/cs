@@ -81,10 +81,10 @@ export function ServicesNewfrontHero() {
               Coral Swift · Enterprise Solutions
             </p>
 
-            {/* Oversized Elegant Serif Heading with Italic Treatment */}
-            <h1 className="mt-4 font-heading font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-xl">
+            {/* Oversized Elegant Heading */}
+            <h1 className="mt-4 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-xl">
               Technology that <br />
-              <span className="italic font-serif font-normal text-white/95">
+              <span className="font-normal text-white/95">
                 enables business
               </span>{" "}
               <br />
@@ -93,9 +93,9 @@ export function ServicesNewfrontHero() {
 
             {/* Concise Supporting Description (2-3 lines) */}
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/80 max-w-lg font-sans">
-              Disciplined IT and Non-IT operational delivery connecting global
-              enterprise demand with verified execution partners through structured
-              service governance.
+              Dependable IT and business operations services connecting global
+              company needs with reviewed delivery teams through clear, straightforward
+              management.
             </p>
 
             {/* CTA Buttons */}

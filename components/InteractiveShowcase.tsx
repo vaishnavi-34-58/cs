@@ -47,7 +47,7 @@ const DELIVERY_STAGE_DETAILS: readonly StageSpec[] = [
     outputs: [
       "Registration & financial benchmark review (where applicable)",
       "Two verifiable client references assessed",
-      "Infrastructure redundancy & security hygiene evaluation",
+      "Backup systems & security standard checks",
     ],
   },
   {
@@ -78,8 +78,8 @@ const DELIVERY_STAGE_DETAILS: readonly StageSpec[] = [
     step: "06",
     title: "Reporting and improvement",
     description:
-      "Delivery metrics are reviewed on an agreed cadence, bottlenecks are surfaced early, and capacity scales thoughtfully alongside proven execution quality.",
-    gate: "Executive Cadence & Capacity Scaling Review",
+      "Delivery progress is reviewed on a regular schedule, bottlenecks are spotted early, and team capacity scales smoothly based on proven work quality.",
+    gate: "Regular Leadership Review & Team Scaling",
     outputs: [
       "Regular queue, sprint, and turnaround reporting",
       "Measured capacity expansion from verified baselines",
@@ -342,9 +342,9 @@ const TRACK_MEDIA = {
     src: "/images/it-engineering.jpg",
     alt: "Software architects and enterprise IT engineers reviewing system specifications",
     label: "Technology delivery track",
-    heading: "Enterprise systems, portals & cloud reliability",
+    heading: "Enterprise systems, portals & cloud stability",
     description:
-      "Matched to vetted technology teams with verified delivery infrastructure and engineering leadership.",
+      "Matched to qualified technology teams with verified delivery infrastructure and engineering leadership.",
   },
   "non-it": {
     src: "/images/business-operations.jpg",

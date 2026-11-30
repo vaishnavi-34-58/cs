@@ -100,4 +100,40 @@ describe("TurnstileWidget", () => {
     ref.current?.reset();
     expect(window.turnstile.reset).toHaveBeenCalledWith("widget-123");
   });
+
+  it("retrieves token from window.turnstile.getResponse and resolves concurrent getFreshToken calls", async () => {
+    let capturedOptions: MockTurnstileOptions | null = null;
+    window.turnstile = {
+      render: vi.fn((container, options) => {
+        capturedOptions = options as MockTurnstileOptions;
+        return "widget-456";
+      }),
+      reset: vi.fn(() => {
+        // simulate async callback after reset
+        setTimeout(() => {
+          capturedOptions?.callback?.("cf-tok-refreshed-999");
+        }, 10);
+      }),
+      remove: vi.fn(),
+      getResponse: vi.fn().mockReturnValue("cf-tok-live-456"),
+    };
+
+    const ref = createRef<TurnstileRef>();
+    render(<TurnstileWidget ref={ref} siteKey="0x4AAAAAAtestkey" />);
+
+    // Active live token from getResponse
+    expect(ref.current?.getToken()).toBe("cf-tok-live-456");
+
+    // First call consumes live token
+    const token1 = await ref.current?.getFreshToken();
+    expect(token1).toBe("cf-tok-live-456");
+
+    // Now token is consumed, concurrent calls trigger safe reset and share single refreshed token
+    const [fresh1, fresh2] = await Promise.all([
+      ref.current?.getFreshToken(),
+      ref.current?.getFreshToken(),
+    ]);
+    expect(fresh1).toBe("cf-tok-refreshed-999");
+    expect(fresh2).toBe("cf-tok-refreshed-999");
+  });
 });

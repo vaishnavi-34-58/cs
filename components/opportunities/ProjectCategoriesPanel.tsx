@@ -40,7 +40,7 @@ const DEFAULT_IT_CATEGORIES: CategoryCardItem[] = [
     key: "custom_software",
     index: "03",
     title: "Custom Software Development",
-    scope: "Bespoke backend services, integrations, middleware, and business applications.",
+    scope: "Custom backend services, system integrations, and business applications.",
     serviceSlug: "custom-software-development",
     group: "it",
   },

@@ -8,11 +8,11 @@ import type { SelectOption, Step } from "@/lib/forms";
 export const metadata: Metadata = {
   title: "Project Opportunities",
   description:
-    "Submit an IT or Non-IT business requirement to Coral Swift for structured scope validation and delivery alignment.",
+    "Submit your software or business operations requirement to Coral Swift to scope your project and match with qualified delivery teams.",
   openGraph: {
     title: "Project Opportunities | Coral Swift",
     description:
-      "Describe an IT or Non-IT business requirement for structured scope validation and delivery alignment.",
+      "Submit your software or business operations requirement to scope your project and connect with qualified delivery teams.",
     type: "website",
   },
 };

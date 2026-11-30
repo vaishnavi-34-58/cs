@@ -118,11 +118,11 @@ const steps: Step[] = [
   {
     title: "Scale & capabilities",
     subtitle: "Team, services, infrastructure",
-    description: "Workforce scale, turnover band, preferred pathway, and core capabilities.",
+    description: "Team size, annual revenue, preferred partnership track, and core capabilities.",
     fields: [
       {
         name: "workforce",
-        label: "Workforce size",
+        label: "Team size",
         type: "select",
         span: 1,
         section: "1. Scale & Commercial Track",
@@ -139,7 +139,7 @@ const steps: Step[] = [
       },
       {
         name: "turnover",
-        label: "Annual turnover range",
+        label: "Annual revenue range",
         type: "select",
         span: 1,
         options: [
@@ -148,11 +148,11 @@ const steps: Step[] = [
           { value: "over_inr_10_crore", label: "Above INR 10 crore" },
         ],
         required: true,
-        help: "INR 2 crore threshold is proposed for direct project allocation.",
+        help: "INR 2 crore annual revenue benchmark for direct project delivery.",
       },
       {
         name: "model",
-        label: "Preferred engagement model",
+        label: "Preferred partnership track",
         type: "select",
         span: 2,
         options: [
@@ -255,7 +255,7 @@ const steps: Step[] = [
       },
       {
         name: "employee_strength_doc",
-        label: "Employee strength attestation",
+        label: "Team size confirmation",
         type: "file",
         multiple: true,
         maxFiles: 3,
@@ -284,7 +284,7 @@ const steps: Step[] = [
         span: 2,
         layout: "compact",
         evidenceCategory: "infrastructure_summary",
-        help: "Facility, redundancy, or security posture summary document",
+        help: "Office setup, backup systems, or security practices summary",
       },
       {
         name: "reference_letters",

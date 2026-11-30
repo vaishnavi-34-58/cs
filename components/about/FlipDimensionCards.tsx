@@ -13,30 +13,30 @@ export type DimensionItem = {
 export const DIMENSIONS: readonly DimensionItem[] = [
   {
     number: "01",
-    title: "Verified delivery history",
+    title: "Verified project history",
     detail:
-      "Demonstrated track record across relevant IT engineering or business-process workflows, supported by two verifiable client references.",
+      "Proven project experience in software engineering or business operations, backed by real client references.",
     iconName: "award",
   },
   {
     number: "02",
-    title: "Technical & operational depth",
+    title: "Technical & team strength",
     detail:
-      "Staffing strength, leadership maturity, documented quality assurance practices, and validated infrastructure readiness.",
+      "Experienced staff, strong project leadership, clear quality checks, and dependable technical infrastructure.",
     iconName: "cpu",
   },
   {
     number: "03",
-    title: "Information security & data hygiene",
+    title: "Information security & data protection",
     detail:
-      "Strict access containment, data minimization, and alignment with client-specified operational controls without PHI or financial exposure.",
+      "Strict access permissions, collecting only necessary data, and following client security guidelines without exposure to sensitive records.",
     iconName: "shield",
   },
   {
     number: "04",
-    title: "Commercial & legal fit",
+    title: "Clear contracts & fair pricing",
     detail:
-      "Clear milestone definitions, transparent pricing frameworks, and formal contractual responsibility boundaries.",
+      "Clear project milestones, transparent pricing, and well-defined contractual roles for each party.",
     iconName: "scale",
   },
 ] as const;

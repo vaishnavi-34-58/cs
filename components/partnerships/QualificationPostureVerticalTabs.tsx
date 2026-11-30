@@ -26,35 +26,35 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
     index: "01",
     tag: "",
     title: "Strategic merger / integration",
-    shortSummary: "Confidential executive review for structural alignment.",
+    shortSummary: "Confidential leadership discussions for long-term collaboration.",
     supportingLabel: "CONFIDENTIAL EXECUTIVE REVIEW",
     href: "/strategic-discussions",
     cta: "Start a confidential discussion",
     matrix: {
       profile:
-        "Established IT or operational firms exploring structural alignment, international scale, or strategic integration.",
+        "Established IT or operations firms exploring closer collaboration, international reach, or mergers.",
       governance:
-        "Restricted executive leadership review under formal mutual NDA, legal diligence, and financial verification.",
+        "Confidential leadership review under mutual NDA, legal review, and financial checks.",
       reviewFocus:
-        "Leadership alignment, market footprint compatibility, operational depth, and corporate governance posture.",
+        "Leadership vision, market compatibility, operational experience, and corporate governance standards.",
     },
   },
   {
     key: "direct_project_engagement",
     index: "02",
     tag: "",
-    title: "Direct project engagement",
-    shortSummary: "Direct delivery allocation for established partners.",
+    title: "Direct project delivery",
+    shortSummary: "Direct project delivery for established partner teams.",
     supportingLabel: "PROPOSED CRITERIA APPLY",
     href: "/partnerships/apply",
-    cta: "Apply for direct engagement",
+    cta: "Apply for direct delivery",
     matrix: {
       profile:
-        "Financially established delivery partners ready to assume end-to-end milestone accountability on allocated client programs.",
+        "Financially established delivery partners ready to manage full client projects from start to finish.",
       governance:
-        "Proposed criteria apply: 3+ operating years, 50+ personnel, and INR 2 crore turnover benchmark.",
+        "Standard criteria apply: 3+ operating years, 50+ staff, and INR 2 crore annual revenue benchmark.",
       reviewFocus:
-        "Audited scale indicators, two client references, dedicated capacity, and infrastructure/security readiness.",
+        "Verified business scale, two client references, team availability, and secure infrastructure.",
     },
   },
   {
@@ -62,17 +62,17 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
     index: "03",
     tag: "",
     title: "Vendor / subcontracting",
-    shortSummary: "Scoped package allocation for specialized domain teams.",
-    supportingLabel: "DOMAIN & SLA APPROVAL",
+    shortSummary: "Focused project modules for specialized teams.",
+    supportingLabel: "DOMAIN & SERVICE STANDARDS",
     href: "/partnerships/apply",
     cta: "Apply as a vendor partner",
     matrix: {
       profile:
-        "Specialized domain teams and operational delivery units seeking scoped package allocations under SLA discipline.",
+        "Specialized technical teams and operational units seeking focused project modules with clear service standards.",
       governance:
-        "Scoped commercial subcontracting subject to technical capability validation and operational SLA sign-off.",
+        "Subcontractor agreements based on technical skill review and agreed service levels.",
       reviewFocus:
-        "Technical depth in targeted stacks or back-office queues, turnaround consistency, and QA controls.",
+        "Technical skill in relevant tools or operations, dependable turnaround times, and quality controls.",
     },
   },
 ] as const;

@@ -42,9 +42,9 @@ export const SERVICES: ServiceDetail[] = [
       "Rather than treating ERP implementation as isolated software configuration, engagements are structured around clear milestone acceptance criteria, documentation standards, user-acceptance cycles, and controlled post-go-live stabilization.",
     ],
     useCases: [
-      "Finance, general ledger, multi-entity consolidation, and automated reconciliation workflows",
+      "Finance, general ledger, multi-entity accounts, and automated record-matching workflows",
       "HRMS, payroll readiness integrations, employee lifecycle records, and role-based access workflows",
-      "Procurement, inventory tracking, vendor order orchestration, and fulfillment reporting",
+      "Procurement, inventory tracking, vendor order coordination, and fulfillment reporting",
       "Legacy ERP data cleansing, schema mapping, and phased cutover execution",
       "Custom API bridges connecting ERP cores to CRM, billing, and operational reporting platforms",
     ],
@@ -65,9 +65,9 @@ export const SERVICES: ServiceDetail[] = [
           "Controlled data synchronization across CRM, payroll, banking feeds, warehouse tools, and operational dashboards.",
       },
       {
-        title: "Cutover Verification & Hypercare",
+        title: "System Launch & Post-Go-Live Support",
         description:
-          "Structured UAT tracking, data reconciliation checks, runbooks, and transition into scheduled maintenance support.",
+          "Structured user testing, data accuracy checks, step-by-step launch plans, and transition into scheduled maintenance support.",
       },
     ],
     engagementApproach: [
@@ -98,11 +98,11 @@ export const SERVICES: ServiceDetail[] = [
     categoryLabel: "IT Solutions",
     title: "Web Applications and Business Portals",
     shortSummary:
-      "Customer portals, partner workspaces, internal dashboards, and API-driven web systems designed for operational reliability.",
+      "Customer portals, partner workspaces, internal dashboards, and API-driven web systems designed for smooth daily operations.",
     heroLead:
       "Role-aware web applications and corporate portals engineered around structured workflows, clear data boundaries, and maintainable front-to-back architecture.",
     overview: [
-      "Modern B2B organizations depend on reliable web portals for partner onboarding, customer self-service, internal operations review, and document workflows. Coral Swift matches international portal requirements with engineering partners able to execute clean UI systems and resilient API integrations.",
+      "Modern businesses depend on dependable web portals for partner onboarding, customer self-service, internal reviews, and document workflows. Coral Swift matches international portal requirements with engineering partners skilled in building clean user interfaces and dependable API connections.",
       "Every engagement emphasizes accessible interfaces, clear authorization boundaries between user roles, predictable API contracts, and clean maintainability after launch.",
     ],
     useCases: [
@@ -135,8 +135,8 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     engagementApproach: [
-      "Define user roles, primary portal journeys, data boundaries, and integration touchpoints during requirement validation.",
-      "Select delivery partners vetted for full-stack TypeScript/web architecture, accessibility discipline, and code documentation.",
+      "Define user roles, primary portal journeys, data boundaries, and system connections during requirement validation.",
+      "Select delivery partners reviewed for full-stack web architecture, accessibility standards, and clear code documentation.",
       "Deliver iterative staging milestones with testable user journeys and formal security/validation checks.",
       "Support production deployment readiness, runbook handover, and ongoing feature evolution.",
     ],
@@ -162,15 +162,15 @@ export const SERVICES: ServiceDetail[] = [
     categoryLabel: "IT Solutions",
     title: "Custom Software Development",
     shortSummary:
-      "Bespoke backend services, middleware integrations, workflow engines, and domain-specific software built to exact operational specs.",
+      "Custom backend services, middleware integrations, workflow engines, and specialized software built to exact operational specs.",
     heroLead:
-      "Tailored software engineering for business-critical logic, legacy system bridges, and specialized operational tools where off-the-shelf software falls short.",
+      "Custom software engineering for core business logic, legacy system bridges, and specialized operational tools where off-the-shelf software falls short.",
     overview: [
       "When proprietary operational workflows or complex system integrations dictate custom architecture, delivery success relies on disciplined specification, modular engineering, and transparent source-code governance.",
       "Coral Swift structures custom development scopes clearly before partner assignment, ensuring engineering teams work from unambiguous acceptance criteria, documented APIs, and continuous code-quality verification.",
     ],
     useCases: [
-      "Custom workflow automation engines and approval routing services tailored to internal policy",
+      "Custom workflow automation engines and approval routing services built to match internal policy",
       "Middleware layers synchronizing disparate legacy databases, third-party APIs, and reporting stores",
       "Data ingestion, transformation, validation, and structured export pipelines",
       "Re-engineering monolithic internal utilities into modular, maintainable services",
@@ -200,14 +200,14 @@ export const SERVICES: ServiceDetail[] = [
     ],
     engagementApproach: [
       "Clarify functional scope, non-functional latency/throughput needs, and intellectual-property governance.",
-      "Match requirements with partners vetted for engineering rigor, code review standards, and automated testing maturity.",
+      "Match requirements with engineering partners checked for clean code, code review standards, and automated testing.",
       "Enforce version-controlled milestone deliveries with peer-reviewed architecture checkpoints.",
       "Conduct structured QA verification and clean codebase handover at project closure.",
     ],
     enquiryInputs: [
       "Problem statement and why off-the-shelf platforms do not fit the workflow",
       "Expected system integrations, database environment, or preferred programming ecosystem",
-      "Estimated transaction/user scale and critical reliability expectations",
+      "Expected user traffic, transaction volumes, and performance goals",
       "Team collaboration model (dedicated delivery pod vs milestone-scoped build)",
       "Expected timeline and documentation/handover requirements",
     ],
@@ -230,7 +230,7 @@ export const SERVICES: ServiceDetail[] = [
     heroLead:
       "Disciplined cloud architecture, deployment automation, and infrastructure support designed for predictability, environment isolation, and operational visibility.",
     overview: [
-      "Reliable digital platforms depend on cleanly separated development, staging, and production environments, reproducible infrastructure definitions, and clear operational monitoring.",
+      "Dependable digital platforms depend on separate development, testing, and live environments, repeatable server setups, and clear system monitoring.",
       "Coral Swift coordinates infrastructure support engagements with qualified technical partners capable of structured cloud migrations, containerization, automated deployment pipelines, and ongoing operational runbooks.",
     ],
     useCases: [
@@ -238,7 +238,7 @@ export const SERVICES: ServiceDetail[] = [
       "Environment separation (dev, staging, production) with infrastructure-as-code definitions",
       "CI/CD build, automated test gating, and controlled rollback pipeline setup",
       "Centralized logging, uptime alerting, backup verification, and disaster-recovery rehearsal support",
-      "Cloud cost hygiene, resource right-sizing, and access-control hardening reviews",
+      "Cloud cost optimization, server sizing reviews, and access-control updates",
     ],
     capabilities: [
       {
@@ -252,12 +252,12 @@ export const SERVICES: ServiceDetail[] = [
           "Reproducible build/deploy workflows, environment variable isolation, and release verification gates.",
       },
       {
-        title: "Monitoring & Reliability Engineering",
+        title: "System Monitoring & Uptime Support",
         description:
           "Health checks, structured log aggregation, incident escalation runbooks, and scheduled backup verification.",
       },
       {
-        title: "Network & Access Hygiene",
+        title: "Network Security & Access Controls",
         description:
           "Least-privilege IAM alignment, private storage configuration, TLS enforcement, and security-header hardening.",
       },
@@ -266,7 +266,7 @@ export const SERVICES: ServiceDetail[] = [
       "Audit current hosting topology, application dependencies, uptime expectations, and data-residency constraints.",
       "Verify delivery partner operational maturity, incident-response workflows, and infrastructure engineering skills.",
       "Execute infrastructure changes in staged environments before touching production workloads.",
-      "Establish ongoing operational cadence with transparent monitoring metrics and maintenance windows.",
+      "Set up a regular operational schedule with clear monitoring metrics and planned maintenance windows.",
     ],
     enquiryInputs: [
       "Current hosting setup (on-premise, single cloud, or hybrid) and target cloud direction",
@@ -276,7 +276,7 @@ export const SERVICES: ServiceDetail[] = [
       "Expected milestone timeline and whether migration or ongoing operations is needed",
     ],
     disclaimer:
-      "Cloud infrastructure services are delivered through vetted partner organizations under agreed scope and operational SLAs. Listing this category does not assert SOC 2, ISO 27001, or cloud provider tier certifications.",
+      "Cloud infrastructure services are delivered through verified partner organizations under agreed scope and operational SLAs. Listing this category does not assert SOC 2, ISO 27001, or cloud provider tier certifications.",
     relatedSlugs: [
       "custom-software-development",
       "software-testing-and-maintenance",
@@ -294,7 +294,7 @@ export const SERVICES: ServiceDetail[] = [
     heroLead:
       "Dedicated verification and lifecycle maintenance disciplines that keep production applications stable, regression-free, and responsive to business change.",
     overview: [
-      "Software value erodes quickly without disciplined regression testing, dependency hygiene, and structured defect triage. Coral Swift connects organizations with QA and maintenance partners that treat quality verification as an engineering discipline rather than an afterthought.",
+      "Software value decreases quickly without thorough testing, regular software updates, and structured bug tracking. Coral Swift connects organizations with QA and maintenance partners that treat quality testing as a serious discipline rather than an afterthought.",
       "Engagements cover manual exploratory verification, automated browser and API regression suites, responsive checks, accessibility verification, and structured ongoing enhancement support.",
     ],
     useCases: [
@@ -327,8 +327,8 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     engagementApproach: [
-      "Baseline existing application architecture, release cadence, and recurring defect patterns.",
-      "Assign vetted QA/maintenance partners with proven automated testing and defect-management discipline.",
+      "Review existing application structure, release schedules, and recurring bug patterns.",
+      "Assign qualified QA/maintenance partners with proven automated testing and defect-management discipline.",
       "Establish clear test coverage priorities, bug severity classifications, and release approval workflows.",
       "Provide regular quality metrics, test execution summaries, and continuous improvement recommendations.",
     ],
@@ -337,7 +337,7 @@ export const SERVICES: ServiceDetail[] = [
       "Current testing state (manual only, partial automation, or greenfield QA setup)",
       "Desired mix of standalone QA verification vs ongoing code maintenance and bug fixes",
       "Release frequency and required overlap with US or international product teams",
-      "Key quality priorities (functional reliability, mobile responsiveness, accessibility, or uptime)",
+      "Key quality priorities (functional stability, mobile responsiveness, accessibility, or uptime)",
     ],
     disclaimer:
       "Testing and maintenance scopes are defined per engagement. No specific availability percentage or security certification is implied unless formally agreed in executed service contracts.",
@@ -354,18 +354,18 @@ export const SERVICES: ServiceDetail[] = [
     categoryLabel: "IT Solutions",
     title: "Digital Transformation",
     shortSummary:
-      "Phased modernization of manual processes, fragmented spreadsheets, and legacy workflows into integrated digital operating models.",
+      "Step-by-step modernization of manual processes, disconnected spreadsheets, and older workflows into integrated digital systems.",
     heroLead:
-      "Pragmatic, staged modernization programs replacing disconnected manual operations with unified digital workflows, clear governance, and measurable outcomes.",
+      "Practical, step-by-step modernization programs replacing disconnected manual operations with unified digital workflows, clear oversight, and measurable outcomes.",
     overview: [
-      "Effective digital transformation does not require disruptive rip-and-replace projects. Coral Swift focuses on pragmatic, milestone-driven modernization—turning paper-heavy, spreadsheet-bound, or siloed processes into structured digital workflows.",
+      "Effective digital transformation does not require risky, disruptive overhauls. Coral Swift focuses on practical, milestone-driven modernization—turning paper-heavy, spreadsheet-bound, or isolated processes into structured digital workflows.",
       "By combining IT software engineering partners with operational process expertise, initiatives align technical implementation with actual day-to-day team adoption.",
     ],
     useCases: [
       "Replacing email-and-spreadsheet intake chains with structured web portals and routing workflows",
       "Modernizing legacy internal databases into cloud-ready web applications with audit trails",
       "Digitizing physical and PDF document workflows into indexed, searchable operational queues",
-      "Consolidating fragmented regional operational reporting into standardized executive metrics",
+      "Consolidating disconnected regional reporting into standardized leadership dashboards",
       "Phased transition planning connecting software modernization with operational team onboarding",
     ],
     capabilities: [
@@ -375,7 +375,7 @@ export const SERVICES: ServiceDetail[] = [
           "Mapping bottlenecks across current manual steps and sequencing high-impact digitization milestones.",
       },
       {
-        title: "Cross-System Workflow Orchestration",
+        title: "Cross-System Workflow Coordination",
         description:
           "Connecting front-office intake, back-office verification, and executive reporting without manual re-keying.",
       },
@@ -422,17 +422,17 @@ export const SERVICES: ServiceDetail[] = [
     categoryLabel: "Non-IT & Business Operations",
     title: "Medical Coding and Billing",
     shortSummary:
-      "Structured coding review, charge capture support, claims preparation, and billing workflow coordination through vetted healthcare-operations partners.",
+      "Structured coding review, charge capture support, claims preparation, and billing workflow coordination through qualified healthcare-operations partners.",
     heroLead:
       "Disciplined revenue-cycle documentation, coding support, and billing operations coordinated with specialized delivery organizations under client-defined quality controls.",
     overview: [
-      "Healthcare revenue-cycle workflows demand accuracy, consistent documentation standards, and strict respect for client data-handling governance. Coral Swift facilitates engagements between international healthcare businesses and vetted operational partners experienced in medical coding and billing support.",
+      "Healthcare revenue-cycle workflows demand accuracy, consistent documentation standards, and strict respect for client data-handling governance. Coral Swift connects international healthcare businesses with qualified operational partners experienced in medical coding and billing support.",
       "Every engagement is structured around client-specified coding guidelines, multi-tier quality sampling, turnaround tracking, and strict data-minimization rules during scoping.",
     ],
     useCases: [
       "Structured diagnostic and procedural coding support aligned with client-supplied guidelines",
       "Charge-entry verification, claim scrubbing preparation, and submission queue checks",
-      "Denial categorization, explanation-of-benefits reconciliation, and follow-up documentation support",
+      "Denial categorization, explanation-of-benefits matching, and follow-up documentation support",
       "Accounts-receivable workflow organization and aging queue reporting",
       "Periodic coding quality-audit sampling and variance feedback reporting",
     ],
@@ -455,7 +455,7 @@ export const SERVICES: ServiceDetail[] = [
       {
         title: "Multi-Stage Quality Assurance",
         description:
-          "Client-defined accuracy sampling, audit logs, and recurring variance review cadence.",
+          "Client-defined accuracy sampling, audit logs, and regular variance review schedules.",
       },
     ],
     engagementApproach: [
@@ -491,7 +491,7 @@ export const SERVICES: ServiceDetail[] = [
       "Operational back-office support for non-clinical healthcare administration, reducing administrative friction while operating under strict client governance.",
     overview: [
       "Beyond coding and billing, healthcare organizations face continuous administrative overhead across coverage verification, authorization documentation, referral tracking, and record indexing.",
-      "Coral Swift structures non-clinical healthcare support scopes with vetted operational partners capable of consistent documentation hygiene, predictable turnaround times, and disciplined escalation protocols.",
+      "Coral Swift structures non-clinical healthcare support scopes with qualified operational partners capable of dependable documentation standards, predictable turnaround times, and disciplined escalation protocols.",
     ],
     useCases: [
       "Pre-visit insurance eligibility and benefits verification documentation",
@@ -616,10 +616,10 @@ export const SERVICES: ServiceDetail[] = [
     shortSummary:
       "Structured Know Your Customer documentation review support, entity verification preparation, and periodic refresh workflows under client compliance frameworks.",
     heroLead:
-      "Disciplined KYC documentation review, checklist verification, and remediation queue support operated strictly under client-defined compliance policies.",
+      "Disciplined KYC documentation review, checklist verification, and record cleanup queue support operated strictly under client-defined compliance policies.",
     overview: [
       "Financial institutions and regulated fintech platforms face recurring backlogs across customer onboarding checks, periodic KYC refresh cycles, and corporate entity documentation assembly.",
-      "Coral Swift connects international organizations with vetted operational partners trained in structured document verification workflows, checklist adherence, and clear exception escalation—always operating inside client-owned compliance frameworks.",
+      "Coral Swift connects international organizations with qualified operational partners trained in structured document verification workflows, checklist adherence, and clear exception escalation—always operating inside client-owned compliance frameworks.",
     ],
     useCases: [
       "Business and entity KYC document completeness reviews against client-defined checklists",
@@ -635,7 +635,7 @@ export const SERVICES: ServiceDetail[] = [
           "Structured review of corporate registration, signatory, and address documents against client SOPs.",
       },
       {
-        title: "Remediation & Refresh Support",
+        title: "Record Cleanup & Refresh Support",
         description:
           "Methodical processing of periodic review queues and outdated-record flag resolution.",
       },
@@ -657,7 +657,7 @@ export const SERVICES: ServiceDetail[] = [
       "Maintain daily exception logs and governance reviews with client compliance leads.",
     ],
     enquiryInputs: [
-      "Scope type (corporate onboarding prep, periodic refresh, or remediation backlog)",
+      "Scope type (corporate onboarding prep, periodic refresh, or cleanup backlog)",
       "Approximate monthly case volume and expected turnaround windows",
       "Client-managed platform model (remote virtual desktop / client environment) and training plan",
       "Jurisdiction context and operational escalation rules (no customer or bank data)",
@@ -683,13 +683,13 @@ export const SERVICES: ServiceDetail[] = [
       "End-to-end mortgage back-office documentation support covering loan setup, completeness checks, and post-closing file audits.",
     overview: [
       "US mortgage originators, servicers, and title organizations manage fluctuating loan volumes across origination, processing, and post-closing stages—where missing pages or indexing errors delay closings.",
-      "Coral Swift aligns mortgage operational requirements with vetted delivery teams capable of disciplined loan-file stacking, checklist verification, and responsive turnaround aligned to US lending calendars.",
+      "Coral Swift matches mortgage operational requirements with qualified delivery teams capable of disciplined loan-file stacking, checklist verification, and fast turnaround aligned to US lending calendars.",
     ],
     useCases: [
       "Loan file indexing, document classification, and trailing-document tracking",
       "Pre-underwriting completeness verification against client-provided loan checklists",
       "Title order coordination, commitment review preparation, and tax/recording status checks",
-      "Closing package pre-audit checks and post-closing file trailing-doc reconciliation",
+      "Closing package pre-audit checks and post-closing trailing document tracking",
       "Servicing transfer data verification and loan boarding quality audits",
     ],
     capabilities: [
@@ -716,7 +716,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     engagementApproach: [
       "Map specific mortgage workflow stages, LOS environment rules, and quality tolerances.",
-      "Vet partner organizations for US mortgage operations experience and secure virtual-workspace discipline.",
+      "Review partner organizations for US mortgage operations experience and secure virtual-workspace discipline.",
       "Validate accuracy through sample loan-file pilot batches and structured exception feedback.",
       "Scale capacity cleanly around seasonal volume shifts under agreed governance metrics.",
     ],
@@ -742,15 +742,15 @@ export const SERVICES: ServiceDetail[] = [
     categoryLabel: "Non-IT & Business Operations",
     title: "Mutual Fund Operations",
     shortSummary:
-      "Fund administration back-office support, transaction reconciliation preparation, investor-record maintenance support, and reporting workflows.",
+      "Fund administration back-office support, account and transaction matching, investor record maintenance, and reporting workflows.",
     heroLead:
-      "Structured back-office operations support for asset servicing, transaction exception checking, reconciliation preparation, and corporate-action tracking.",
+      "Structured back-office support for fund administration, transaction checking, balance matching, and corporate-action tracking.",
     overview: [
-      "Mutual-fund and asset-servicing teams handle tight daily cutoffs across subscription/redemption documentation, cash and position reconciliations, and investor-record updates.",
+      "Mutual-fund and investment teams handle tight daily deadlines across investor paperwork, cash and position balancing, and record updates.",
       "Coral Swift scopes fund-operations support engagements carefully with qualified operational partners experienced in financial back-office discipline, dual-control verification, and audit-ready exception logs.",
     ],
     useCases: [
-      "Cash, position, and NAV input reconciliation preparation and break categorization",
+      "Cash, position, and NAV balance matching and difference categorization",
       "Transfer-agency administrative documentation checks and investor-record maintenance queues",
       "Corporate action notice tracking and data-verification support",
       "Fee accrual schedules, periodic reporting packet assembly, and variance checks",
@@ -758,7 +758,7 @@ export const SERVICES: ServiceDetail[] = [
     ],
     capabilities: [
       {
-        title: "Reconciliation Support & Break Triage",
+        title: "Account Balancing & Discrepancy Checks",
         description:
           "Timely identification, categorization, and documentation of cash and position discrepancies.",
       },
@@ -779,13 +779,13 @@ export const SERVICES: ServiceDetail[] = [
       },
     ],
     engagementApproach: [
-      "Define cutoff schedules, reconciliation templates, escalation thresholds, and access governance.",
+      "Define cutoff schedules, account-matching templates, escalation steps, and access rules.",
       "Qualify partner teams on financial-operations track record, maker-checker controls, and staff continuity.",
       "Run parallel shadow processing during pilot onboarding to verify break-detection accuracy.",
       "Track daily cutoff adherence and exception closure metrics through weekly operational reviews.",
     ],
     enquiryInputs: [
-      "Operational function focus (reconciliations, transfer-agency admin, corporate actions, or reporting)",
+      "Operational function focus (account balancing, transfer-agency admin, corporate actions, or reporting)",
       "Daily/monthly transaction volume and required market cutoff time zones",
       "Maker-checker review model and internal escalation protocols",
       "Hosting/VDI environment and security expectations (no investor or account records)",
@@ -806,19 +806,19 @@ export const SERVICES: ServiceDetail[] = [
     categoryLabel: "Non-IT & Business Operations",
     title: "Back-office Support",
     shortSummary:
-      "Structured administrative processing, order management, vendor coordination, billing reconciliation, and ongoing operational queues.",
+      "Structured administrative processing, order management, vendor coordination, billing record matching, and daily operational tasks.",
     heroLead:
-      "Reliable, metric-driven back-office execution across order processing, billing administration, CRM hygiene, and cross-functional business operations.",
+      "Dependable, results-driven back-office support across order processing, billing management, CRM data cleanup, and routine business operations.",
     overview: [
-      "Growing enterprises often hit operational bottlenecks across routine administrative functions—order verification, vendor invoice matching, CRM record hygiene, and partner onboarding checks.",
-      "Coral Swift connects international organizations with vetted back-office delivery teams governed by documented SOPs, measurable turnaround standards, and clear exception escalation.",
+      "Growing enterprises often hit operational bottlenecks across routine administrative functions—order verification, vendor invoice matching, CRM data updates, and partner onboarding checks.",
+      "Coral Swift connects international organizations with qualified back-office delivery teams governed by documented SOPs, measurable turnaround standards, and clear exception escalation.",
     ],
     useCases: [
       "Order-to-cash administrative verification, invoice matching, and billing exception follow-up",
       "CRM and ERP master-data cleansing, deduplication, and contact enrichment",
       "Vendor onboarding paperwork verification, W-9/tax-form completeness checks, and expiry tracking",
       "Customer and partner email queue triage, categorization, and administrative ticket routing",
-      "Weekly operational KPI compilation and cross-system ledger reconciliation",
+      "Weekly operational KPI reporting and cross-system ledger matching",
     ],
     capabilities: [
       {
@@ -844,12 +844,12 @@ export const SERVICES: ServiceDetail[] = [
     ],
     engagementApproach: [
       "Assess operational queue volumes, existing SOP clarity, and tool access requirements.",
-      "Match needs with vetted delivery organizations capable of dedicated or scalable back-office pods.",
+      "Match needs with qualified delivery organizations capable of dedicated or scalable back-office pods.",
       "Baseline turnaround and accuracy during an initial structured pilot phase.",
       "Drive continuous operational efficiency improvements through regular performance reviews.",
     ],
     enquiryInputs: [
-      "Back-office functions in scope (order ops, invoicing admin, vendor checks, CRM hygiene, etc.)",
+      "Back-office functions in scope (order ops, invoicing admin, vendor checks, CRM data cleanup, etc.)",
       "Daily or monthly task volume and preferred time-zone coverage",
       "Core software tools used (ERP, CRM, ticketing, or spreadsheets)",
       "Documentation availability and expected quality benchmarks",
@@ -926,13 +926,13 @@ export const SERVICE_ENGAGEMENT_TITLES: Record<string, string[]> = {
   ],
   "web-applications-and-business-portals": [
     "Define User Roles & Portals",
-    "Select Vetted Web Partners",
+    "Select Qualified Web Partners",
     "Iterative Staging Milestones",
     "Deployment & Runbook Handover",
   ],
   "custom-software-development": [
     "Clarify Functional Scope",
-    "Match Engineering Rigor",
+    "Match Engineering Standards",
     "Enforce Versioned Milestones",
     "Structured QA Handover",
   ],
@@ -940,11 +940,11 @@ export const SERVICE_ENGAGEMENT_TITLES: Record<string, string[]> = {
     "Audit Hosting Topology",
     "Verify Infrastructure Skills",
     "Execute Staged Changes",
-    "Establish Operational Cadence",
+    "Set Up Regular Schedules",
   ],
   "software-testing-and-maintenance": [
     "Baseline Defect Patterns",
-    "Assign Vetted QA Partners",
+    "Assign Qualified QA Partners",
     "Establish Coverage Priorities",
     "Transparent Regression Cycles",
   ],
@@ -955,7 +955,7 @@ export const SERVICE_ENGAGEMENT_TITLES: Record<string, string[]> = {
     "Continuous Observability",
   ],
   "medical-coding-and-billing": [
-    "Review Specialty Rules & HIPAA",
+    "Review Specialty Rules & Compliance",
     "Screen Certified Coder Depth",
     "Run Calibration Pilot Batches",
     "Enforce Weekly Quality Metrics",
@@ -980,12 +980,12 @@ export const SERVICE_ENGAGEMENT_TITLES: Record<string, string[]> = {
   ],
   "mortgage-operations": [
     "Map LOS Environment Rules",
-    "Vet US Mortgage Partners",
+    "Review US Mortgage Partners",
     "Validate Loan-File Batches",
     "Scale Seasonal Capacity",
   ],
   "mutual-fund-operations": [
-    "Define Cutoff & Reconciliation",
+    "Define Deadlines & Account Matching",
     "Qualify Maker-Checker Teams",
     "Run Shadow Processing Pilots",
     "Track Cutoff Adherence",

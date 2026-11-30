@@ -10,11 +10,11 @@ import { IMAGES } from "@/lib/images";
 export const metadata: Metadata = {
   title: "Partnerships",
   description:
-    "Explore Coral Swift's partner ecosystem, three engagement pathways, and partner qualification tracks.",
+    "Explore Coral Swift's partner network, three partnership tracks, and partner review standards.",
   openGraph: {
     title: "Partnerships | Coral Swift",
     description:
-      "Structured engagement pathways connecting qualified delivery organizations with international project requirements.",
+      "Clear partnership tracks connecting qualified delivery teams with international client projects.",
     type: "website",
   },
 };
@@ -34,7 +34,7 @@ export default function PartnershipsPage() {
         <div className="shell pt-4 sm:pt-6 lg:pt-8 pb-10 sm:pb-12 lg:pb-14">
           <div>
             <h2 className="max-w-3xl text-balance text-section-title font-semibold text-navy">
-              Three distinct partnership pathways
+              Three clear partnership tracks
             </h2>
           </div>
 

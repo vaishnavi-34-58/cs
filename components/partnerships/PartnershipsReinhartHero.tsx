@@ -6,7 +6,7 @@ import { IMAGES } from "@/lib/images";
 export function PartnershipsReinhartHero() {
   return (
     <section
-      aria-label="Partnership ecosystem overview"
+      aria-label="Partnership network overview"
       className="relative overflow-hidden bg-[#061028] text-white min-h-[calc(100vh-80px)] flex items-center py-16 sm:py-20 lg:py-24"
     >
       {/* Full-bleed background corporate team photograph */}
@@ -37,19 +37,19 @@ export function PartnershipsReinhartHero() {
           <div className="border-l-[3px] border-orange pl-6 sm:pl-8 py-2">
             {/* Introductory Label */}
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              PARTNERSHIP ECOSYSTEM
+              PARTNERSHIP NETWORK
             </p>
 
-            {/* Large Elegant Serif Heading */}
-            <h1 className="mt-4 font-heading font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[60px] font-bold leading-[1.12] tracking-tight text-white">
+            {/* Large Elegant Heading */}
+            <h1 className="mt-4 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[60px] font-bold leading-[1.12] tracking-tight text-white">
               Partnering for <br />
               <span className="text-orange">Stronger Delivery</span>
             </h1>
 
             {/* Concise Supporting Description */}
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/80 max-w-lg font-sans">
-              Connecting enterprise requirements with capable technology and
-              business operations partners through structured collaboration.
+              Connecting business project needs with skilled technology and
+              operations teams through transparent collaboration.
             </p>
 
             {/* Action Buttons */}

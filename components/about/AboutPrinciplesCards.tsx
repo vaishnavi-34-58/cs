@@ -12,37 +12,37 @@ export const PRINCIPLE_PROCESS_CARDS: readonly PrincipleProcessCard[] = [
   {
     step: "01",
     icon: Target,
-    heading: "Discover and prioritize value",
+    heading: "Understand business goals",
     description:
-      "Identify high-value opportunities and prioritize solutions based on business impact.",
+      "Identify key priorities and focus on solutions that create the greatest business impact.",
   },
   {
     step: "02",
     icon: Building2,
-    heading: "Ground and architect solutions",
+    heading: "Plan the technical approach",
     description:
-      "Translate business requirements into clear technical blueprints and implementation strategies.",
+      "Turn business needs into clear technical plans and straightforward implementation roadmaps.",
   },
   {
     step: "03",
     icon: Code2,
-    heading: "Engineer and validate models",
+    heading: "Build and test systems",
     description:
-      "Develop, test, and validate secure, reliable AI solutions and intelligent systems.",
+      "Develop, test, and verify secure, dependable software and smart tools.",
   },
   {
     step: "04",
     icon: Cpu,
-    heading: "Integrate and operationalize AI",
+    heading: "Connect and launch systems",
     description:
-      "Connect AI capabilities with enterprise applications, data platforms, and operational workflows.",
+      "Connect new tools with company applications, databases, and daily workflows.",
   },
   {
     step: "05",
     icon: TrendingUp,
-    heading: "Scale and optimize delivery",
+    heading: "Support and improve results",
     description:
-      "Monitor performance, adoption, and outcomes to continuously improve delivery.",
+      "Track system performance, user adoption, and results to keep improving delivery.",
   },
 ] as const;
 
