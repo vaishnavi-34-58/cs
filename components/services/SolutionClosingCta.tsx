@@ -19,7 +19,7 @@ export function SolutionClosingCta({
   return (
     <section
       aria-label="Discuss requirements"
-      className="bg-[#06091F] py-12 sm:py-16 lg:py-20"
+      className="bg-white pt-2 pb-12 sm:pt-4 sm:pb-16 lg:pt-4 lg:pb-20"
     >
       <div className="shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div

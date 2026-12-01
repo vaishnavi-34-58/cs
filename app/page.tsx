@@ -244,10 +244,7 @@ export default async function HomePage() {
       {/* Capabilities: distinct IT carousel & Non-IT editorial grid */}
       <section className="bg-white">
         <div className="shell section-space">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="max-w-3xl text-balance text-section-title font-semibold text-navy">
-              Integrated IT systems engineering and Non-IT business operations
-            </h2>
+          <div className="mb-4 flex justify-end">
             <Link
               href="/services"
               className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-magenta"
@@ -258,7 +255,7 @@ export default async function HomePage() {
           </div>
 
           {/* IT Solutions: horizontal editorial card strip with right-edge peek */}
-          <div className="mb-6 mt-8 flex flex-wrap items-end justify-between gap-3 border-t border-navy/15 pt-5">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-t border-navy/15 pt-5">
             <h3 className="font-heading text-2xl font-bold text-navy">
               IT Solutions
             </h3>
