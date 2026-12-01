@@ -1158,25 +1158,8 @@
   },
   "/api/v1/enquiries/{reference_number}/status": {
     "GET": {
-      "summary": "Public status lookup (reference + lookup token)",
-      "headers": [
-        {
-          "name": "x-lookup-token",
-          "required": false,
-          "schema": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Token returned at submission",
-            "title": "X-Lookup-Token"
-          }
-        }
-      ],
+      "summary": "Public status lookup (reference number only)",
+      "headers": [],
       "pathParams": [
         {
           "name": "reference_number",
@@ -1205,6 +1188,10 @@
         },
         "429": {
           "description": "Too Many Requests",
+          "schema": "ErrorResponse"
+        },
+        "400": {
+          "description": "Validation Error",
           "schema": "ErrorResponse"
         }
       }

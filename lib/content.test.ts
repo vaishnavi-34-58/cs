@@ -42,6 +42,19 @@ describe("Coral Swift service portfolio & content integrity", () => {
       "data-protection",
       "partner-guidelines",
     ]);
+
+    expect(LEGAL_DOCS.cookies.isFinalized).toBe(true);
+    expect(LEGAL_DOCS.cookies.pendingItems).toEqual([]);
+    expect(LEGAL_DOCS.cookies.sections).toHaveLength(10);
+    const cookieSerialized = JSON.stringify(LEGAL_DOCS.cookies);
+    expect(cookieSerialized).toContain("Cloudflare Turnstile");
+    expect(cookieSerialized).toContain("localStorage");
+    expect(cookieSerialized).toContain("sessionStorage");
+    expect(cookieSerialized).toContain("/privacy");
+    expect(cookieSerialized).toContain("/contact");
+    expect(cookieSerialized).not.toContain("Google Analytics");
+    expect(cookieSerialized).not.toContain("Google Tag Manager");
+    expect(cookieSerialized).not.toContain("Meta Pixel");
   });
 
   it("never publishes unverified PRD §10 partner names or false certification claims", () => {

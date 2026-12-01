@@ -200,8 +200,8 @@
         "tags": [
           "enquiries"
         ],
-        "summary": "Public status lookup (reference + lookup token)",
-        "description": "Returns only type, status and submission time. Unknown reference and wrong token give the\nsame 404, so references cannot be enumerated.",
+        "summary": "Public status lookup (reference number only)",
+        "description": "Returns only public enquiry type, status, and submission time for a valid reference number without requiring a lookup token.",
         "operationId": "enquiry_status_api_v1_enquiries__reference_number__status_get",
         "parameters": [
           {
@@ -212,24 +212,6 @@
               "type": "string",
               "title": "Reference Number"
             }
-          },
-          {
-            "name": "x-lookup-token",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Token returned at submission",
-              "title": "X-Lookup-Token"
-            },
-            "description": "Token returned at submission"
           }
         ],
         "responses": {
@@ -272,6 +254,16 @@
               }
             },
             "description": "Too Many Requests"
+          },
+          "400": {
+            "description": "Invalid Reference Format",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }

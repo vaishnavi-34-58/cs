@@ -80,72 +80,160 @@ export default function LegalDocumentPage({
   if (!doc) notFound();
 
   const allDocs = Object.entries(LEGAL_DOCS) as [LegalSlug, typeof doc][];
+  const isCookiePage = params.legal === "cookies";
 
   return (
     <>
-      <PageHero
-        tone="soft"
-        title={doc.title}
-        lead={doc.lead}
-        imageHeight="compact"
-        image={{
-          ...IMAGES.governance,
-          caption:
-            "Interim governance notice pending formal legal and business-owner sign-off.",
-        }}
-      />
+      {!isCookiePage && (
+        <PageHero
+          tone="soft"
+          title={doc.title}
+          lead={doc.lead}
+          imageHeight="compact"
+          image={{
+            ...IMAGES.governance,
+            caption:
+              doc.heroCaption ??
+              "Interim governance notice pending formal legal and business-owner sign-off.",
+          }}
+        />
+      )}
 
       <Section>
+        {isCookiePage && (
+          <div className="mb-10 border-b border-line pb-8">
+            <h1 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+              {doc.title}
+            </h1>
+            {doc.lastUpdated && (
+              <p className="mt-2 text-sm font-medium text-muted">
+                Last updated: {doc.lastUpdated}
+              </p>
+            )}
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-navy2">
+              {doc.summary}
+            </p>
+          </div>
+        )}
+
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-8 lg:col-span-8">
-            <div className="border-t-2 border-navy pt-6">
-              <h2 className="font-heading text-xl font-semibold text-navy">
-                Interim operating posture
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-navy2">
-                {doc.summary}
-              </p>
+            {!isCookiePage && (
+              <div className="border-t-2 border-navy pt-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-heading text-xl font-semibold text-navy">
+                    {doc.overviewHeading ?? "Interim operating posture"}
+                  </h2>
+                  {doc.lastUpdated && (
+                    <p className="text-xs font-medium text-muted">
+                      Last updated: {doc.lastUpdated}
+                    </p>
+                  )}
+                </div>
+                <p className="mt-3 text-base leading-relaxed text-navy2">
+                  {doc.summary}
+                </p>
 
-              <ul className="mt-6 divide-y divide-line border-t border-line">
-                {doc.points.map((point) => (
-                  <li
-                    key={point}
-                    className="py-3 text-sm leading-relaxed text-navy2"
+                <ul className="mt-6 divide-y divide-line border-t border-line">
+                  {doc.points.map((point) => (
+                    <li
+                      key={point}
+                      className="py-3 text-sm leading-relaxed text-navy2"
+                    >
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {doc.sections && doc.sections.length > 0 && (
+              <div className={isCookiePage ? "space-y-6" : "space-y-6"}>
+                {doc.sections.map((section, idx) => (
+                  <section
+                    key={section.heading}
+                    className={
+                      isCookiePage && idx === 0
+                        ? "pt-0"
+                        : "border-t border-line pt-6"
+                    }
                   >
-                    {point}
-                  </li>
+                    <h2 className="font-heading text-lg font-semibold text-navy">
+                      {section.heading}
+                    </h2>
+                    {section.paragraphs?.map((paragraph) => (
+                      <p
+                        key={paragraph}
+                        className="mt-3 text-sm leading-relaxed text-navy2 sm:text-base"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                    {section.bullets && section.bullets.length > 0 && (
+                      <ul className="mt-3 space-y-2">
+                        {section.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-navy2"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coralInk"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {section.links && section.links.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-4">
+                        {section.links.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className="text-sm font-semibold text-magenta underline underline-offset-4 hover:text-navy"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </section>
                 ))}
-              </ul>
-            </div>
+              </div>
+            )}
 
-            <div className="border-l-2 border-orange bg-warm px-6 py-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-coralInk">
-                Scheduled sign-off
-              </p>
-              <h2 className="mt-1.5 font-heading text-lg font-semibold text-navy">
-                Pending business and legal confirmation
-              </h2>
-              <ul className="mt-4 space-y-2.5">
-                {doc.pendingItems.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-navy2"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coralInk"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {!doc.isFinalized && doc.pendingItems.length > 0 && (
+              <div className="border-l-2 border-orange bg-warm px-6 py-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-coralInk">
+                  Scheduled sign-off
+                </p>
+                <h2 className="mt-1.5 font-heading text-lg font-semibold text-navy">
+                  Pending business and legal confirmation
+                </h2>
+                <ul className="mt-4 space-y-2.5">
+                  {doc.pendingItems.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-navy2"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coralInk"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
-            <Note title="Publication control">
-              This document acts as an honest pre-launch notice. Final approved
-              legal terms, jurisdictional disclosures, and retention schedules
-              will replace this notice upon formal sign-off.
-            </Note>
+            {!isCookiePage && (
+              <Note title={doc.noteTitle ?? "Publication control"}>
+                {doc.noteBody ??
+                  "This document acts as an honest pre-launch notice. Final approved legal terms, jurisdictional disclosures, and retention schedules will replace this notice upon formal sign-off."}
+              </Note>
+            )}
           </div>
 
           <aside className="space-y-6 lg:col-span-4">

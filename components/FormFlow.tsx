@@ -748,25 +748,6 @@ export default function FormFlow({
                   </button>
                 </dd>
               </div>
-              {submission.lookup_token && (
-                <div>
-                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                    Lookup Token (save to check status)
-                  </dt>
-                  <dd className="mt-1 flex flex-wrap items-center gap-2 break-all font-mono font-semibold text-navy">
-                    <span>{submission.lookup_token}</span>
-                    <button
-                      type="button"
-                      onClick={() => copyValue("token", submission.lookup_token)}
-                      aria-label="Copy lookup token"
-                      className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 font-sans text-[11px] font-semibold text-navy hover:bg-gray-100"
-                    >
-                      <Copy className="h-3 w-3" aria-hidden="true" />
-                      <span>{copiedField === "token" ? "Copied" : "Copy"}</span>
-                    </button>
-                  </dd>
-                </div>
-              )}
               <div>
                 <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                   Status

@@ -9,21 +9,24 @@ afterEach(() => {
 });
 
 describe("EnquiryStatusLookup", () => {
-  it("validates required inputs, toggles token visibility, and renders 404, 429, or 200 status cleanly", async () => {
+  it("requires only reference number, validates format, and renders 404, 429, 500, and 200 status cleanly without lookup token", async () => {
     const user = userEvent.setup();
     render(<EnquiryStatusLookup />);
 
+    expect(screen.queryByLabelText(/Lookup Token/i)).not.toBeInTheDocument();
+
     await user.click(screen.getByRole("button", { name: "Check status" }));
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Enter both your reference number and lookup token."
+      "Enter your enquiry reference number."
     );
 
-    const tokenInput = screen.getByLabelText(/Lookup Token/i);
-    expect(tokenInput).toHaveAttribute("type", "password");
-    await user.click(screen.getByRole("button", { name: "Show token value" }));
-    expect(tokenInput).toHaveAttribute("type", "text");
+    await user.type(screen.getByLabelText(/Reference Number/i), "CS 999!!");
+    await user.click(screen.getByRole("button", { name: "Check status" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a valid enquiry reference number"
+    );
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       new Response(
         JSON.stringify({
           success: false,
@@ -34,15 +37,18 @@ describe("EnquiryStatusLookup", () => {
       )
     );
 
+    await user.clear(screen.getByLabelText(/Reference Number/i));
     await user.type(screen.getByLabelText(/Reference Number/i), "CS-999");
-    await user.type(tokenInput, "wrong-tok");
     await user.click(screen.getByRole("button", { name: "Check status" }));
 
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent("Enquiry not found");
     });
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+    const [, reqInit] = fetchSpy.mock.calls[0];
+    expect((reqInit?.headers as Record<string, string>)["X-Lookup-Token"]).toBeUndefined();
+
+    fetchSpy.mockResolvedValueOnce(
       new Response(
         JSON.stringify({
           success: false,
@@ -58,7 +64,22 @@ describe("EnquiryStatusLookup", () => {
       expect(screen.getByRole("alert")).toHaveTextContent("Wait a moment");
     });
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+    fetchSpy.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          success: false,
+          message: "Server error",
+        }),
+        { status: 500, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    await user.click(screen.getByRole("button", { name: "Check status" }));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent("Server error");
+    });
+
+    fetchSpy.mockResolvedValueOnce(
       new Response(
         JSON.stringify({
           success: true,
@@ -87,7 +108,7 @@ describe("EnquiryStatusLookup", () => {
     });
   });
 
-  it("handles lookup request timeouts cleanly without losing entered credentials", async () => {
+  it("handles lookup request timeouts cleanly without losing entered reference number", async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, "fetch").mockImplementation((_url, init) => {
       return new Promise((_resolve, reject) => {
@@ -101,7 +122,6 @@ describe("EnquiryStatusLookup", () => {
 
     render(<EnquiryStatusLookup requestTimeoutMs={30} />);
     await user.type(screen.getByLabelText(/Reference Number/i), "CS-505");
-    await user.type(screen.getByLabelText(/Lookup Token/i), "tok-505");
     await user.click(screen.getByRole("button", { name: "Check status" }));
 
     await waitFor(() => {

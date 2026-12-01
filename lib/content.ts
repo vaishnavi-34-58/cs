@@ -417,6 +417,18 @@ export type LegalSlug =
   | "data-protection"
   | "partner-guidelines";
 
+export type LegalSectionLink = {
+  label: string;
+  href: string;
+};
+
+export type LegalSection = {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  links?: LegalSectionLink[];
+};
+
 export type LegalDoc = {
   title: string;
   eyebrow: string;
@@ -424,6 +436,13 @@ export type LegalDoc = {
   summary: string;
   points: string[];
   pendingItems: string[];
+  lastUpdated?: string;
+  isFinalized?: boolean;
+  heroCaption?: string;
+  overviewHeading?: string;
+  sections?: LegalSection[];
+  noteTitle?: string;
+  noteBody?: string;
 };
 
 export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
@@ -464,17 +483,87 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
   cookies: {
     title: "Cookie Policy",
     eyebrow: "Legal & Governance",
-    lead: "Formal cookie and analytics consent disclosures are pending business confirmation of hosting and telemetry tooling.",
+    lastUpdated: "December 2026",
+    isFinalized: true,
+    lead: "How Coral Swift handles cookies, browser storage, and essential form security.",
     summary:
-      "This public website currently operates without third-party advertising trackers, behavioral profiling scripts, or marketing cookies.",
-    points: [
-      "No third-party analytics or advertising cookies are loaded in the current build.",
-      "If privacy-respecting analytics or bot-protection cookies are introduced prior to production launch, an explicit consent preference mechanism will be enabled where legally required.",
-      "Strictly necessary technical browser state (such as navigation state in memory) does not persist personal tracking profiles.",
-    ],
-    pendingItems: [
-      "Final selection of hosting CDN, spam/bot-protection provider, and consent-aware analytics tools.",
-      "Jurisdiction-specific cookie preference banner and granular opt-in controls if non-essential scripts are added.",
+      "This Cookie Policy explains what browser technologies are used on the Coral Swift website, what is not used, and how you can manage your browser settings.",
+    points: [],
+    pendingItems: [],
+    sections: [
+      {
+        heading: "1. What Cookies and Similar Technologies Are",
+        paragraphs: [
+          "Cookies are small text files that a website can ask your browser to store on your device. Similar technologies include built-in browser storage (such as localStorage and sessionStorage) and security scripts that check whether a form is being submitted by a real person.",
+        ],
+      },
+      {
+        heading: "2. Technologies We Use",
+        paragraphs: [
+          "Our public website uses minimal browser technologies:",
+        ],
+        bullets: [
+          "Cloudflare Turnstile on interactive form pages for anti-bot security verification.",
+          "Temporary in-memory browser state while you complete multi-step forms.",
+          "Self-hosted website assets (fonts and icons) served directly from the site.",
+        ],
+      },
+      {
+        heading: "3. Essential Security",
+        paragraphs: [
+          "Interactive enquiry, meeting, partnership, and privacy request forms use Cloudflare Turnstile, provided by Cloudflare, Inc. Turnstile helps protect our forms from automated spam and abuse. Because it only runs to verify form submissions you initiate, it operates as an essential security measure rather than a marketing tracker.",
+        ],
+      },
+      {
+        heading: "4. Browser Storage and Cache",
+        paragraphs: [
+          "Coral Swift does not currently create or read first-party cookies, and the application does not store persistent data in browser localStorage or sessionStorage.",
+          "When you fill out a multi-step form, your entries are kept only in temporary working memory while the browser tab remains open and are cleared when you refresh or close the tab. Your browser may also cache static files (such as images and self-hosted fonts) to help pages load faster.",
+        ],
+      },
+      {
+        heading: "5. Analytics and Advertising",
+        paragraphs: [
+          "Coral Swift does not currently use analytics trackers or advertising cookies on this website. If optional analytics or preference tools are added in the future, this policy will be updated accordingly.",
+        ],
+      },
+      {
+        heading: "6. Data and Retention",
+        paragraphs: [
+          "When you visit the website, standard hosting infrastructure may process basic network request information (such as IP address and browser details) required to deliver pages reliably. On form pages, Cloudflare Turnstile processes technical challenge signals to issue a single-use verification token sent with your submission.",
+          "Coral Swift stores zero persistent first-party cookies on your device. Hosting logs and Cloudflare security verification processing remain subject to standard operational limits rather than long-term behavioral profiling.",
+        ],
+      },
+      {
+        heading: "7. Managing Cookies",
+        paragraphs: [
+          "You can manage, block, or clear cookies and site data at any time through your web browser's privacy settings, or browse using a private window.",
+          "Please note that blocking all scripts or third-party security checks may prevent Cloudflare Turnstile from running, which can stop online forms from submitting.",
+        ],
+      },
+      {
+        heading: "8. Privacy and Security",
+        paragraphs: [
+          "Website traffic is protected over HTTPS in production, and we minimize client-side storage to reduce unnecessary data exposure. Please avoid entering sensitive personal, health, or financial records into public enquiry forms.",
+        ],
+      },
+      {
+        heading: "9. Privacy Policy",
+        paragraphs: [
+          "To learn how Coral Swift handles business contact details and enquiry records you submit through our forms, please review our Privacy Policy.",
+        ],
+        links: [{ label: "Read our Privacy Policy", href: "/privacy" }],
+      },
+      {
+        heading: "10. Contact",
+        paragraphs: [
+          "If you have any questions about this Cookie Policy or how your information is handled, please reach out through our Contact page or submit a data privacy request.",
+        ],
+        links: [
+          { label: "Contact Coral Swift", href: "/contact" },
+          { label: "Submit a privacy request", href: "/privacy#privacy-request" },
+        ],
+      },
     ],
   },
   "data-protection": {

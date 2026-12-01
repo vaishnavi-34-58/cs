@@ -50,25 +50,25 @@ describe("ServiceSplitScreenSection", () => {
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "Partner & Client Workspaces",
+        name: "Partner & Client Portals",
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "Operations Dashboards",
+        name: "Team Work Dashboards",
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "API & System Bridges",
+        name: "System & Login Connections",
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "Accessible Responsive UI",
+        name: "Clean, Responsive Web Design",
       })
     ).toBeInTheDocument();
   });

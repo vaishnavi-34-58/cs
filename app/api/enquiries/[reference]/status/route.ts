@@ -2,31 +2,21 @@ import { NextRequest, NextResponse } from "next/server";
 import { API_BASE_URL, type EnquiryStatusOut } from "@/lib/api";
 
 const UPSTREAM_TIMEOUT_MS = 15_000;
+const REFERENCE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{1,119}$/;
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: { reference: string } }
 ) {
   const reference = params.reference?.trim();
-  const lookupToken = request.headers.get("x-lookup-token")?.trim();
 
-  if (!reference || reference.length > 120) {
+  if (!reference || !REFERENCE_PATTERN.test(reference)) {
     return NextResponse.json(
       {
         success: false,
-        message: "Enter a valid reference number (1–120 characters).",
+        message:
+          "Enter a valid enquiry reference number (2–120 characters: letters, numbers, hyphens, or underscores).",
         error: { code: "VALIDATION_ERROR", details: [] },
-      },
-      { status: 400 }
-    );
-  }
-
-  if (!lookupToken || lookupToken.length > 256) {
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Lookup token is required.",
-        error: { code: "MISSING_LOOKUP_TOKEN", details: [] },
       },
       { status: 400 }
     );
@@ -43,7 +33,6 @@ export async function GET(
       method: "GET",
       headers: {
         Accept: "application/json",
-        "X-Lookup-Token": lookupToken,
       },
       cache: "no-store",
       signal: controller.signal,
@@ -108,7 +97,43 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(data, { status: res.status });
+    if (res.status >= 500) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Enquiry status service is temporarily unavailable. Please try again shortly.",
+          error: { code: "UPSTREAM_ERROR", details: [] },
+        },
+        { status: 502 }
+      );
+    }
+
+    const upstreamErr = data as {
+      message?: unknown;
+      error?: { code?: unknown };
+    };
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          typeof upstreamErr.message === "string" && upstreamErr.message.trim()
+            ? upstreamErr.message
+            : res.status === 404
+              ? "Enquiry not found."
+              : "Unable to retrieve enquiry status.",
+        error: {
+          code:
+            typeof upstreamErr.error?.code === "string"
+              ? upstreamErr.error.code
+              : res.status === 404
+                ? "NOT_FOUND"
+                : "LOOKUP_ERROR",
+          details: [],
+        },
+      },
+      { status: res.status }
+    );
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") {
       return NextResponse.json(

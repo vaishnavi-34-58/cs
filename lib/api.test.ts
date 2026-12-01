@@ -167,7 +167,7 @@ describe("lib/api", () => {
     expect(unsubRes.ok).toBe(true);
   });
 
-  it("handles status lookup with X-Lookup-Token header without bot token", async () => {
+  it("handles status lookup with reference number only without lookup token or bot token", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       new Response(
         JSON.stringify({
@@ -185,14 +185,14 @@ describe("lib/api", () => {
       )
     );
 
-    const res = await lookupEnquiryStatus("CS-CON-2026-0001", "tok-xyz", {
+    const res = await lookupEnquiryStatus("CS-CON-2026-0001", {
       baseUrl: "https://api.example.test",
     });
 
     expect(res.ok).toBe(true);
     const [url, init] = fetchSpy.mock.calls[0];
     expect(url).toBe("https://api.example.test/api/v1/enquiries/CS-CON-2026-0001/status");
-    expect((init?.headers as Record<string, string>)["X-Lookup-Token"]).toBe("tok-xyz");
+    expect((init?.headers as Record<string, string>)["X-Lookup-Token"]).toBeUndefined();
     expect((init?.headers as Record<string, string>)["X-Bot-Token"]).toBeUndefined();
   });
 });

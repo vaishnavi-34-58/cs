@@ -88,27 +88,27 @@ const SERVICE_CAPABILITY_MAP: Record<string, CapabilityCard[]> = {
   ],
   "web-applications-and-business-portals": [
     {
-      title: "Partner & Client Workspaces",
+      title: "Partner & Client Portals",
       description:
-        "Secure B2B intake portals with structured profiles and document submission queues.",
+        "Secure online portals where business clients can create profiles, submit requests, and upload documents.",
       icon: Users,
     },
     {
-      title: "Operations Dashboards",
+      title: "Team Work Dashboards",
       description:
-        "Internal review consoles for task triage, review workflows, and executive reporting.",
+        "Clear internal views for assigning daily tasks, tracking reviews, and sharing progress reports.",
       icon: Layers,
     },
     {
-      title: "API & System Bridges",
+      title: "System & Login Connections",
       description:
-        "RESTful and webhook-driven integrations linking portals to databases and identity providers.",
+        "Reliable connections linking your web portals with company databases and single sign-on login tools.",
       icon: Database,
     },
     {
-      title: "Accessible Responsive UI",
+      title: "Clean, Responsive Web Design",
       description:
-        "Clean, maintainable TypeScript and Next.js interfaces built for desktop, tablet, and mobile.",
+        "Accessible, easy-to-maintain web screens built to work smoothly across desktop, tablet, and mobile.",
       icon: Code,
     },
   ],
@@ -246,25 +246,25 @@ const SERVICE_CAPABILITY_MAP: Record<string, CapabilityCard[]> = {
     {
       title: "High-Volume Data Entry",
       description:
-        "We enter information from paper forms, receipts, and invoices into your computer systems with double-check accuracy.",
+        "We enter details from paper forms, receipts, and bills into your systems with two-person accuracy checks.",
       icon: Database,
     },
     {
-      title: "Document Scanning & OCR",
+      title: "Document Scanning & Text Capture",
       description:
-        "We scan paper documents, convert image text into searchable computer files, and sort them into digital folders.",
+        "We scan paper records, turn images into searchable digital files, and organize them into clean folders.",
       icon: FileText,
     },
     {
-      title: "Form Data Extraction",
+      title: "Pulling Details From Forms",
       description:
-        "We extract structured data from PDF applications, billing statements, and contracts into organized spreadsheets.",
+        "We pull key names, dates, and figures from PDFs, statements, and contracts into clear spreadsheets.",
       icon: ClipboardCheck,
     },
     {
       title: "Data Cleanup & Verification",
       description:
-        "We remove duplicate entries, correct typing errors, and update outdated contact information across your records.",
+        "We remove repeat entries, fix typing mistakes, and update outdated contact records across your files.",
       icon: Workflow,
     },
   ],
@@ -272,51 +272,51 @@ const SERVICE_CAPABILITY_MAP: Record<string, CapabilityCard[]> = {
     {
       title: "Customer Identity Checks",
       description:
-        "We check government IDs, proof of address, and corporate registrations to confirm customer identities.",
+        "We check government photo IDs, proof of address, and company filings to confirm who owns each account.",
       icon: ShieldCheck,
     },
     {
-      title: "Sanctions & Watchlist Screening",
+      title: "Watchlist & Risk Screening",
       description:
-        "We screen customer and business names against official global sanctions lists and adverse news reports.",
+        "We check customer and company names against official international watchlists and public risk reports.",
       icon: Lock,
     },
     {
       title: "Account Record Updates",
       description:
-        "We contact account holders to refresh expired identity documents and keep customer files up to date.",
+        "We contact account holders to refresh expired ID files and keep customer records up to date.",
       icon: RefreshCw,
     },
     {
       title: "Transaction Review Support",
       description:
-        "We review transaction alerts for unusual activity and prepare clear documentation for compliance officers.",
+        "We review flagged account activity and prepare clear notes for your compliance team.",
       icon: Activity,
     },
   ],
   "mortgage-operations": [
     {
-      title: "Loan File Setup & Stacking",
+      title: "Loan File Setup & Sorting",
       description:
-        "We organize incoming loan applications, stack required legal disclosures, and check that all initial forms are signed.",
+        "We organize incoming loan packets, group required disclosure forms, and check that initial signatures are complete.",
       icon: FileText,
     },
     {
-      title: "Income & Asset Verification",
+      title: "Income & Savings Checks",
       description:
-        "We review paystubs, W-2 tax forms, tax transcripts, and bank statements to confirm borrower income.",
+        "We review paystubs, W-2 tax forms, tax records, and bank statements to confirm borrower income.",
       icon: CheckCircle2,
     },
     {
-      title: "Title & Property Tracking",
+      title: "Title & Appraisal Tracking",
       description:
-        "We coordinate property title reviews, check for property liens, and track appraisal report deliveries.",
+        "We coordinate property title checks, flag unpaid liens, and track property appraisal reports.",
       icon: ClipboardCheck,
     },
     {
-      title: "Post-Closing Document Audits",
+      title: "Closing File Reviews",
       description:
-        "We inspect final signed closing packets for missing initials and verify county deed recording confirmations.",
+        "We check final signed loan packets for missing initials and track county deed recordings.",
       icon: ShieldCheck,
     },
   ],
@@ -324,25 +324,25 @@ const SERVICE_CAPABILITY_MAP: Record<string, CapabilityCard[]> = {
     {
       title: "Investor Account Setup",
       description:
-        "We process new shareholder account applications, verify tax forms (FATCA/CRS), and check identity details.",
+        "We process new shareholder applications, check tax residency forms, and confirm investor identity details.",
       icon: Users,
     },
     {
-      title: "Trade & Order Processing",
+      title: "Share Trade Processing",
       description:
-        "We record mutual fund share purchases, redemptions, and class transfers within official market cut-off times.",
+        "We record mutual fund purchases, redemptions, and transfers accurately before daily market cutoffs.",
       icon: TrendingUp,
     },
     {
-      title: "Daily Cash & Asset Balancing",
+      title: "Daily Cash & Account Balancing",
       description:
-        "We compare daily fund bank accounts and custodian records against internal ledgers to ensure accuracy.",
+        "We compare daily fund bank balances and custodian statements against internal ledgers to keep figures accurate.",
       icon: FileSpreadsheet,
     },
     {
       title: "Dividend Payouts & Statements",
       description:
-        "We calculate dividend distributions, process automatic reinvestments, and send quarterly account statements.",
+        "We calculate dividend payouts, process automatic reinvestments, and prepare regular investor statements.",
       icon: BarChart3,
     },
   ],
@@ -376,6 +376,17 @@ const SERVICE_CAPABILITY_MAP: Record<string, CapabilityCard[]> = {
 
 const DEFAULT_CAPABILITY_ICONS = [Workflow, Cpu, Layers, CheckCircle2];
 
+export function getServiceCapabilityCards(service: ServiceDetail): CapabilityCard[] {
+  return (
+    SERVICE_CAPABILITY_MAP[service.slug] ??
+    service.capabilities.slice(0, 4).map((cap, i) => ({
+      title: cap.title,
+      description: cap.description,
+      icon: DEFAULT_CAPABILITY_ICONS[i % DEFAULT_CAPABILITY_ICONS.length],
+    }))
+  );
+}
+
 interface ServiceSplitScreenSectionProps {
   service: ServiceDetail;
   heroImage: { src: string; alt: string };
@@ -387,13 +398,7 @@ export function ServiceSplitScreenSection({
   heroImage,
   enquiryHref,
 }: ServiceSplitScreenSectionProps) {
-  const cards =
-    SERVICE_CAPABILITY_MAP[service.slug] ??
-    service.capabilities.slice(0, 4).map((cap, i) => ({
-      title: cap.title,
-      description: cap.description,
-      icon: DEFAULT_CAPABILITY_ICONS[i % DEFAULT_CAPABILITY_ICONS.length],
-    }));
+  const cards = getServiceCapabilityCards(service);
 
   // Split title into words to highlight the last word in orange
   const titleWords = service.title.split(" ");

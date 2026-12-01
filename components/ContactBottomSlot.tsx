@@ -46,7 +46,7 @@ export default function ContactBottomSlot({
 
       {/* Verified Status Lookup Panel */}
       <div id="status" className="max-w-2xl mx-auto">
-        <EnquiryStatusLookup />
+        <EnquiryStatusLookup initialReference={refInput} />
       </div>
 
       {/* Verified Contact Directory (only if present) */}

@@ -89,7 +89,7 @@ export type ContentSitemapItem = {
 
 export type SubmissionOut = {
   reference_number: string;
-  lookup_token: string;
+  lookup_token?: string;
   enquiry_type: string;
   status: string;
   submitted_at: string;
@@ -413,15 +413,11 @@ export function verifyPrivacyRequest(
 
 export function lookupEnquiryStatus(
   referenceNumber: string,
-  lookupToken: string,
   options?: { baseUrl?: string }
 ) {
   return fetchBackendGet<EnquiryStatusOut>(
     `/api/v1/enquiries/${encodeURIComponent(referenceNumber)}/status`,
     {
-      headers: {
-        "X-Lookup-Token": lookupToken,
-      },
       revalidate: false,
       baseUrl: options?.baseUrl,
     }

@@ -60,22 +60,11 @@ export function AboutWalkerHero() {
 
       {/* Main Content Area */}
       <div className="shell relative z-10 w-full flex-1 flex flex-col justify-between">
-        {/* Top/Middle Section: Split Left & Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-4 sm:pt-6">
-          {/* Left Side: Branding, Large Serif Heading & Primary Action */}
-          <div className="lg:col-span-8 xl:col-span-8">
-            {/* Top-Left Company Identity Label */}
-            <div>
-              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-orange">
-                CORAL SWIFT TECHNOLOGIES
-              </p>
-              <p className="mt-1 text-xs sm:text-sm text-white/75 tracking-wide font-sans">
-                Clear cross-border technology and business operations platform
-              </p>
-            </div>
-
+        {/* Top/Middle Section */}
+        <div className="pt-4 sm:pt-6">
+          <div className="max-w-3xl">
             {/* Main Elegant Heading */}
-            <h1 className="mt-6 sm:mt-8 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-2xl">
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-2xl">
               A platform built on disciplined{" "}
               <span className="text-orange">cross-border delivery</span>
             </h1>
@@ -87,7 +76,7 @@ export function AboutWalkerHero() {
               progress tracking.
             </p>
 
-            {/* Single Prominent Action CTA Button as requested */}
+            {/* Primary Action CTA Button */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 href="#purpose"
@@ -97,28 +86,6 @@ export function AboutWalkerHero() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </div>
-
-          {/* Upper-Right Side: Vertical Stack of Three Compact Outlined Buttons */}
-          <div className="lg:col-span-4 xl:col-span-4 flex flex-col items-start lg:items-end gap-3 pt-2 lg:pt-4">
-            <Link
-              href="#purpose"
-              className="inline-flex w-full sm:w-auto sm:min-w-[210px] justify-center rounded border border-white/35 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-xs transition-all hover:border-orange hover:bg-white/15 hover:text-orange"
-            >
-              Our Story
-            </Link>
-            <Link
-              href="#purpose"
-              className="inline-flex w-full sm:w-auto sm:min-w-[210px] justify-center rounded border border-white/35 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-xs transition-all hover:border-orange hover:bg-white/15 hover:text-orange"
-            >
-              Vision &amp; Mission
-            </Link>
-            <Link
-              href="#operating-model"
-              className="inline-flex w-full sm:w-auto sm:min-w-[210px] justify-center rounded border border-white/35 bg-white/5 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-xs transition-all hover:border-orange hover:bg-white/15 hover:text-orange"
-            >
-              Our Approach
-            </Link>
           </div>
         </div>
 

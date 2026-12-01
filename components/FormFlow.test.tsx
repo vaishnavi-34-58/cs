@@ -219,7 +219,7 @@ describe("FormFlow", () => {
     expect(screen.getByLabelText(/Company name/i)).toHaveValue("Northwind Systems");
   });
 
-  it("renders SubmissionOut reference_number and lookup_token on 201 backend confirmation", async () => {
+  it("renders SubmissionOut reference_number on 201 backend confirmation without displaying lookup_token", async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(
@@ -255,8 +255,8 @@ describe("FormFlow", () => {
 
     await waitFor(() => {
       expect(screen.getByRole("status")).toHaveTextContent("CS-CON-2026-0042");
-      expect(screen.getByRole("status")).toHaveTextContent("tok-lookup-99");
     });
+    expect(screen.getByRole("status")).not.toHaveTextContent("tok-lookup-99");
 
     const [, reqInit] = fetchSpy.mock.calls[0];
     const headers = reqInit?.headers as Record<string, string>;

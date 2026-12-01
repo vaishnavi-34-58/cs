@@ -84,9 +84,15 @@ describe("Footer", () => {
     expect(
       screen.getByRole("link", { name: "All IT & Non-IT solutions" })
     ).toHaveAttribute("href", "/services");
-    // Quick actions are hidden on homepage
+    // Quick actions strip above footer is completely removed
+    expect(
+      screen.queryByRole("navigation", { name: "Quick actions" })
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: "Check Enquiry Status" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Request a Meeting" })
     ).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute(
       "href",
@@ -125,19 +131,6 @@ describe("Footer", () => {
     expect(
       screen.queryByText(/© Coral Swift\. All rights reserved\./i)
     ).not.toBeInTheDocument();
-  });
-
-  it("renders quick actions when forceShowQuickActions is enabled or on other pages", () => {
-    render(<Footer forceShowQuickActions />);
-    expect(
-      screen.getByRole("link", { name: "Check Enquiry Status" })
-    ).toHaveAttribute("href", "/contact#status");
-    expect(
-      screen.getByRole("link", { name: "Request a Meeting" })
-    ).toHaveAttribute("href", "/meetings");
-    expect(
-      screen.getByRole("link", { name: "Contact" })
-    ).toHaveAttribute("href", "/contact");
   });
 });
 

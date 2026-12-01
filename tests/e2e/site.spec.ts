@@ -510,18 +510,15 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
 
     await expect(page).toHaveURL(/\/services\/erp-solutions$/);
 
-    // Verify quick actions section is preserved on other pages
+    // Verify quick actions strip above footer is removed on subpages too
     const subpageFooter = page.locator("footer");
     await expect(
+      subpageFooter.getByRole("navigation", { name: "Quick actions" })
+    ).toHaveCount(0);
+    await expect(
       subpageFooter.getByRole("link", { name: "Check Enquiry Status" })
-    ).toHaveAttribute("href", "/contact#status");
-    await expect(
-      subpageFooter.getByRole("link", { name: "Request a Meeting" })
-    ).toHaveAttribute("href", "/meetings");
-    await expect(
-      subpageFooter.getByRole("link", { name: "Contact", exact: true })
-    ).toHaveAttribute("href", "/contact");
-    await page.getByRole("link", { name: "Discuss this requirement" }).click();
+    ).toHaveCount(0);
+    await page.getByRole("link", { name: /Discuss This Service/i }).first().click();
     await expect(page).toHaveURL(/\/project-opportunities\?category=erp_implementation$/);
     await expect(page.getByText(/Pre-selected opportunity domain: Enterprise ERP Implementation/i)).toBeVisible();
 
@@ -646,10 +643,10 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    // 1. Live Enquiry Status Lookup round-trip on /contact hitting real Render backend (404 NOT_FOUND)
+    // 1. Live Enquiry Status Lookup round-trip on /contact hitting real Render backend without lookup token
     await page.goto("/contact", { waitUntil: "networkidle" });
+    await expect(page.getByLabel(/Lookup Token/i)).toHaveCount(0);
     await page.getByLabel(/Reference Number/i).fill("NONEXISTENT-REF-CHECK");
-    await page.getByLabel(/Lookup Token/i).fill("nonexistent-token-12345");
     await page.getByRole("button", { name: "Check status" }).click();
     await expect(page.getByText("Enquiry not found")).toBeVisible({ timeout: 15_000 });
 
@@ -815,8 +812,10 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     // 2. Desktop IT Service Detail: /services/erp-solutions
     await page.goto("/services/erp-solutions", { waitUntil: "networkidle" });
     await ensureImagesLoaded(page);
-    await expect(page.locator("h1")).toContainText("ERP Solutions");
-    await expect(page.getByText("IT Solutions").first()).toBeVisible();
+    await expect(page.locator("section#overview")).toHaveCount(0);
+    await expect(page.locator("section#applications")).toHaveCount(0);
+    await expect(page.locator("h1")).toContainText("What This Service Covers");
+    await expect(page.locator("section#how-it-works")).toBeVisible();
 
     // Verify secondary navigation bar is removed from service detail page
     await expect(page.locator("nav[aria-label='Section navigation']")).toHaveCount(0);
@@ -849,8 +848,10 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     // 3. Desktop Non-IT Service Detail: /services/medical-coding-and-billing
     await page.goto("/services/medical-coding-and-billing", { waitUntil: "networkidle" });
     await ensureImagesLoaded(page);
-    await expect(page.locator("h1")).toContainText("Medical Coding and Billing");
-    await expect(page.getByText(/Non-IT & Business Operations/i).first()).toBeVisible();
+    await expect(page.locator("section#overview")).toHaveCount(0);
+    await expect(page.locator("section#applications")).toHaveCount(0);
+    await expect(page.locator("h1")).toContainText("What This Service Covers");
+    await expect(page.locator("section#how-it-works")).toBeVisible();
     // Non-IT metrics removed as well
     await expect(
       page.getByText("Executed inside client-authorized operational & data access boundaries")
@@ -1006,8 +1007,20 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
     await page.goto("/about", { waitUntil: "networkidle" });
     await ensureImagesLoaded(page);
 
-    // Verify Breadcrumb navigation is removed from hero
+    // Verify About hero 3 stacked section buttons are removed while sections remain intact by ID
+    const aboutHero = page.locator("section#overview");
+    await expect(aboutHero.getByRole("link", { name: /^OUR STORY$/i })).toHaveCount(0);
+    await expect(aboutHero.getByRole("link", { name: /^VISION & MISSION$/i })).toHaveCount(0);
+    await expect(aboutHero.getByRole("link", { name: /^OUR APPROACH$/i })).toHaveCount(0);
+    await expect(page.locator("section#purpose")).toBeVisible();
+    await expect(page.locator("section#operating-model")).toBeVisible();
+
+    // Verify Breadcrumb navigation and removed identity subtitle text are absent from About hero
     await expect(page.locator("nav[aria-label='Breadcrumb']")).toHaveCount(0);
+    await expect(page.locator("section#overview").getByText("CORAL SWIFT TECHNOLOGIES")).toHaveCount(0);
+    await expect(
+      page.locator("section#overview").getByText("Clear cross-border technology and business operations platform")
+    ).toHaveCount(0);
     await expect(
       page.getByRole("heading", {
         name: "A platform built on disciplined cross-border delivery",

@@ -16,7 +16,7 @@ describe("PurposeBuiltServicesSection", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "Our Purpose-Built Services for Impact",
+        name: "Key Focus Areas",
       })
     ).toBeInTheDocument();
 
@@ -25,7 +25,7 @@ describe("PurposeBuiltServicesSection", () => {
     expect(tabs).toHaveLength(3);
     expect(tabs[0]).toHaveTextContent("Customer & Partner Portals");
     expect(tabs[1]).toHaveTextContent("Business Operations");
-    expect(tabs[2]).toHaveTextContent("System Integrations");
+    expect(tabs[2]).toHaveTextContent("System Connections");
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     expect(tabs[1]).toHaveAttribute("aria-selected", "false");
 
@@ -33,19 +33,19 @@ describe("PurposeBuiltServicesSection", () => {
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "B2B Client Onboarding Portals",
+        name: "Client Onboarding Portals",
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "Vendor & Supplier Collaboration Hubs",
+        name: "Vendor & Partner Workspaces",
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "Self-Service Document Submission Queues",
+        name: "Self-Service Document Uploads",
       })
     ).toBeInTheDocument();
 
@@ -67,19 +67,19 @@ describe("PurposeBuiltServicesSection", () => {
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "Centralized Task & Case Triage",
+        name: "Central Task & Request Sorting",
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "Operational Milestone & SLA Trackers",
+        name: "Milestone & Deadline Dashboards",
       })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
         level: 3,
-        name: "Role-Based Approvals & Governance",
+        name: "Step-by-Step Team Approvals",
       })
     ).toBeInTheDocument();
   });

@@ -1,15 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
   Clock,
-  Eye,
-  EyeOff,
   RotateCcw,
   Search,
-  KeyRound,
   FileText,
   Shield,
   ArrowRight,
@@ -17,6 +14,7 @@ import {
 import type { ApiErrorResponse, ApiSuccess, EnquiryStatusOut } from "@/lib/api";
 
 const CLIENT_TIMEOUT_MS = 20_000;
+const REFERENCE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{1,119}$/;
 
 const ENQUIRY_TYPE_LABELS: Record<string, string> = {
   general: "General Enquiry",
@@ -56,25 +54,39 @@ function getStatusBadgeStyle(status: string) {
 
 export default function EnquiryStatusLookup({
   requestTimeoutMs = CLIENT_TIMEOUT_MS,
+  initialReference = "",
 }: {
   requestTimeoutMs?: number;
+  initialReference?: string;
 }) {
-  const [referenceNumber, setReferenceNumber] = useState("");
-  const [lookupToken, setLookupToken] = useState("");
-  const [showToken, setShowToken] = useState(false);
+  const [referenceNumber, setReferenceNumber] = useState(initialReference);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<EnquiryStatusOut | null>(null);
+
+  useEffect(() => {
+    if (initialReference) {
+      setReferenceNumber(initialReference);
+      setError("");
+    }
+  }, [initialReference]);
 
   async function handleLookup(event: React.FormEvent) {
     event.preventDefault();
     if (loading) return;
 
     const ref = referenceNumber.trim();
-    const token = lookupToken.trim();
 
-    if (!ref || !token) {
-      setError("Enter both your reference number and lookup token.");
+    if (!ref) {
+      setError("Enter your enquiry reference number.");
+      setResult(null);
+      return;
+    }
+
+    if (!REFERENCE_PATTERN.test(ref)) {
+      setError(
+        "Enter a valid enquiry reference number (2–120 characters using letters, numbers, hyphens, or underscores)."
+      );
       setResult(null);
       return;
     }
@@ -93,7 +105,6 @@ export default function EnquiryStatusLookup({
           method: "GET",
           headers: {
             Accept: "application/json",
-            "X-Lookup-Token": token,
           },
           signal: controller.signal,
         }
@@ -109,6 +120,24 @@ export default function EnquiryStatusLookup({
           json && "message" in json && json.message
             ? `${json.message} Wait a moment before retrying.`
             : "Too many status lookup attempts. Please wait a moment and try again.";
+        setError(msg);
+        return;
+      }
+
+      if (res.status === 404) {
+        const msg =
+          json && "message" in json && json.message
+            ? json.message
+            : "Enquiry not found. Check your reference number and try again.";
+        setError(msg);
+        return;
+      }
+
+      if (res.status >= 500) {
+        const msg =
+          json && "message" in json && json.message
+            ? json.message
+            : "Unable to check enquiry status right now. Please try again shortly.";
         setError(msg);
         return;
       }
@@ -149,8 +178,8 @@ export default function EnquiryStatusLookup({
           Enquiry status lookup
         </h2>
         <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-          Verify current review stage, assigned coordinator, and timestamp using your
-          official reference identifier and confidential security token.
+          Check the current review stage and submission timestamp using your official
+          enquiry reference number.
         </p>
       </div>
 
@@ -181,48 +210,6 @@ export default function EnquiryStatusLookup({
           </div>
           <p className="mt-1.5 text-[11px] text-muted">
             Issued upon form completion for all scoped requirements, partner applications, and meeting requests.
-          </p>
-        </div>
-
-        {/* Lookup Token Field */}
-        <div>
-          <label
-            htmlFor="lookup-token"
-            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-navy"
-          >
-            <KeyRound className="h-3.5 w-3.5 text-magenta" aria-hidden="true" />
-            <span>Lookup token</span>
-            <span className="text-magenta">*</span>
-          </label>
-          <div className="relative mt-2">
-            <input
-              id="lookup-token"
-              type={showToken ? "text" : "password"}
-              autoComplete="off"
-              value={lookupToken}
-              onChange={(e) => {
-                setLookupToken(e.target.value);
-                if (error) setError("");
-              }}
-              placeholder="Enter lookup token returned on submission"
-              className="h-12 w-full rounded-lg border border-navy/20 bg-white px-3.5 pr-11 font-mono text-sm text-navy placeholder:text-muted/70 transition-all duration-200 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"
-            />
-            <button
-              type="button"
-              onClick={() => setShowToken((prev) => !prev)}
-              aria-pressed={showToken}
-              aria-label={showToken ? "Hide token value" : "Show token value"}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted transition-colors hover:bg-soft hover:text-navy focus:outline-none focus:ring-2 focus:ring-navy/20"
-            >
-              {showToken ? (
-                <EyeOff className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Eye className="h-4 w-4" aria-hidden="true" />
-              )}
-            </button>
-          </div>
-          <p className="mt-1.5 text-[11px] text-muted">
-            Confidential 32-character authentication string shown on your confirmation screen.
           </p>
         </div>
 

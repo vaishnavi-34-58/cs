@@ -1,14 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 const FOOTER_LINK_CLASS =
   "inline-block py-1 sm:py-0.5 text-sm sm:text-[13.5px] leading-snug text-[#080D2E]/75 hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange";
-
-const QUICK_ACTION_LINK_CLASS =
-  "inline-flex items-center text-sm font-semibold tracking-wide text-[#080D2E] hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange";
 
 const FOOTER_COLUMNS = [
   {
@@ -62,49 +56,10 @@ const FOOTER_COLUMNS = [
   },
 ] as const;
 
-interface FooterProps {
-  forceShowQuickActions?: boolean;
-}
-
-export default function Footer({ forceShowQuickActions = false }: FooterProps) {
-  const pathname = usePathname();
-  const isHomepage = pathname === "/";
-  const isServiceDetailPage =
-    Boolean(pathname?.startsWith("/services/")) && pathname !== "/services";
-  const showQuickActions =
-    forceShowQuickActions || (!isHomepage && !isServiceDetailPage);
-
+export default function Footer() {
   return (
     <footer className="border-t border-gray-200 bg-white text-[#080D2E]">
       <div className="shell py-10 sm:py-12 lg:py-14">
-        {/* 1. Top Section – Quick Action Buttons: Only shown on non-homepage routes */}
-        {showQuickActions && (
-          <div className="mb-8 border-b border-gray-200 pb-6 sm:mb-10">
-            <nav
-              aria-label="Quick actions"
-              className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8"
-            >
-              <Link href="/contact#status" className={QUICK_ACTION_LINK_CLASS}>
-                Check Enquiry Status
-              </Link>
-              <span
-                className="hidden h-3.5 w-px bg-gray-300 sm:inline-block"
-                aria-hidden="true"
-              />
-              <Link href="/meetings" className={QUICK_ACTION_LINK_CLASS}>
-                Request a Meeting
-              </Link>
-              <span
-                className="hidden h-3.5 w-px bg-gray-300 sm:inline-block"
-                aria-hidden="true"
-              />
-              <Link href="/contact" className={QUICK_ACTION_LINK_CLASS}>
-                Contact
-              </Link>
-            </nav>
-          </div>
-        )}
-
         {/* Four-column desktop layout with vertical dividers; balanced grid on tablet & stacked dividers on mobile */}
         <div className="grid grid-cols-1 divide-y divide-gray-200 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 sm:divide-y-0 lg:grid-cols-[26%_26%_24%_1fr] lg:gap-0 lg:divide-x lg:divide-gray-200">
           {/* Column 1: 2. Company Branding & 3. Address and Legal Information */}
