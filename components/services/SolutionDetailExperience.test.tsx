@@ -33,8 +33,13 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
     expect(screen.queryByRole("heading", { name: "Technology & Integration Scope" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Operational & Governance Inputs" })).not.toBeInTheDocument();
 
-    // Starts cleanly with What This Service Covers
-    expect(screen.getByRole("heading", { level: 1, name: "What This Service Covers" })).toBeInTheDocument();
+    // Starts cleanly with compact solution identity above What This Service Covers
+    const h1 = screen.getByRole("heading", { level: 1, name: service.title });
+    const h2Covers = screen.getByRole("heading", { level: 2, name: "What This Service Covers" });
+    expect(h1).toBeInTheDocument();
+    expect(h2Covers).toBeInTheDocument();
+    expect(h1.compareDocumentPosition(h2Covers) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText(detailCopy.identitySummary)).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Key Focus Areas" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "How Delivery Works" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Ready to move your project forward?" })).toBeInTheDocument();
@@ -65,12 +70,14 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
     );
   });
 
-  it("renders clean capabilities, unique delivery descriptions, and timeline across all 13 IT & Non-IT services", () => {
+  it("renders compact identity section with unique images, clean capabilities, delivery descriptions, and timeline across all 13 IT & Non-IT services", () => {
     expect(SERVICES).toHaveLength(13);
+    const seenImages = new Set<string>();
 
     for (const service of SERVICES) {
       cleanup();
       const image = getServiceImage(service.slug);
+      seenImages.add(image.src);
       const detailCopy = getSolutionDetailCopy(service);
       const { container } = render(
         <>
@@ -86,10 +93,16 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
 
       expect(container.querySelector("section#overview")).toBeNull();
       expect(container.querySelector("section#applications")).toBeNull();
-      expect(screen.getByRole("heading", { level: 1, name: "What This Service Covers" })).toBeInTheDocument();
+      expect(container.querySelector("section#solution-identity")).not.toBeNull();
+      expect(container.querySelector("section#solution-identity .bg-\\[\\#080B2E\\]")).not.toBeNull();
+      expect(screen.getByRole("heading", { level: 1, name: service.title })).toBeInTheDocument();
+      expect(screen.getByText(detailCopy.identitySummary)).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 2, name: "What This Service Covers" })).toBeInTheDocument();
       expect(screen.getByText(detailCopy.workflowSteps[0])).toBeInTheDocument();
       expect(screen.getByText(detailCopy.workflowSteps[3])).toBeInTheDocument();
       expect(screen.getByRole("heading", { name: "Ready to move your project forward?" })).toBeInTheDocument();
     }
+
+    expect(seenImages.size).toBe(13);
   });
 });

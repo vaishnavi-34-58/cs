@@ -203,7 +203,7 @@ describe("FormFlow", () => {
         submitPath="/api/v1/enquiries/contact"
         steps={singleSteps}
         endpointOverride="https://api.example.test/api/v1/enquiries/contact"
-        requestTimeoutMs={40}
+        requestTimeoutMs={150}
       />
     );
 

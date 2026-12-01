@@ -1,12 +1,15 @@
 import type { ServiceDetail } from "@/lib/services-data";
 
 export interface SolutionDetailCopy {
+  identitySummary: string;
   summary: string;
   workflowSteps: [string, string, string, string];
 }
 
 export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
   "erp-solutions": {
+    identitySummary:
+      "Connect your accounting, HR, payroll, inventory, and daily planning in one organized business system.",
     summary:
       "Business planning, accounting, HR, payroll, and inventory tools set up and connected by experienced implementation partners.",
     workflowSteps: [
@@ -17,6 +20,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "web-applications-and-business-portals": {
+    identitySummary:
+      "Build fast, easy-to-use customer portals, team dashboards, and web tools shaped around how you work.",
     summary:
       "Customer portals, partner workspaces, team dashboards, and connected web apps designed for smooth daily work.",
     workflowSteps: [
@@ -27,6 +32,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "custom-software-development": {
+    identitySummary:
+      "Get custom software applications, system connections, and automation tools built for your exact needs.",
     summary:
       "Custom software tools, database connections, and workflow systems built around the exact way your business works.",
     workflowSteps: [
@@ -37,6 +44,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "cloud-and-infrastructure": {
+    identitySummary:
+      "Move your applications safely to the cloud and keep servers backed up, fast, and dependable.",
     summary:
       "Moving servers to the cloud, automating software updates, and protecting business systems with round-the-clock monitoring.",
     workflowSteps: [
@@ -47,6 +56,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "software-testing-and-maintenance": {
+    identitySummary:
+      "Keep your websites and software running smoothly with thorough checks, quick fixes, and regular updates.",
     summary:
       "Automated testing, speed checks, security updates, and ongoing care to keep your software running reliably.",
     workflowSteps: [
@@ -57,6 +68,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "digital-transformation": {
+    identitySummary:
+      "Replace slow paper steps and separate spreadsheets with clear digital tools your team can rely on.",
     summary:
       "Practical digital upgrades that replace manual paperwork and disconnected spreadsheets with clear, connected business tools.",
     workflowSteps: [
@@ -67,6 +80,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "medical-coding-and-billing": {
+    identitySummary:
+      "Improve billing accuracy and claim turnaround with trained healthcare coding and review teams.",
     summary:
       "Accurate medical chart coding, claim preparation, denial follow-up, and billing support by experienced healthcare partners.",
     workflowSteps: [
@@ -77,6 +92,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "healthcare-support": {
+    identitySummary:
+      "Support clinics and healthcare providers with insurance checks, pre-approvals, scheduling, and records.",
     summary:
       "Non-clinical healthcare office support for insurance checks, pre-approvals, patient scheduling, and medical record organization.",
     workflowSteps: [
@@ -87,6 +104,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "data-entry-and-document-processing": {
+    identitySummary:
+      "Convert paper files, scanned forms, and business records into clean, searchable digital data.",
     summary:
       "Fast, double-checked data entry, document scanning, file sorting, and database cleanup for busy operations teams.",
     workflowSteps: [
@@ -97,6 +116,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "banking-kyc-operations": {
+    identitySummary:
+      "Keep customer onboarding and account checks compliant with careful identity verification support.",
     summary:
       "Customer identity checks, watchlist screening, account updates, and clear audit records for financial teams.",
     workflowSteps: [
@@ -107,6 +128,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "mortgage-operations": {
+    identitySummary:
+      "Speed up loan file setup, income and bank statement reviews, title tracking, and closing checks.",
     summary:
       "Loan file setup, income and bank statement checks, title tracking, and closing file reviews for mortgage lenders.",
     workflowSteps: [
@@ -117,6 +140,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "mutual-fund-operations": {
+    identitySummary:
+      "Keep investor accounts, daily share trades, cash balancing, and fund reports accurate and timely.",
     summary:
       "Fund office support covering investor accounts, daily share trades, cash balancing, and scheduled statements.",
     workflowSteps: [
@@ -127,6 +152,8 @@ export const SOLUTION_DETAIL_COPY: Record<string, SolutionDetailCopy> = {
     ],
   },
   "back-office-support": {
+    identitySummary:
+      "Handle daily office work, supplier bill checks, order follow-ups, and clean customer databases.",
     summary:
       "Organized daily administrative support covering supplier bill checks, order follow-ups, CRM cleanup, and office queues.",
     workflowSteps: [
@@ -143,6 +170,7 @@ export function getSolutionDetailCopy(service: ServiceDetail): SolutionDetailCop
   if (custom) return custom;
   const fallback = service.engagementApproach;
   return {
+    identitySummary: service.shortSummary,
     summary: service.shortSummary,
     workflowSteps: [
       fallback[0] ?? "",

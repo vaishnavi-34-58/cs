@@ -25,7 +25,8 @@ describe("Header", () => {
     expect(linkLabels).not.toContain("Opportunities");
     expect(linkLabels).not.toContain("Strategic Discussions");
     expect(linkLabels[linkLabels.length - 2]).toBe("About");
-    expect(linkLabels[linkLabels.length - 1]).toContain("Partnerships");
+    expect(linkLabels[linkLabels.length - 1]).toBe("Contact Us");
+    expect(links[links.length - 1]).toHaveAttribute("href", "/contact");
 
     // Header no longer renders the top utility strip
     expect(
@@ -42,6 +43,12 @@ describe("Header", () => {
 
     await user.keyboard("{Escape}");
     expect(solutionsBtn).toHaveAttribute("aria-expanded", "false");
+
+    const partnershipsBtn = screen.getByRole("button", { name: "Partnerships" });
+    await user.click(partnershipsBtn);
+    expect(
+      screen.getByRole("link", { name: /Partner Requirements/i })
+    ).toHaveAttribute("href", "/partnerships#criteria");
   });
 
   it("opens mobile drawer and expands nested service navigation", async () => {
@@ -53,6 +60,9 @@ describe("Header", () => {
 
     const mobileNav = screen.getByRole("navigation", { name: "Mobile" });
     expect(mobileNav).toBeInTheDocument();
+    expect(
+      mobileNav.querySelector('a[href="/contact"]')
+    ).toHaveTextContent("Contact Us");
 
     const mobileSolutionsBtn = mobileNav.querySelector("button");
     expect(mobileSolutionsBtn).not.toBeNull();

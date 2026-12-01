@@ -1,241 +1,104 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ServiceDetail } from "@/lib/services-data";
 
 interface SolutionDetailHeroProps {
   service: ServiceDetail;
   heroImage: { src: string; alt: string };
-  enquiryHref: string;
+  description: string;
 }
 
-const SERVICE_TITLE_PARTS: Record<
-  string,
-  { primary: string; highlight: string }
-> = {
-  "erp-solutions": {
-    primary: "ERP",
-    highlight: "Solutions",
-  },
-  "web-applications-and-business-portals": {
-    primary: "Web Applications and",
-    highlight: "Business Portals",
-  },
-  "custom-software-development": {
-    primary: "Custom Software",
-    highlight: "Development",
-  },
-  "cloud-and-infrastructure": {
-    primary: "Cloud and",
-    highlight: "Infrastructure",
-  },
-  "software-testing-and-maintenance": {
-    primary: "Software Testing and",
-    highlight: "Maintenance",
-  },
-  "digital-transformation": {
-    primary: "Digital",
-    highlight: "Transformation",
-  },
-  "medical-coding-and-billing": {
-    primary: "Medical Coding and",
-    highlight: "Billing",
-  },
-  "healthcare-support": {
-    primary: "Healthcare",
-    highlight: "Support",
-  },
-  "data-entry-and-document-processing": {
-    primary: "Data Entry and",
-    highlight: "Document Processing",
-  },
-  "banking-kyc-operations": {
-    primary: "Banking KYC",
-    highlight: "Operations",
-  },
-  "mortgage-operations": {
-    primary: "Mortgage",
-    highlight: "Operations",
-  },
-  "mutual-fund-operations": {
-    primary: "Mutual Fund",
-    highlight: "Operations",
-  },
-  "back-office-support": {
-    primary: "Back-Office",
-    highlight: "Support",
-  },
-};
+function splitTitleParts(title: string) {
+  const words = title.trim().split(/\s+/);
+  if (words.length <= 1) return { primary: title, highlight: "" };
+  const twoWordSuffixes = new Set(["Business Portals", "Document Processing"]);
+  const lastTwo = words.slice(-2).join(" ");
+  if (twoWordSuffixes.has(lastTwo) && words.length > 2) {
+    return {
+      primary: words.slice(0, -2).join(" "),
+      highlight: lastTwo,
+    };
+  }
+  return {
+    primary: words.slice(0, -1).join(" "),
+    highlight: words[words.length - 1] ?? "",
+  };
+}
 
+/**
+ * Full-width dark-navy hero for individual solution pages inspired by clean architectural
+ * technical grids, pairing left-aligned editorial typography with a centered landscape
+ * image overlapping the navy-to-white section transition.
+ */
 export function SolutionDetailHero({
   service,
   heroImage,
-  enquiryHref,
+  description,
 }: SolutionDetailHeroProps) {
-  const titleParts =
-    SERVICE_TITLE_PARTS[service.slug] ??
-    (() => {
-      const words = service.title.split(" ");
-      if (words.length <= 1) return { primary: service.title, highlight: "" };
-      const last = words.pop()!;
-      return { primary: words.join(" "), highlight: last };
-    })();
+  const { primary, highlight } = splitTitleParts(service.title);
 
   return (
     <section
-      aria-label={`${service.title} hero`}
-      className="relative isolate overflow-hidden bg-[#090C28] text-white"
-      style={{
-        background:
-          "linear-gradient(135deg, #06081E 0%, #0A0D2E 50%, #150F36 100%)",
-      }}
+      id="solution-identity"
+      aria-label={service.title}
+      className="relative bg-white text-navy"
     >
-      {/* Subtle radial atmosphere glows */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-28 -top-28 h-[520px] w-[520px] rounded-full bg-[#181148]/50 blur-3xl z-0"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-1/4 -bottom-28 h-[480px] w-[480px] rounded-full bg-[#200F3A]/40 blur-3xl z-0"
-      />
+      {/* Full-width Coral Swift Midnight Navy upper canvas */}
+      <div className="relative overflow-hidden bg-[#080B2E] pt-14 pb-28 text-white sm:pt-20 sm:pb-40 lg:pt-24 lg:pb-52">
+        {/* Subtle low-contrast geometric architectural grid & restrained crosshair lines */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:96px_96px]"
+        />
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+          viewBox="0 0 1440 620"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          {/* Top-right subtle intersection crosshair accent */}
+          <line x1="1080" y1="0" x2="1080" y2="210" stroke="rgba(45,212,191,0.22)" strokeWidth="1" />
+          <line x1="940" y1="120" x2="1440" y2="120" stroke="rgba(45,212,191,0.22)" strokeWidth="1" />
+          <circle cx="1080" cy="120" r="3" fill="rgba(45,212,191,0.45)" />
 
-      {/* Decorative Dot Matrix on Far Left */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-6 sm:left-10 lg:left-14 top-1/2 -translate-y-1/2 hidden lg:grid grid-cols-4 gap-2.5 opacity-20 select-none z-0"
-      >
-        {Array.from({ length: 32 }).map((_, i) => (
-          <span key={i} className="h-1 w-1 rounded-full bg-white" />
-        ))}
-      </div>
+          {/* Lower-left subtle intersection crosshair accent */}
+          <line x1="160" y1="300" x2="160" y2="540" stroke="rgba(241,130,45,0.2)" strokeWidth="1" />
+          <line x1="0" y1="420" x2="320" y2="420" stroke="rgba(241,130,45,0.2)" strokeWidth="1" />
+          <circle cx="160" cy="420" r="2.5" fill="rgba(241,130,45,0.4)" />
+        </svg>
 
-      {/* Decorative Dot Matrix on Far Right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-6 sm:right-10 top-1/2 -translate-y-1/2 hidden xl:grid grid-cols-4 gap-2.5 opacity-20 select-none z-0"
-      >
-        {Array.from({ length: 24 }).map((_, i) => (
-          <span key={i} className="h-1 w-1 rounded-full bg-white" />
-        ))}
-      </div>
-
-      <div className="shell relative z-10 w-full pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
-          {/* Left Column: Solution Title, Category, Description, and CTA */}
-          <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center">
-            {/* Category Eyebrow */}
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              {service.categoryLabel}
-            </p>
-
-            {/* Main Heading: Large, Bold, Uppercase in Plus Jakarta Sans with Orange Keyword Highlighting */}
-            <h1 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-[42px] xl:text-[48px] font-bold uppercase leading-[1.18] tracking-tight text-white">
-              <span className="text-white">{titleParts.primary} </span>
-              {titleParts.highlight && (
+        <div className="shell relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="max-w-3xl text-left">
+            <h1 className="font-heading text-3xl font-bold leading-[1.12] tracking-[-0.02em] !text-white sm:text-4xl lg:text-[48px] xl:text-[52px]">
+              <span>{primary}</span>
+              {highlight && (
                 <>
-                  <br className="hidden sm:inline" />
-                  <span className="text-orange">{titleParts.highlight}</span>
+                  {" "}
+                  <span className="text-orange">{highlight}</span>
                 </>
               )}
             </h1>
 
-            {/* Solution-specific concise description */}
-            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-white/80">
-              {service.heroLead}
+            <p className="mt-5 max-w-2xl text-base leading-[1.65] text-white/80 sm:mt-6 sm:text-lg">
+              {description}
             </p>
-
-            {/* Clean White CTA Button inspired by reference */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href={enquiryHref}
-                className="inline-flex items-center justify-center rounded-md bg-white px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#090C28] shadow-lg transition-all duration-200 hover:bg-orange hover:text-white hover:shadow-orange/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-[#090C28]"
-              >
-                Discuss This Service
-              </Link>
-            </div>
           </div>
+        </div>
+      </div>
 
-          {/* Right Column: Large Circular/Organically Cropped Image with Geometric Elements */}
-          <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center lg:justify-end">
-            <div className="relative flex items-center justify-center">
-              {/* Geometric Element 1: Diagonal Striped Pattern Disc behind top-left */}
-              <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-8 -left-8 sm:-top-12 sm:-left-12 h-44 w-44 sm:h-56 sm:w-56 text-white/15 z-0"
-                viewBox="0 0 200 200"
-                fill="none"
-              >
-                <defs>
-                  <pattern
-                    id={`hero-stripes-${service.slug}`}
-                    width="12"
-                    height="12"
-                    patternTransform="rotate(45 0 0)"
-                    patternUnits="userSpaceOnUse"
-                  >
-                    <line
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="12"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                    />
-                  </pattern>
-                </defs>
-                <circle
-                  cx="100"
-                  cy="100"
-                  r="92"
-                  fill={`url(#hero-stripes-${service.slug})`}
-                />
-              </svg>
-
-              {/* Geometric Element 2: Small Solid Warm Golden/Yellow Circle at Top */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-4 sm:-top-5 right-1/3 h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-[#F6C343] shadow-md z-0"
-              />
-
-              {/* Geometric Element 3: Floating Soft White Circle on Right */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-12 -right-4 sm:-right-6 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-white/70 shadow-sm z-0"
-              />
-
-              {/* Geometric Element 4: Muted Caramel/Tan Disc at Bottom Left */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-4 sm:-bottom-5 left-12 sm:left-20 h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-[#B2825B]/40 blur-[0.5px] z-0"
-              />
-
-              {/* Geometric Element 5: Small Decorative Dots Cluster near Image */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-8 bottom-1/4 hidden sm:grid grid-cols-3 gap-2 opacity-30 select-none z-0"
-              >
-                {Array.from({ length: 9 }).map((_, i) => (
-                  <span key={i} className="h-1 w-1 rounded-full bg-white" />
-                ))}
-              </div>
-
-              {/* Main Circular Cropped Visual */}
-              <div className="relative z-10 aspect-square w-[290px] sm:w-[380px] lg:w-[440px] xl:w-[490px] overflow-hidden rounded-full border-4 border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] bg-[#0C1033]">
-                <Image
-                  src={heroImage.src}
-                  alt={heroImage.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 290px, (max-width: 1024px) 380px, 490px"
-                  className="object-cover"
-                />
-                {/* Subtle scrim overlay to ensure depth */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/10"
-                />
-              </div>
-            </div>
+      {/* Centered landscape image (~84% container width on desktop) overlapping onto white */}
+      <div className="shell relative z-10 mx-auto -mt-20 max-w-6xl px-5 pb-4 sm:-mt-32 sm:px-8 sm:pb-6 lg:-mt-40">
+        <div className="mx-auto w-full sm:w-[88%] lg:w-[84%]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-navy/10 bg-[#0B1038] shadow-[0_24px_60px_rgba(8,11,46,0.16)] sm:rounded-2xl">
+            <Image
+              src={heroImage.src}
+              alt={heroImage.alt}
+              fill
+              priority
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 88vw, 960px"
+              className="object-cover"
+            />
           </div>
         </div>
       </div>

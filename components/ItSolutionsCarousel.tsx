@@ -12,12 +12,14 @@ import { getServiceImage } from "@/lib/services-data";
  * - Mobile (< sm): Tech Mahindra inspired card carousel with aspect-[0.85],
  *   full-bleed image, dark gradient overlay, top pill, bottom title/action, and controls below.
  * - Desktop/Tablet (>= sm): Preserved white card carousel with top image,
- *   title below, and top navigation controls.
+ *   title below, and header navigation controls.
  */
 export function ItSolutionsCarousel({
   services,
+  showHeader = false,
 }: {
   services: readonly ServiceDetail[];
+  showHeader?: boolean;
 }) {
   const desktopTrackRef = useRef<HTMLDivElement>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
@@ -38,8 +40,46 @@ export function ItSolutionsCarousel({
     el.scrollBy({ left: direction * scrollAmount, behavior: "smooth" });
   }
 
+  function handleHeaderArrowClick(direction: -1 | 1) {
+    if (
+      mobileTrackRef.current &&
+      mobileTrackRef.current.offsetParent !== null
+    ) {
+      scrollMobile(direction);
+      return;
+    }
+    scrollDesktop(direction);
+  }
+
   return (
-    <div className="relative">
+    <div id={showHeader ? "it-solutions-section" : undefined} className="relative">
+      {showHeader && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy/15 pt-5">
+          <h3 className="font-heading text-2xl font-bold text-navy">
+            IT Solutions
+          </h3>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleHeaderArrowClick(-1)}
+              aria-label="Scroll IT solutions left"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-white text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleHeaderArrowClick(1)}
+              aria-label="Scroll IT solutions right"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-navy text-white transition-colors duration-200 hover:bg-magenta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* ============================================================
           1. MOBILE PRESENTATION (< sm):
              Tech Mahindra inspired full-bleed image card carousel
@@ -105,25 +145,27 @@ export function ItSolutionsCarousel({
           })}
         </div>
 
-        {/* Circular Prev/Next Controls below carousel */}
-        <div className="mt-4 flex items-center justify-end gap-2 pr-1">
-          <button
-            type="button"
-            onClick={() => scrollMobile(-1)}
-            aria-label="Previous IT solution"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-white text-navy shadow-xs transition-all duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollMobile(1)}
-            aria-label="Next IT solution"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-navy text-white shadow-xs transition-all duration-200 hover:bg-magenta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
-          >
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        {/* Circular Prev/Next Controls below carousel when standalone */}
+        {!showHeader && (
+          <div className="mt-4 flex items-center justify-end gap-2 pr-1">
+            <button
+              type="button"
+              onClick={() => scrollMobile(-1)}
+              aria-label="Previous IT solution"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-white text-navy shadow-xs transition-all duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollMobile(1)}
+              aria-label="Next IT solution"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-navy text-white shadow-xs transition-all duration-200 hover:bg-magenta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* ============================================================
@@ -131,24 +173,26 @@ export function ItSolutionsCarousel({
              Preserved original desktop carousel layout
          ============================================================ */}
       <div className="hidden sm:block">
-        <div className="mb-4 flex items-center justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => scrollDesktop(-1)}
-            aria-label="Scroll IT solutions left"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-white text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollDesktop(1)}
-            aria-label="Scroll IT solutions right"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-navy text-white transition-colors duration-200 hover:bg-magenta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
-          >
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        {!showHeader && (
+          <div className="mb-4 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => scrollDesktop(-1)}
+              aria-label="Scroll IT solutions left"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-white text-navy transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollDesktop(1)}
+              aria-label="Scroll IT solutions right"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-navy/20 bg-navy text-white transition-colors duration-200 hover:bg-magenta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
+            >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
 
         <div
           ref={desktopTrackRef}

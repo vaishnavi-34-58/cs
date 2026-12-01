@@ -20,8 +20,6 @@ const currentYear = new Date().getFullYear();
 const steps: Step[] = [
   {
     title: "Company & contact",
-    subtitle: "Legal details, authorized contact",
-    description: "Legal entity details and authorized business representative.",
     fields: [
       {
         name: "legalName",
@@ -29,7 +27,7 @@ const steps: Step[] = [
         required: true,
         maxLength: 200,
         span: 1,
-        section: "Company",
+        section: "Company details",
         placeholder: "Acme Software Systems Pvt Ltd",
       },
       {
@@ -41,7 +39,6 @@ const steps: Step[] = [
         required: true,
         span: 1,
         placeholder: "2019",
-        help: "Screening looks for 3+ years of operations.",
       },
       {
         name: "country",
@@ -65,17 +62,16 @@ const steps: Step[] = [
         required: true,
         maxLength: 500,
         span: 2,
-        placeholder: "Registered corporate address, street, city, postal code",
+        placeholder: "Registered street address, city, postal code",
       },
       {
         name: "contact",
-        label: "Full name",
-        reviewLabel: "Authorized contact name",
+        label: "Authorized contact name",
         required: true,
         maxLength: 150,
         span: 1,
-        section: "Authorized contact",
-        placeholder: "Your name",
+        section: "Authorized representative",
+        placeholder: "Full name",
       },
       {
         name: "designation",
@@ -88,7 +84,6 @@ const steps: Step[] = [
       {
         name: "email",
         label: "Email",
-        reviewLabel: "Email",
         type: "email",
         required: true,
         maxLength: 254,
@@ -105,29 +100,16 @@ const steps: Step[] = [
         span: 1,
         placeholder: "+91 98765 43210",
       },
-      {
-        name: "contact_country",
-        label: "Authorized contact country",
-        type: "select",
-        options: COUNTRY_OPTIONS,
-        required: true,
-        span: 2,
-      },
     ],
   },
   {
     title: "Scale & capabilities",
-    subtitle: "Team, services, infrastructure",
-    description: "Team size, annual revenue, preferred partnership track, and core capabilities.",
     fields: [
       {
         name: "workforce",
         label: "Team size",
         type: "select",
         span: 1,
-        section: "1. Scale & Commercial Track",
-        sectionDescription:
-          "Used to route your profile alongside proposed screening criteria.",
         options: [
           { value: "under_50", label: "Under 50" },
           { value: "50_to_100", label: "50–100" },
@@ -135,7 +117,6 @@ const steps: Step[] = [
           { value: "over_250", label: "250+" },
         ],
         required: true,
-        help: "Proposed baseline is 50+ employed personnel; exceptions follow internal review.",
       },
       {
         name: "turnover",
@@ -148,7 +129,6 @@ const steps: Step[] = [
           { value: "over_inr_10_crore", label: "Above INR 10 crore" },
         ],
         required: true,
-        help: "INR 2 crore annual revenue benchmark for direct project delivery.",
       },
       {
         name: "model",
@@ -175,10 +155,6 @@ const steps: Step[] = [
         options: SERVICE_CATEGORY_OPTIONS,
         max: 12,
         required: true,
-        section: "2. Delivery Capabilities",
-        sectionDescription:
-          "Select every service domain your organization actively delivers.",
-        help: "Select one or more capabilities your organization delivers.",
       },
       {
         name: "clients",
@@ -187,7 +163,7 @@ const steps: Step[] = [
         maxLength: 4000,
         required: true,
         span: 2,
-        help: "Business-level summary only. Do not include patient, banking, or personal financial data.",
+        placeholder: "Summarize key client engagements and industry experience",
       },
       {
         name: "infra",
@@ -196,17 +172,12 @@ const steps: Step[] = [
         maxLength: 4000,
         required: true,
         span: 2,
-        section: "3. Delivery Infrastructure",
-        sectionDescription: "Outline seating/remote capacity, network redundancy, and security practices.",
-        help: "Outline seating/remote capacity, network redundancy, and operational security practices.",
+        placeholder: "Outline seating capacity, network redundancy, and security practices",
       },
     ],
   },
   {
-    title: "Evidence & consent",
-    subtitle: "Documents, references",
-    description:
-      "Attach client references, supporting documentation, and confirm your declaration.",
+    title: "References & documents",
     fields: [
       {
         name: "client_references",
@@ -215,97 +186,35 @@ const steps: Step[] = [
         max: 5,
         required: true,
         span: 2,
-        section: "1. Client References",
-        sectionDescription: "Two client references are required; up to five total references may be added.",
-        help: "Two client references are required; up to five total references may be added.",
       },
       {
         name: "reg",
-        label: "Company registration proof",
+        label: "Company registration or financial documents",
         type: "file",
         multiple: true,
-        maxFiles: 3,
+        maxFiles: 5,
         span: 2,
-        section: "2. Core Screening Evidence (Optional at Initial Intake)",
-        sectionDescription:
-          "Files upload directly to private quarantine storage when submitting the application.",
         evidenceCategory: "registration_proof",
-        help: "Optional. Incorporate/registration records up to 5 MB per file.",
-      },
-      {
-        name: "fin",
-        label: "Latest financial statements",
-        type: "file",
-        multiple: true,
-        maxFiles: 3,
-        span: 2,
-        evidenceCategory: "financial_statements",
-        help: "Optional. Audited or management financials up to 5 MB per file.",
-      },
-      {
-        name: "operating_history_doc",
-        label: "Operating history proof",
-        type: "file",
-        multiple: true,
-        maxFiles: 3,
-        span: 2,
-        layout: "compact",
-        evidenceCategory: "operating_history",
-        help: "Incorporation record or 3+ year operating track record",
-      },
-      {
-        name: "employee_strength_doc",
-        label: "Team size confirmation",
-        type: "file",
-        multiple: true,
-        maxFiles: 3,
-        span: 2,
-        layout: "compact",
-        evidenceCategory: "employee_strength",
-        help: "Staffing headcount summary or payroll size overview",
+        help: "Optional. Attach PDF, PNG, JPG, DOCX, or XLSX files (max 5 MB each).",
       },
       {
         name: "service_portfolio_doc",
-        label: "Service portfolio deck",
+        label: "Service portfolio or infrastructure overview",
         type: "file",
         multiple: true,
-        maxFiles: 3,
+        maxFiles: 5,
         span: 2,
-        layout: "compact",
         evidenceCategory: "service_portfolio",
-        help: "Capability overview, domain credentials, or delivery deck",
-      },
-      {
-        name: "infrastructure_doc",
-        label: "Infrastructure & security overview",
-        type: "file",
-        multiple: true,
-        maxFiles: 3,
-        span: 2,
-        layout: "compact",
-        evidenceCategory: "infrastructure_summary",
-        help: "Office setup, backup systems, or security practices summary",
-      },
-      {
-        name: "reference_letters",
-        label: "Client reference letters",
-        type: "file",
-        multiple: true,
-        maxFiles: 3,
-        span: 2,
-        layout: "compact",
-        evidenceCategory: "client_references",
-        help: "Client reference letters or engagement confirmations",
+        help: "Optional. Capability overview or delivery deck (max 5 MB each).",
       },
       {
         name: "consent",
         label:
-          "I confirm the information provided is accurate and I consent to Coral Swift processing these business details to evaluate this partner application. I understand submission does not guarantee approval or project allocation.",
+          "I confirm the information provided is accurate and consent to Coral Swift reviewing it for partnership evaluation.",
         reviewLabel: "Application declaration & consent",
         type: "checkbox",
         required: true,
         span: 2,
-        section: "3. Applicant Declaration",
       },
     ],
   },
@@ -319,9 +228,8 @@ export default function PartnerApplicationPage() {
       uploadPurpose="partner_evidence"
       steps={steps}
       layoutVariant="split-screen"
-      sidebarEyebrow="PARTNER QUALIFICATION"
-      sidebarTitle="Become a Coral Swift delivery partner"
-      sidebarDescription="Four short steps. Save and continue anytime."
+      sidebarTitle="Become a Delivery Partner"
+      sidebarDescription="Share your organization profile, core capabilities, and client references to initiate partner review."
       reviewTitle="Review & submit"
       reviewButtonLabel="Review application"
       submitLabel="Submit application"

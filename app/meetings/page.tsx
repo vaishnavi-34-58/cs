@@ -31,7 +31,6 @@ const steps: Step[] = [
   {
     title: "Meeting Details",
     fields: [
-      // Row 1: Full name, Email, Phone
       {
         name: "contact",
         label: "Full name",
@@ -39,7 +38,7 @@ const steps: Step[] = [
         required: true,
         maxLength: 150,
         span: 1,
-        placeholder: "Your name",
+        placeholder: "Your full name",
       },
       {
         name: "email",
@@ -60,21 +59,13 @@ const steps: Step[] = [
         span: 1,
         placeholder: "+1 555 234 5678",
       },
-      // Row 2: Company, Designation, Country
       {
         name: "company",
         label: "Company",
         reviewLabel: "Company name",
         maxLength: 200,
         span: 1,
-        placeholder: "Company name",
-      },
-      {
-        name: "designation",
-        label: "Designation",
-        maxLength: 150,
-        span: 1,
-        placeholder: "Head of Operations",
+        placeholder: "Company or organization",
       },
       {
         name: "country",
@@ -84,16 +75,14 @@ const steps: Step[] = [
         required: true,
         span: 1,
       },
-      // Row 3: Preferred time zone (spans full width)
       {
         name: "timezone",
         label: "Preferred time zone",
         type: "select",
         options: TIMEZONE_OPTIONS,
         required: true,
-        span: 2,
+        span: 1,
       },
-      // Row 4: Meeting purpose & agenda
       {
         name: "purpose",
         label: "Meeting purpose & agenda",
@@ -101,30 +90,28 @@ const steps: Step[] = [
         required: true,
         maxLength: 4000,
         span: 2,
-        placeholder: "Outline what you wish to discuss",
-        help: "Outline what you wish to discuss (no confidential personal records).",
+        placeholder: "Briefly describe what you would like to discuss",
       },
-      // Row 5: Meeting slots
       {
         name: "slot1",
-        label: "Preferred slot 1",
+        label: "Preferred date and time (UTC)",
         type: "slot",
         required: true,
         span: 2,
-        help: "Specify date and start/end times (UTC).",
       },
       {
         name: "slot2",
         label: "Alternative slot 2",
         type: "slot",
         span: 2,
+        collapsibleLabel: "Add an alternative time window (optional)",
       },
       {
         name: "slot3",
         label: "Alternative slot 3",
         type: "slot",
         span: 2,
-        collapsibleLabel: "Add a 3rd alternative window (optional)",
+        collapsibleLabel: "Add a 3rd alternative time window (optional)",
       },
       {
         name: "consent",
@@ -132,6 +119,7 @@ const steps: Step[] = [
           "I consent to Coral Swift using these details to coordinate and respond to this meeting request.",
         type: "checkbox",
         required: true,
+        span: 2,
       },
     ],
   },
@@ -144,11 +132,10 @@ export default function MeetingsPage() {
       submitPath="/api/v1/meetings"
       steps={steps}
       layoutVariant="centered-card"
-      headerEyebrow="REQUEST A MEETING"
-      headerTitle="Schedule a structured capability conversation"
-      headerDescription="Select a proposed time window and topic for confidential coordination."
+      headerTitle="Request a Meeting"
+      headerDescription="Share a convenient time window and topic so we can schedule an introductory discussion."
       initialValues={{ timezone: "America/New_York" }}
-      submitLabel="Submit meeting request"
+      submitLabel="Request meeting"
     />
   );
 }

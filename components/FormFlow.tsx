@@ -2,22 +2,17 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   AlertCircle,
-  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
   Check,
   CheckCircle2,
   ChevronDown,
   Clock,
   Copy,
-  FileText,
-  Info,
-  Lock,
   Plus,
-  ShieldCheck,
   Trash2,
-  Upload,
   X,
 } from "lucide-react";
 import {
@@ -27,7 +22,11 @@ import {
   type DocumentUploadOut,
   type SubmissionOut,
 } from "@/lib/api";
-import { TurnstileWidget, type TurnstileRef, TURNSTILE_SITE_KEY } from "@/components/TurnstileWidget";
+import {
+  TurnstileWidget,
+  type TurnstileRef,
+  TURNSTILE_SITE_KEY,
+} from "@/components/TurnstileWidget";
 import {
   type ClientReferenceValue,
   type Field,
@@ -78,10 +77,10 @@ class FormSubmissionError extends Error {
 const DEFAULT_TIMEOUT_MS = 30_000;
 
 const baseFieldClass =
-  "mt-1.5 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-navy placeholder:text-muted/60 focus:border-magenta focus:outline-none focus:ring-2 focus:ring-magenta/10 transition-colors duration-200 disabled:cursor-not-allowed disabled:bg-soft disabled:text-muted";
+  "mt-1.5 w-full rounded-md border border-navy/20 bg-white px-3.5 text-sm text-navy placeholder:text-navy2/45 transition-colors focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy disabled:cursor-not-allowed disabled:bg-[#FAF8F4] disabled:text-navy2/60";
 
-const baseInputClass = `${baseFieldClass} h-12`;
-const baseTextareaClass = `${baseFieldClass} py-3 min-h-[124px] leading-relaxed`;
+const baseInputClass = `${baseFieldClass} h-11`;
+const baseTextareaClass = `${baseFieldClass} min-h-[144px] py-3 leading-relaxed`;
 
 function isFullWidthField(field: Field): boolean {
   if (field.span === 2) return true;
@@ -135,16 +134,12 @@ async function fetchWithTimeout(
   }
 }
 
-function getStepGridColumns(totalSteps: number): string {
-  if (totalSteps <= 2) return "grid-cols-2";
-  if (totalSteps === 3) return "grid-cols-1 sm:grid-cols-3";
-  if (totalSteps === 4) return "grid-cols-2 sm:grid-cols-4";
-  if (totalSteps <= 6) return "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6";
-  return "grid-cols-2 sm:grid-cols-4 lg:grid-cols-8";
-}
-
 export type { FormCategory };
 
+/**
+ * Unified, light-surface accessible form engine powering Contact, Meeting,
+ * Project Opportunity, Partner Application, Strategic Discussion, and Privacy forms.
+ */
 export default function FormFlow({
   formType,
   submitPath,
@@ -152,19 +147,14 @@ export default function FormFlow({
   steps,
   submitLabel,
   reviewButtonLabel = "Review application",
-  headerEyebrow,
   headerTitle,
   headerDescription,
   reviewTitle,
-  reviewDescription,
   reviewFields,
   reviewFieldsHeader,
-  variant = "standard",
   layoutVariant = "standard",
-  sidebarEyebrow,
   sidebarTitle,
   sidebarDescription,
-  sidebarChecklist,
   categories,
   onCategorySelect,
   bottomSlot,
@@ -223,7 +213,7 @@ export default function FormFlow({
     message: string;
     data: Record<string, string>;
   } | null>(null);
-  const [copiedField, setCopiedField] = useState<"ref" | "token" | null>(null);
+  const [copiedRef, setCopiedRef] = useState(false);
   const submitLock = useRef(false);
   const idempotencyKeyRef = useRef<string | null>(null);
   const turnstileRef = useRef<TurnstileRef>(null);
@@ -266,30 +256,6 @@ export default function FormFlow({
     [allFields, values]
   );
 
-  const displayStages = useMemo(() => {
-    const list = steps.map((s) => ({
-      title: s.title,
-      subtitle: s.subtitle ?? s.description,
-    }));
-    if (isMultiStep) {
-      list.push({
-        title: reviewTitle ?? "Review & submit",
-        subtitle: reviewDescription ?? "Check and send",
-      });
-    }
-    return list;
-  }, [steps, isMultiStep, reviewTitle, reviewDescription]);
-
-  const handleSelectCategory = (catVal: string) => {
-    setActiveCategory(catVal);
-    setFieldValue("enquiryType", catVal);
-    onCategorySelect?.(catVal);
-  };
-
-  const handleSaveAndExit = () => {
-    // Form progress is kept in state
-  };
-
   const setFieldValue = (name: string, nextVal: FieldValue) => {
     const nextValues = { ...values, [name]: nextVal };
     setValues(nextValues);
@@ -316,6 +282,12 @@ export default function FormFlow({
     }
   };
 
+  const handleSelectCategory = (catVal: string) => {
+    setActiveCategory(catVal);
+    setFieldValue("enquiryType", catVal);
+    onCategorySelect?.(catVal);
+  };
+
   const goToStep = (target: number) => {
     setStepIndex(target);
     if (status === "error" || status === "blocked") {
@@ -330,20 +302,21 @@ export default function FormFlow({
     if (Object.keys(stepErrors).length === 0) {
       goToStep(stepIndex + 1);
     } else {
-      const firstInvalidField = currentStep.fields.find((f) => Boolean(stepErrors[f.name]));
+      const firstInvalidField = currentStep.fields.find((f) =>
+        Boolean(stepErrors[f.name])
+      );
       if (firstInvalidField && typeof document !== "undefined") {
-        const el = document.getElementById(`f-${firstInvalidField.name}`);
-        el?.focus();
+        document.getElementById(`f-${firstInvalidField.name}`)?.focus();
       }
     }
   };
 
   async function uploadAttachedFiles(
-    allFields: Field[],
+    fieldsToCheck: Field[],
     botToken: string | undefined
   ): Promise<string[]> {
     const queue: Array<{ field: Field; file: File; cacheKey: string }> = [];
-    for (const field of allFields) {
+    for (const field of fieldsToCheck) {
       if (field.type !== "file") continue;
       for (const file of extractFilesFromValue(values[field.name])) {
         const cacheKey = `${field.name}:${getFileFingerprint(file)}`;
@@ -355,7 +328,9 @@ export default function FormFlow({
       throw new FormSubmissionError(
         `Up to ${MAX_FILES_PER_SUBMISSION} files can be attached per submission.`,
         422,
-        { [queue[0].field.name]: `Maximum ${MAX_FILES_PER_SUBMISSION} files exceeded.` }
+        {
+          [queue[0].field.name]: `Maximum ${MAX_FILES_PER_SUBMISSION} files exceeded.`,
+        }
       );
     }
 
@@ -407,7 +382,9 @@ export default function FormFlow({
           fileToken = await turnstileRef.current.getFreshToken();
         } catch (err) {
           throw new FormSubmissionError(
-            err instanceof Error ? err.message : "Failed to obtain Turnstile token for document upload.",
+            err instanceof Error
+              ? err.message
+              : "Failed to obtain Turnstile token for document upload.",
             403
           );
         }
@@ -416,11 +393,7 @@ export default function FormFlow({
 
       const res = await fetchWithTimeout(
         uploadUrl,
-        {
-          method: "POST",
-          headers,
-          body: fd,
-        },
+        { method: "POST", headers, body: fd },
         requestTimeoutMs
       );
 
@@ -474,7 +447,9 @@ export default function FormFlow({
     setErrors(allErrors);
 
     if (Object.keys(allErrors).length > 0) {
-      const reviewHasErrors = reviewFields?.some((f) => Boolean(allErrors[f.name]));
+      const reviewHasErrors = reviewFields?.some((f) =>
+        Boolean(allErrors[f.name])
+      );
       if (!reviewHasErrors || stepIndex !== steps.length) {
         const firstInvalidStep = steps.findIndex((s) =>
           s.fields.some((f) => Boolean(allErrors[f.name]))
@@ -483,10 +458,11 @@ export default function FormFlow({
           setStepIndex(firstInvalidStep);
         }
       }
-      const firstInvalidField = allFields.find((f) => Boolean(allErrors[f.name]));
+      const firstInvalidField = allFields.find((f) =>
+        Boolean(allErrors[f.name])
+      );
       if (firstInvalidField && typeof document !== "undefined") {
-        const el = document.getElementById(`f-${firstInvalidField.name}`);
-        el?.focus();
+        document.getElementById(`f-${firstInvalidField.name}`)?.focus();
       }
       return;
     }
@@ -545,7 +521,9 @@ export default function FormFlow({
           submissionToken = await turnstileRef.current.getFreshToken();
         } catch (err) {
           throw new FormSubmissionError(
-            err instanceof Error ? err.message : "Failed to obtain Turnstile token for submission.",
+            err instanceof Error
+              ? err.message
+              : "Failed to obtain Turnstile token for submission.",
             403
           );
         }
@@ -569,7 +547,11 @@ export default function FormFlow({
         if (response.status === 409) {
           idempotencyKeyRef.current = null;
         }
-        const parsedErr = parseBackendFormError(formType, responseBody, response.status);
+        const parsedErr = parseBackendFormError(
+          formType,
+          responseBody,
+          response.status
+        );
         throw new FormSubmissionError(
           parsedErr.summaryMessage,
           response.status,
@@ -583,8 +565,15 @@ export default function FormFlow({
         | { reference?: string }
         | null;
 
-      if (!parsed || (typeof parsed === "object" && "success" in parsed && parsed.success === false)) {
-        const parsedErr = parseBackendFormError(formType, parsed, response.status);
+      if (
+        !parsed ||
+        (typeof parsed === "object" && "success" in parsed && parsed.success === false)
+      ) {
+        const parsedErr = parseBackendFormError(
+          formType,
+          parsed,
+          response.status
+        );
         throw new FormSubmissionError(
           parsedErr.summaryMessage,
           response.status,
@@ -648,15 +637,27 @@ export default function FormFlow({
     }
   }
 
-  const copyValue = async (key: "ref" | "token", text: string) => {
+  const copyReference = async (text: string) => {
     try {
       await navigator.clipboard?.writeText(text);
-      setCopiedField(key);
-      setTimeout(() => setCopiedField(null), 2000);
+      setCopiedRef(true);
+      setTimeout(() => setCopiedRef(false), 2000);
     } catch {
-      // Clipboard API may be unavailable in restricted contexts; value remains selectable.
+      // Value stays selectable in the confirmation block.
     }
   };
+
+  const isStandalonePage =
+    layoutVariant === "split-screen" || layoutVariant === "centered-card";
+  const resolvedPageTitle = headerTitle ?? sidebarTitle;
+  const resolvedPageDescription = headerDescription ?? sidebarDescription;
+  const showBackToContact =
+    isStandalonePage && formType !== "contact";
+
+  const selectedTimezone =
+    typeof values.timezone === "string" && values.timezone.trim()
+      ? values.timezone
+      : "America/New_York";
 
   if (status === "success" && privacyReceipt) {
     const entries = Object.entries(privacyReceipt.data).filter(
@@ -665,49 +666,44 @@ export default function FormFlow({
     return (
       <div
         role="status"
-        className="border-t-2 border-magenta bg-warm/60"
+        className="rounded-md border border-navy/15 bg-[#FAF8F4]/70 p-6 sm:p-8"
       >
-        <div className="p-4 sm:p-6 lg:p-8">
-          <div className="flex items-start gap-3.5">
-            <CheckCircle2
-              className="mt-0.5 h-6 w-6 shrink-0 text-magenta"
-              aria-hidden="true"
-            />
-            <div className="w-full space-y-4">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-magenta">
-                  Confirmation Recorded
-                </p>
-                <h3 className="mt-1 font-heading text-xl font-bold text-navy">
-                  Privacy request registered
-                </h3>
-              </div>
-              <p className="text-sm leading-relaxed text-navy2">
-                {privacyReceipt.message}
-              </p>
-              {entries.length > 0 && (
-                <dl className="grid gap-3 rounded-sm border border-line bg-white p-4 text-sm sm:grid-cols-2">
-                  {entries.map(([k, v]) => (
-                    <div key={k}>
-                      <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                        {k.replace(/_/g, " ")}
-                      </dt>
-                      <dd className="mt-0.5 break-all font-mono font-semibold text-navy">
-                        {v}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              <p className="text-sm leading-relaxed text-navy2">
-                Once you receive the single-use verification token by email, you can
-                confirm your request on the{" "}
-                <Link href="/privacy/verify" className="font-semibold text-magenta underline">
-                  Privacy Request Verification
-                </Link>{" "}
-                page.
-              </p>
-            </div>
+        <div className="flex items-start gap-3">
+          <CheckCircle2
+            className="mt-0.5 h-5 w-5 shrink-0 text-navy"
+            aria-hidden="true"
+          />
+          <div className="w-full space-y-3">
+            <h3 className="font-heading text-xl font-bold text-navy">
+              Privacy request registered
+            </h3>
+            <p className="text-sm leading-relaxed text-navy2">
+              {privacyReceipt.message}
+            </p>
+            {entries.length > 0 && (
+              <dl className="grid gap-3 border-t border-navy/10 pt-3 text-sm sm:grid-cols-2">
+                {entries.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-xs font-medium text-navy2/70">
+                      {k.replace(/_/g, " ")}
+                    </dt>
+                    <dd className="mt-0.5 break-all font-mono font-semibold text-navy">
+                      {v}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <p className="text-sm leading-relaxed text-navy2">
+              Confirm your verification token on the{" "}
+              <Link
+                href="/privacy/verify"
+                className="font-semibold text-navy underline hover:text-[#D8561A]"
+              >
+                Privacy Request Verification
+              </Link>{" "}
+              page once your email arrives.
+            </p>
           </div>
         </div>
       </div>
@@ -715,64 +711,62 @@ export default function FormFlow({
   }
 
   if (status === "success" && submission) {
-    const successCard = (
-      <div className="rounded-2xl border border-line bg-warm/60 p-6 sm:p-8">
-        <div className="flex items-start gap-3.5">
+    const receipt = (
+      <div
+        role="status"
+        className="rounded-md border border-navy/15 bg-[#FAF8F4]/70 p-6 sm:p-8"
+      >
+        <div className="flex items-start gap-3">
           <CheckCircle2
-            className="mt-0.5 h-6 w-6 shrink-0 text-magenta"
+            className="mt-0.5 h-5 w-5 shrink-0 text-navy"
             aria-hidden="true"
           />
           <div className="w-full space-y-4">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-magenta">
-                Intake Recorded
-              </p>
-              <h3 className="mt-1 font-heading text-xl font-bold text-navy">
-                Thank you. Your submission was received.
-              </h3>
-            </div>
-            <dl className="grid gap-4 rounded-xl border border-gray-200 bg-white p-4 text-sm sm:grid-cols-2 shadow-xs">
+            <h2 className="font-heading text-xl font-bold text-navy sm:text-2xl">
+              Thank you. Your submission was received.
+            </h2>
+            <dl className="grid gap-4 border-t border-navy/10 pt-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <dt className="text-xs font-medium text-navy2/70">
                   Reference Number
                 </dt>
                 <dd className="mt-1 flex flex-wrap items-center gap-2 font-mono font-semibold text-navy">
                   <span>{submission.reference_number}</span>
                   <button
                     type="button"
-                    onClick={() => copyValue("ref", submission.reference_number)}
+                    onClick={() => copyReference(submission.reference_number)}
                     aria-label="Copy reference number"
-                    className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-gray-50 px-2 py-0.5 font-sans text-[11px] font-semibold text-navy hover:bg-gray-100"
+                    className="inline-flex items-center gap-1 rounded border border-navy/20 bg-white px-2 py-0.5 font-sans text-xs font-medium text-navy hover:bg-[#FAF8F4]"
                   >
                     <Copy className="h-3 w-3" aria-hidden="true" />
-                    <span>{copiedField === "ref" ? "Copied" : "Copy"}</span>
+                    <span>{copiedRef ? "Copied" : "Copy"}</span>
                   </button>
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                  Status
-                </dt>
-                <dd className="mt-0.5 font-semibold text-navy">
+                <dt className="text-xs font-medium text-navy2/70">Status</dt>
+                <dd className="mt-1 font-semibold text-navy">
                   {submission.status}
                 </dd>
               </div>
               {typeof submission.documents_attached === "number" && (
                 <div>
-                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                  <dt className="text-xs font-medium text-navy2/70">
                     Documents Attached
                   </dt>
-                  <dd className="mt-0.5 font-semibold text-navy">
+                  <dd className="mt-1 font-semibold text-navy">
                     {submission.documents_attached}
                   </dd>
                 </div>
               )}
             </dl>
             <p className="text-sm leading-relaxed text-navy2">
-              Our review team will assess the information provided and respond
-              using your submitted business contact details. You can track
-              status anytime on the{" "}
-              <Link href="/contact#status" className="font-semibold text-magenta underline">
+              Our team will review your submission and reply to your email address.
+              You can check progress anytime on the{" "}
+              <Link
+                href="/contact#status"
+                className="font-semibold text-navy underline hover:text-[#D8561A]"
+              >
                 Enquiry Status Lookup
               </Link>{" "}
               page.
@@ -782,202 +776,286 @@ export default function FormFlow({
       </div>
     );
 
-    if (layoutVariant === "split-screen") {
-      return (
-        <div className="min-h-screen bg-[#F3F4F8]">
-          <div className="mx-auto flex flex-col lg:flex-row min-h-screen">
-            <aside className="w-full lg:w-[380px] xl:w-[420px] bg-[#060A24] text-white p-6 sm:p-10 lg:p-12 shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-              <div>
-                <Link href="/" className="inline-block focus:outline-none focus:ring-2 focus:ring-magenta/50 rounded-lg">
-                  <Image
-                    src="/logo-white.png"
-                    alt="Coral Swift Technologies"
-                    width={160}
-                    height={42}
-                    className="h-10 w-auto mb-8 transition-transform duration-200 hover:opacity-90"
-                    priority
-                  />
-                </Link>
-                <p className="text-xs font-bold uppercase tracking-widest text-magenta">
-                  {sidebarEyebrow ?? "PARTNER QUALIFICATION"}
-                </p>
-                <h1 className="font-heading text-2xl sm:text-3xl font-bold text-white mt-2 leading-tight">
-                  {sidebarTitle ?? "Become a Coral Swift delivery partner"}
-                </h1>
-                <p className="text-sm text-white/70 mt-2.5 leading-relaxed">
-                  {sidebarDescription ?? "Four short steps. Save and continue anytime."}
-                </p>
-              </div>
-            </aside>
-            <main className="flex-1 p-4 sm:p-8 lg:p-12 flex items-center justify-center">
-              <div role="status" className="w-full max-w-3xl rounded-3xl bg-white shadow-xl lg:shadow-2xl p-6 sm:p-8 lg:p-10 border border-gray-100">
-                {successCard}
-              </div>
-            </main>
-          </div>
-        </div>
-      );
-    }
-
-    if (layoutVariant === "centered-card") {
-      return (
-        <div className="min-h-screen bg-[#F3F4F8]">
-          <header className="bg-gradient-to-r from-[#060A24] via-[#0A1038] to-[#1E0B2E] pt-16 pb-28 sm:pb-36 px-4 text-center text-white">
-            <div className="max-w-3xl mx-auto">
-              <p className="text-xs font-bold tracking-widest uppercase text-magenta">
-                {headerEyebrow ?? "GET IN TOUCH"}
-              </p>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 leading-tight">
-                {headerTitle ?? "One conversation from demand to delivery"}
-              </h1>
-              <p className="text-white/80 text-base sm:text-lg mt-3">
-                {headerDescription ?? "Pick the route that matches your goal."}
-              </p>
-            </div>
-          </header>
-          <div className="px-4 pb-16">
-            <div role="status" className="-mt-16 sm:-mt-24 max-w-4xl mx-auto rounded-3xl bg-white shadow-2xl p-6 sm:p-10 lg:p-12 border border-gray-100 relative z-10">
-              {successCard}
-            </div>
-            {bottomSlot && <div className="mt-10">{bottomSlot}</div>}
-          </div>
-        </div>
-      );
-    }
+    if (!isStandalonePage) return receipt;
 
     return (
-      <div role="status" className="border-t-2 border-magenta bg-warm/60">
-        <div className="p-4 sm:p-6 lg:p-8">{successCard}</div>
+      <div className="min-h-screen bg-white">
+        <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+          {showBackToContact && (
+            <Link
+              href="/contact"
+              className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy2/75 hover:text-navy"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to Contact</span>
+            </Link>
+          )}
+          {receipt}
+          {bottomSlot && <div className="mt-10">{bottomSlot}</div>}
+        </div>
       </div>
     );
   }
 
-  const selectedTimezone =
-    typeof values.timezone === "string" && values.timezone.trim()
-      ? values.timezone
-      : "America/New_York";
+  const formBody = (
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      <input
+        type="text"
+        name="website_hp"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+        onChange={(e) => setFieldValue("_hp", e.target.value)}
+      />
 
-  const renderFormFieldsContent = (isCentered = false) => {
-    const fieldsToRender = isCentered
-      ? currentStep.fields.filter((f) => f.name !== "consent")
-      : currentStep.fields;
+      {/* Minimal Page Header for Standalone Forms */}
+      {isStandalonePage && resolvedPageTitle && (
+        <header className="border-b border-navy/12 pb-6">
+          {showBackToContact && (
+            <Link
+              href="/contact"
+              className="mb-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy2/75 hover:text-navy"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to Contact</span>
+            </Link>
+          )}
+          <h1 className="font-heading text-3xl font-bold tracking-[-0.02em] text-navy sm:text-4xl">
+            {resolvedPageTitle}
+          </h1>
+          {resolvedPageDescription && (
+            <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-navy2/80">
+              {resolvedPageDescription}
+            </p>
+          )}
+        </header>
+      )}
 
-    return (
-      <div>
-        <input
-          type="text"
-          name="website_hp"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className="hidden"
-          onChange={(e) => setFieldValue("_hp", e.target.value)}
-        />
-
-        {noticeBanner && (
-          <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-orange/30 bg-warm px-4 py-3 text-xs text-navy2">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-coralInk" aria-hidden="true" />
-            <span>{noticeBanner}</span>
-          </div>
-        )}
-
-        {isReviewStep ? (
-          <div key="review-step" className="space-y-5">
-            <div className="rounded-xl border border-gray-200 bg-gray-50/70 px-4 py-3 text-xs leading-relaxed text-navy2">
-              Inspect your specifications below before submitting. Use{" "}
-              <strong className="font-semibold text-navy">Edit</strong> on any
-              section to revise inputs without losing progress elsewhere.
-            </div>
-            {steps.map((step, sIdx) => (
-              <div
-                key={step.title}
-                className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs"
-              >
-                <div className="flex items-center justify-between border-b border-gray-100 bg-gray-50/80 px-4 py-2.5">
-                  <h3 className="font-heading text-sm font-bold text-navy">
-                    <span className="mr-2 text-xs tabular-nums text-magenta">
-                      {String(sIdx + 1).padStart(2, "0")}
-                    </span>
-                    {step.title}
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => goToStep(sIdx)}
-                    className="rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-xs font-semibold text-navy hover:bg-gray-50 transition-colors shadow-xs"
-                  >
-                    Edit
-                  </button>
-                </div>
-                <dl className="divide-y divide-gray-100">
-                  {step.fields.map((field) => {
-                    const display = formatReviewValue(field, values[field.name]);
-                    const isUnset =
-                      display === "Not provided" || display === "None selected";
-                    return (
-                      <div
-                        key={field.name}
-                        className="grid gap-1 px-4 py-3 sm:grid-cols-12 sm:gap-4"
-                      >
-                        <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted sm:col-span-4">
-                          {field.reviewLabel ?? field.label}
-                        </dt>
-                        <dd
-                          className={`break-words text-sm sm:col-span-8 ${
-                            isUnset ? "italic text-muted" : "font-medium text-navy"
-                          }`}
-                        >
-                          {display}
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-              </div>
-            ))}
-
-            {reviewFields && reviewFields.length > 0 && (
-              <div className="mt-5 space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-xs">
-                {reviewFieldsHeader && (
-                  <h3 className="font-heading text-sm font-bold text-navy">
-                    {reviewFieldsHeader}
-                  </h3>
-                )}
-                <div className="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2">
-                  {reviewFields.map((field) => {
-                    const fullWidth = isFullWidthField(field);
-                    return (
-                      <div
-                        key={field.name}
-                        className={fullWidth ? "md:col-span-2" : "md:col-span-1"}
-                      >
-                        <FieldControl
-                          field={field}
-                          value={values[field.name]}
-                          error={errors[field.name]}
-                          uploadedDocs={uploadedDocs}
-                          selectedTimezone={selectedTimezone}
-                          onChange={setFieldValue}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div
-            key={`step-${stepIndex}`}
-            className={
-              isCentered
-                ? "grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-3"
-                : "grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2"
-            }
-          >
-            {fieldsToRender.map((field, index) => {
-              if (isCentered && field.name === "enquiryType" && categories) {
+      {/* Simple Route Selector for /contact */}
+      {categories && categories.length > 0 && (
+        <div className="border-b border-navy/10 pb-6">
+          <p className="mb-3 text-sm font-medium text-navy2/80">
+            Select how we can help
+          </p>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            {categories.map((cat) => {
+              if (cat.href) {
                 return (
-                  <div key={field.name} className="sr-only">
+                  <Link
+                    key={cat.id}
+                    href={cat.href}
+                    className="group flex items-center justify-between gap-2 rounded-md border border-navy/15 bg-white px-3.5 py-2.5 text-left transition-colors hover:border-navy hover:bg-[#FAF8F4]"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-navy group-hover:text-[#D8561A]">
+                        {cat.label}
+                      </p>
+                      <p className="text-xs text-navy2/70">{cat.subtitle}</p>
+                    </div>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-navy2/50 group-hover:text-[#D8561A]"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                );
+              }
+
+              const categoryValue = cat.value ?? "general_information";
+              const isSelected =
+                (values.enquiryType ?? activeCategory) === categoryValue ||
+                activeCategory === categoryValue;
+
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectCategory(categoryValue)}
+                  className={`flex flex-col justify-center rounded-md border px-3.5 py-2.5 text-left transition-colors ${
+                    isSelected
+                      ? "border-navy bg-navy text-white"
+                      : "border-navy/15 bg-white text-navy hover:border-navy hover:bg-[#FAF8F4]"
+                  }`}
+                >
+                  <p
+                    className={`text-sm font-semibold ${
+                      isSelected ? "text-white" : "text-navy"
+                    }`}
+                  >
+                    {cat.label}
+                  </p>
+                  <p
+                    className={`text-xs ${
+                      isSelected ? "text-white/80" : "text-navy2/70"
+                    }`}
+                  >
+                    {cat.subtitle}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Multi-step Light Progress Header */}
+      {isMultiStep && (
+        <div
+          aria-label="Application progress"
+          className="border-b border-navy/10 pb-5"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#D8561A]">
+                Step {Math.min(stepIndex + 1, totalSteps)} of {totalSteps}
+              </p>
+              <h2 className="mt-1 font-heading text-xl font-bold text-navy">
+                {isReviewStep
+                  ? reviewTitle ?? "Review & submit"
+                  : currentStep.title}
+              </h2>
+            </div>
+            <span className="text-xs font-medium tabular-nums text-navy2/75">
+              {progressPct}% complete
+            </span>
+          </div>
+
+          <div
+            className="mt-3 h-1 w-full overflow-hidden rounded-full bg-navy/10"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progressPct}
+            aria-label={`Form progress: ${progressPct}% complete`}
+          >
+            <div
+              className="h-full bg-orange transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+
+          <ol className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs">
+            {[
+              ...steps.map((s) => s.title),
+              reviewTitle ? reviewTitle.split("&")[0].trim() : "Review",
+            ].map((label, idx) => {
+              const completed = idx < stepIndex;
+              const active = idx === stepIndex;
+              const clickable = idx < stepIndex;
+              return (
+                <li key={label}>
+                  {clickable ? (
+                    <button
+                      type="button"
+                      onClick={() => goToStep(idx)}
+                      className="inline-flex items-center gap-1 font-medium text-navy hover:text-[#D8561A]"
+                    >
+                      <Check className="h-3 w-3 text-[#D8561A]" aria-hidden="true" />
+                      <span>{label}</span>
+                    </button>
+                  ) : (
+                    <span
+                      aria-current={active ? "step" : undefined}
+                      className={
+                        active
+                          ? "font-semibold text-navy underline decoration-orange decoration-2 underline-offset-4"
+                          : completed
+                            ? "font-medium text-navy"
+                            : "text-navy2/55"
+                      }
+                    >
+                      {label}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
+
+      {!isStandalonePage && resolvedPageTitle && !isMultiStep && (
+        <div className="border-b border-navy/10 pb-4">
+          <h2 className="font-heading text-xl font-bold text-navy">
+            {resolvedPageTitle}
+          </h2>
+          {resolvedPageDescription && (
+            <p className="mt-1 text-sm text-navy2/80">
+              {resolvedPageDescription}
+            </p>
+          )}
+        </div>
+      )}
+
+      {noticeBanner && (
+        <p className="border-l-2 border-orange bg-[#FAF8F4] px-3.5 py-2 text-xs text-navy2">
+          {noticeBanner}
+        </p>
+      )}
+
+      {/* Main Step or Review Fields */}
+      {isReviewStep ? (
+        <div key="review-step" className="space-y-5">
+          {steps.map((step, sIdx) => (
+            <div
+              key={step.title}
+              className="border-b border-navy/10 pb-5 last:border-b-0"
+            >
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h3 className="font-heading text-sm font-bold text-navy">
+                  {step.title}
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => goToStep(sIdx)}
+                  className="text-xs font-semibold text-navy underline hover:text-[#D8561A]"
+                >
+                  Edit
+                </button>
+              </div>
+              <dl className="divide-y divide-navy/5 text-sm">
+                {step.fields.map((field) => {
+                  const display = formatReviewValue(field, values[field.name]);
+                  const isUnset =
+                    display === "Not provided" || display === "None selected";
+                  return (
+                    <div
+                      key={field.name}
+                      className="grid gap-1 py-2 sm:grid-cols-12 sm:gap-4"
+                    >
+                      <dt className="text-xs font-medium text-navy2/70 sm:col-span-4">
+                        {field.reviewLabel ?? field.label}
+                      </dt>
+                      <dd
+                        className={`break-words sm:col-span-8 ${
+                          isUnset ? "italic text-navy2/55" : "text-navy"
+                        }`}
+                      >
+                        {display}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </div>
+          ))}
+
+          {reviewFields && reviewFields.length > 0 && (
+            <div className="space-y-4 border-t border-navy/12 pt-5">
+              {reviewFieldsHeader && (
+                <h3 className="font-heading text-sm font-bold text-navy">
+                  {reviewFieldsHeader}
+                </h3>
+              )}
+              <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+                {reviewFields.map((field) => (
+                  <div
+                    key={field.name}
+                    className={
+                      isFullWidthField(field) ? "sm:col-span-2" : "sm:col-span-1"
+                    }
+                  >
                     <FieldControl
                       field={field}
                       value={values[field.name]}
@@ -987,836 +1065,214 @@ export default function FormFlow({
                       onChange={setFieldValue}
                     />
                   </div>
-                );
-              }
-
-              const prevSection =
-                index > 0 ? fieldsToRender[index - 1]?.section : undefined;
-              const showSectionHeader =
-                Boolean(field.section) && field.section !== prevSection;
-              const fullWidth = isFullWidthField(field);
-              const SectionHeading = isMultiStep || headerTitle ? "h3" : "h2";
-
-              const isCollapsed =
-                Boolean(field.collapsibleLabel) &&
-                !expandedOptional[field.name] &&
-                !hasFieldData(field, values[field.name]) &&
-                !errors[field.name];
-
-              const colSpanClass = isCentered
-                ? fullWidth
-                  ? "md:col-span-3"
-                  : "md:col-span-1"
-                : fullWidth
-                ? "md:col-span-2"
-                : "md:col-span-1";
-
-              return (
-                <Fragment key={field.name}>
-                  {showSectionHeader && (
-                    <div
-                      className={`${isCentered ? "md:col-span-3" : "md:col-span-2"} ${
-                        index > 0
-                          ? "mt-3 border-t border-gray-100 pt-6"
-                          : "border-b border-gray-100 pb-3"
-                      }`}
-                    >
-                      <SectionHeading className="font-heading text-[15px] font-bold text-navy">
-                        {field.section}
-                      </SectionHeading>
-                      {field.sectionDescription && (
-                        <p className="mt-1 text-xs leading-relaxed text-muted">
-                          {field.sectionDescription}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {isCollapsed ? (
-                    <div className={isCentered ? "md:col-span-3" : "md:col-span-2"}>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setExpandedOptional((prev) => ({
-                            ...prev,
-                            [field.name]: true,
-                          }))
-                        }
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-gray-300 bg-gray-50/60 px-3.5 py-2 text-xs font-semibold text-navy hover:border-magenta hover:bg-gray-100 transition-colors"
-                      >
-                        <Plus className="h-3.5 w-3.5 text-magenta" aria-hidden="true" />
-                        <span>{field.collapsibleLabel}</span>
-                      </button>
-                    </div>
-                  ) : (
-                    <div className={colSpanClass}>
-                      <FieldControl
-                        field={field}
-                        value={values[field.name]}
-                        error={errors[field.name]}
-                        uploadedDocs={uploadedDocs}
-                        selectedTimezone={selectedTimezone}
-                        onChange={setFieldValue}
-                      />
-                    </div>
-                  )}
-                </Fragment>
-              );
-            })}
-          </div>
-        )}
-
-        {!isMultiStep && !headerTitle && !isCentered && (
-          <p className="mt-5 text-[11px] font-medium text-muted">
-            Fields marked <span className="font-semibold text-magenta">*</span> are required.
-          </p>
-        )}
-
-        {Object.keys(errors).length > 0 && (
-          <div
-            role="alert"
-            className="mt-6 flex items-start gap-2.5 rounded-xl border border-magenta/30 bg-magenta/5 px-4 py-3.5 text-sm font-medium text-magenta"
-          >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Fix the highlighted fields to continue.</span>
-          </div>
-        )}
-
-        {(!isMultiStep || isReviewStep) && (
-          <div className="mt-6">
-            <TurnstileWidget
-              ref={turnstileRef}
-              action={formType.replace(/-/g, "_")}
-            />
-          </div>
-        )}
-
-        {status === "error" && (
-          <div
-            role="alert"
-            className="mt-6 flex items-start gap-2.5 rounded-xl border border-magenta/30 bg-magenta/5 px-4 py-4 text-sm text-navy"
-          >
-            <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0 text-magenta"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-semibold text-magenta">Submission failed.</p>
-              <p className="mt-1 text-navy2">
-                {errorMessage ||
-                  "Your answers are still preserved above. Check your connection and try again."}
-              </p>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
-
-        {status === "blocked" && (
-          <div
-            role="alert"
-            className="mt-6 flex items-start gap-3 rounded-xl border border-orange/30 bg-warm px-4 py-4 text-sm text-navy"
-          >
-            <Info
-              className="mt-0.5 h-4 w-4 shrink-0 text-coralInk"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-semibold text-navy">
-                Live submission blocked pending anti-bot verification setup.
-              </p>
-              <p className="mt-1 leading-relaxed text-navy2">
-                Your inputs have been validated and preserved above. Live form
-                transmission requires environment anti-bot verification and CORS
-                origin approval to be active before submitting to the server;
-                nothing was transmitted.{" "}
-                <Link href="/contact#status" className="font-semibold text-magenta underline">
-                  Check existing reference status
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  };
-
-  /* -------------------------------------------------------------
-   * RENDER: Split-screen multi-step layout (Reference 1)
-   * ----------------------------------------------------------- */
-  if (layoutVariant === "split-screen") {
-    return (
-      <div className="min-h-screen bg-[#F3F4F8]">
-        <div className="mx-auto flex flex-col lg:flex-row min-h-screen">
-          {/* Left Sidebar */}
-          <aside className="w-full lg:w-[380px] xl:w-[420px] bg-[#060A24] text-white p-6 sm:p-10 lg:p-12 shrink-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
-            <div>
-              <Link href="/" className="inline-block focus:outline-none focus:ring-2 focus:ring-magenta/50 rounded-lg">
-                <Image
-                  src="/logo-white.png"
-                  alt="Coral Swift Technologies"
-                  width={160}
-                  height={42}
-                  className="h-10 w-auto mb-8 transition-transform duration-200 hover:opacity-90"
-                  priority
-                />
-              </Link>
-              <p className="text-xs font-bold uppercase tracking-widest text-magenta">
-                {sidebarEyebrow ?? "PARTNER QUALIFICATION"}
-              </p>
-              <h1 className="font-heading text-2xl sm:text-3xl font-bold text-white mt-2 leading-tight">
-                {sidebarTitle ?? "Become a Coral Swift delivery partner"}
-              </h1>
-              <p className="text-sm text-white/70 mt-2.5 leading-relaxed">
-                {sidebarDescription ?? "Four short steps. Save and continue anytime."}
-              </p>
-
-              {/* Progress Bar */}
-              <div className="mt-6">
-                <div className="flex items-center justify-between text-xs text-white/60 mb-2">
-                  <span>Progress</span>
-                  <span className="font-semibold text-white/90">{progressPct}% complete</span>
-                </div>
-                <div
-                  className="h-1.5 w-full overflow-hidden rounded-full bg-white/15"
-                  role="progressbar"
-                  aria-valuenow={progressPct}
-                  aria-label={`Progress: ${progressPct}% complete`}
-                >
-                  <div
-                    className="h-full bg-magenta transition-all duration-300"
-                    style={{ width: `${progressPct}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Vertical Step Stages */}
-              <nav aria-label="Application stages" className="mt-8 space-y-5">
-                {displayStages.map((stage, idx) => {
-                  const isActive = idx === stepIndex;
-                  const isCompleted = idx < stepIndex;
-                  const isClickable = idx < stepIndex;
-                  return (
-                    <div key={stage.title} className="flex items-start gap-3.5 group">
-                      <button
-                        type="button"
-                        disabled={!isClickable}
-                        onClick={() => isClickable && goToStep(idx)}
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all ${
-                          isActive
-                            ? "bg-magenta text-white shadow-md ring-4 ring-magenta/25"
-                            : isCompleted
-                            ? "bg-white/15 text-white hover:bg-white/25 cursor-pointer"
-                            : "border border-white/20 text-white/40 cursor-default"
-                        }`}
-                      >
-                        {isCompleted ? <Check className="h-4 w-4" aria-hidden="true" /> : idx + 1}
-                      </button>
-                      <div className="min-w-0 flex-1 pt-0.5">
-                        <p className={`text-sm font-semibold leading-snug transition-colors ${
-                          isActive ? "text-white" : isCompleted ? "text-white/90 group-hover:text-white" : "text-white/45"
-                        }`}>
-                          {stage.title}
-                        </p>
-                        {stage.subtitle && (
-                          <p className={`text-xs mt-0.5 leading-normal ${
-                            isActive ? "text-white/70" : "text-white/40"
-                          }`}>
-                            {stage.subtitle}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </nav>
-            </div>
-
-            {/* Bottom Checklist */}
-            {sidebarChecklist && sidebarChecklist.length > 0 && (
-              <div className="mt-12 pt-6 border-t border-white/10">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-white/50">
-                  Keep these ready
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {sidebarChecklist.map((item) => (
-                    <span
-                      key={item}
-                      className="inline-flex items-center rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-white/80"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </aside>
-
-          {/* Right Form Area */}
-          <main className="flex-1 p-4 sm:p-8 lg:p-12 flex items-center justify-center">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="w-full max-w-3xl rounded-3xl bg-white shadow-xl lg:shadow-2xl p-6 sm:p-8 lg:p-10 border border-gray-100"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-gray-100 pb-5 mb-6">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-magenta">
-                    Step {Math.min(stepIndex + 1, totalSteps)} of {totalSteps}
-                  </p>
-                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy mt-1">
-                    {isReviewStep ? (reviewTitle ?? "Review & Submit") : currentStep.title}
-                  </h2>
-                </div>
-              </div>
-
-              {renderFormFieldsContent(false)}
-
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 pt-6">
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleSaveAndExit}
-                    className="rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors shadow-xs"
-                  >
-                    Save & exit
-                  </button>
-                  {stepIndex > 0 && (
-                    <button
-                      type="button"
-                      disabled={status === "submitting"}
-                      onClick={() => goToStep(stepIndex - 1)}
-                      className="rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors shadow-xs disabled:opacity-50"
-                    >
-                      Previous
-                    </button>
-                  )}
-                </div>
-                <div>
-                  {isMultiStep && !isReviewStep ? (
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2 rounded-xl bg-magenta hover:bg-[#C01F44] px-7 py-3 text-sm font-semibold text-white shadow-md transition-colors"
-                    >
-                      {isLastFormStep ? (
-                        <span>{reviewButtonLabel}</span>
-                      ) : (
-                        <>
-                          <span>Continue</span>
-                          <span className="sr-only"> Next step</span>
-                        </>
-                      )}
-                    </button>
-                  ) : (
-                    <button
-                      type="submit"
-                      disabled={status === "submitting"}
-                      className="inline-flex items-center gap-2 rounded-xl bg-magenta hover:bg-[#C01F44] px-7 py-3 text-sm font-semibold text-white shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-65"
-                    >
-                      {status === "submitting" && <Clock className="h-4 w-4" aria-hidden="true" />}
-                      <span>{status === "submitting" ? "Sending…" : resolvedSubmitLabel}</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-            </form>
-          </main>
+          )}
         </div>
-      </div>
-    );
-  }
+      ) : (
+        <div
+          key={`step-${stepIndex}`}
+          className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2"
+        >
+          {currentStep.fields.map((field, index) => {
+            const prevSection =
+              index > 0 ? currentStep.fields[index - 1]?.section : undefined;
+            const showSectionHeader =
+              Boolean(field.section) && field.section !== prevSection;
+            const fullWidth = isFullWidthField(field);
+            const SectionHeading = isMultiStep || resolvedPageTitle ? "h3" : "h2";
 
-  /* -------------------------------------------------------------
-   * RENDER: Centered form card layout (Reference 2)
-   * ----------------------------------------------------------- */
-  if (layoutVariant === "centered-card") {
-    const consentField = currentStep.fields.find((f) => f.name === "consent");
+            const isCollapsed =
+              Boolean(field.collapsibleLabel) &&
+              !expandedOptional[field.name] &&
+              !hasFieldData(field, values[field.name]) &&
+              !errors[field.name];
 
-    return (
-      <div className="min-h-screen bg-[#F3F4F8]">
-        {/* Dark Navy Header with subtle gradient */}
-        <header className="bg-gradient-to-r from-[#060A24] via-[#0A1038] to-[#1E0B2E] pt-16 pb-28 sm:pb-36 px-4 text-center text-white">
-          <div className="max-w-3xl mx-auto">
-            <p className="text-xs font-bold tracking-widest uppercase text-magenta">
-              {headerEyebrow ?? "GET IN TOUCH"}
-            </p>
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 leading-tight">
-              {headerTitle ?? "One conversation from demand to delivery"}
-            </h1>
-            <p className="text-white/80 text-base sm:text-lg mt-3">
-              {headerDescription ?? "Pick the route that matches your goal."}
-            </p>
-          </div>
-        </header>
-
-        {/* Form Card Area */}
-        <div className="px-4 pb-16">
-          <div className="-mt-16 sm:-mt-24 max-w-4xl mx-auto">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="rounded-3xl bg-white shadow-2xl p-6 sm:p-10 lg:p-12 border border-gray-100 relative z-10"
-            >
-              {/* Route & Category Selection */}
-              {categories && categories.length > 0 && (
-                <div className="mb-8">
+            return (
+              <Fragment key={field.name}>
+                {showSectionHeader && (
                   <div
-                    className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${
-                      categories.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
+                    className={`sm:col-span-2 ${
+                      index > 0 ? "mt-2 border-t border-navy/10 pt-5" : ""
                     }`}
                   >
-                    {categories.map((cat) => {
-                      if (cat.href) {
-                        return (
-                          <Link
-                            key={cat.id}
-                            href={cat.href}
-                            className="group flex flex-col justify-between p-4 rounded-2xl text-left border-2 border-gray-200 bg-white hover:border-navy hover:bg-gray-50/70 transition-all"
-                          >
-                            <div className="flex items-start justify-between gap-2">
-                              <p className="font-heading text-sm font-bold text-navy group-hover:text-magenta transition-colors">
-                                {cat.label}
-                              </p>
-                              <ArrowUpRight
-                                className="h-4 w-4 shrink-0 text-gray-400 group-hover:text-magenta transition-colors"
-                                aria-hidden="true"
-                              />
-                            </div>
-                            <p className="text-xs text-gray-500 mt-1">
-                              {cat.subtitle}
-                            </p>
-                          </Link>
-                        );
-                      }
-
-                      const categoryValue = cat.value ?? "general_information";
-                      const isSelected =
-                        (values.enquiryType ?? activeCategory) === categoryValue ||
-                        activeCategory === categoryValue;
-                      return (
-                        <button
-                          key={cat.id}
-                          type="button"
-                          aria-pressed={isSelected}
-                          onClick={() => handleSelectCategory(categoryValue)}
-                          className={`flex flex-col justify-between p-4 rounded-2xl text-left border-2 transition-all ${
-                            isSelected
-                              ? "border-magenta bg-magenta/[0.04] shadow-xs"
-                              : "border-gray-200 bg-white hover:border-gray-300"
-                          }`}
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <p
-                              className={`font-heading text-sm font-bold ${
-                                isSelected ? "text-magenta" : "text-navy"
-                              }`}
-                            >
-                              {cat.label}
-                            </p>
-                            {isSelected && (
-                              <span className="inline-flex shrink-0 rounded-full bg-magenta/10 px-2 py-0.5 text-[10px] font-semibold text-magenta">
-                                Active
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-xs text-gray-500 mt-1">
-                            {cat.subtitle}
-                          </p>
-                        </button>
-                      );
-                    })}
+                    <SectionHeading className="font-heading text-sm font-bold text-navy">
+                      {field.section}
+                    </SectionHeading>
                   </div>
-                </div>
-              )}
+                )}
 
-              {renderFormFieldsContent(true)}
-
-              {/* Centered card footer: Consent on left, Send enquiry on right */}
-              <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-gray-100 pt-6">
-                <div className="flex-1 max-w-xl">
-                  {consentField && (
+                {isCollapsed ? (
+                  <div className="sm:col-span-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedOptional((prev) => ({
+                          ...prev,
+                          [field.name]: true,
+                        }))
+                      }
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy underline hover:text-[#D8561A]"
+                    >
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{field.collapsibleLabel}</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className={fullWidth ? "sm:col-span-2" : "sm:col-span-1"}>
                     <FieldControl
-                      field={consentField}
-                      value={values[consentField.name]}
-                      error={errors[consentField.name]}
+                      field={field}
+                      value={values[field.name]}
+                      error={errors[field.name]}
                       uploadedDocs={uploadedDocs}
                       selectedTimezone={selectedTimezone}
                       onChange={setFieldValue}
                     />
-                  )}
-                </div>
-                <div className="shrink-0">
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="inline-flex h-12 items-center gap-2 rounded-xl bg-magenta hover:bg-[#C01F44] px-8 text-sm font-semibold text-white shadow-md transition-colors disabled:cursor-not-allowed disabled:opacity-65"
-                  >
-                    {status === "submitting" && <Clock className="h-4 w-4" aria-hidden="true" />}
-                    <span>{status === "submitting" ? "Sending…" : resolvedSubmitLabel}</span>
-                  </button>
-                </div>
-              </div>
-            </form>
-
-            {bottomSlot && <div className="mt-8">{bottomSlot}</div>}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  /* -------------------------------------------------------------
-   * RENDER: Standard layout (default for backward compatibility)
-   * ----------------------------------------------------------- */
-  return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="border border-line bg-white shadow-card"
-    >
-
-      {variant === "executive" ? (
-        isMultiStep ? (
-          <div
-            aria-label="Confidential application progress"
-            className="border-b border-navy/20 bg-navy px-6 py-5 sm:px-8 text-white"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-orange">
-                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  {headerEyebrow ?? "Restricted Executive Track"} · Step{" "}
-                  {Math.min(stepIndex + 1, totalSteps)} of {totalSteps}
-                </span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/90">
-                <ShieldCheck className="h-3.5 w-3.5 text-orange" aria-hidden="true" />
-                Pre-NDA Stage Only
-              </span>
-            </div>
-            <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-heading text-lg sm:text-xl font-bold !text-white">
-                {isReviewStep
-                  ? reviewTitle ?? "Supporting Information & Review"
-                  : currentStep.title}
-              </h2>
-              <span className="rounded-sm border border-white/20 bg-white/10 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-white">
-                {progressPct}% complete
-              </span>
-            </div>
-            {isReviewStep ? (
-              <p className="mt-1 text-xs leading-relaxed text-white/75">
-                {reviewDescription ??
-                  "Corporate leadership details and strategic context summary prior to mutual NDA execution."}
-              </p>
-            ) : (
-              currentStep.description && (
-                <p className="mt-1 text-xs leading-relaxed text-white/75">
-                  {currentStep.description}
-                </p>
-              )
-            )}
-
-            <div
-              className="mt-3.5 h-1.5 w-full overflow-hidden rounded-[2px] bg-white/15"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progressPct}
-              aria-label={`Form progress: ${progressPct}% complete`}
-            >
-              <div
-                className="h-full bg-orange transition-all duration-300"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-
-            <ol className={`mt-4 grid gap-x-4 ${getStepGridColumns(totalSteps)}`}>
-              {[
-                ...steps.map((s) => s.title),
-                reviewTitle ? reviewTitle.split("&")[0].trim() : "Review",
-              ].map((label, idx) => {
-                const completed = idx < stepIndex;
-                const active = idx === stepIndex;
-                const clickable = idx < stepIndex;
-                const stepNumber = String(idx + 1).padStart(2, "0");
-                return (
-                  <li
-                    key={label}
-                    className={`border-t ${
-                      active ? "border-orange" : "border-white/20"
-                    }`}
-                  >
-                    {clickable ? (
-                      <button
-                        type="button"
-                        onClick={() => goToStep(idx)}
-                        className="flex w-full items-baseline gap-1.5 py-1.5 text-left text-white/80 hover:text-white"
-                      >
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold tabular-nums text-orange">
-                          <Check className="h-3 w-3" aria-hidden="true" />
-                          {stepNumber}
-                        </span>
-                        <span className="truncate text-[11px] font-semibold leading-snug text-white">
-                          {label}
-                        </span>
-                      </button>
-                    ) : (
-                      <div
-                        aria-current={active ? "step" : undefined}
-                        className={`flex items-baseline gap-1.5 py-1.5 ${
-                          active
-                            ? "text-white"
-                            : completed
-                            ? "text-white/80"
-                            : "text-white/50"
-                        }`}
-                      >
-                        <span
-                          className={`text-[11px] font-semibold tabular-nums ${
-                            active ? "text-orange" : ""
-                          }`}
-                        >
-                          {stepNumber}
-                        </span>
-                        <span className="truncate text-[11px] font-semibold leading-snug">
-                          {label}
-                        </span>
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        ) : (
-          <div className="border-b border-navy/20 bg-navy px-6 py-6 text-white sm:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-orange">
-                <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{headerEyebrow ?? "Restricted Executive Track"}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/90">
-                <ShieldCheck className="h-3.5 w-3.5 text-orange" aria-hidden="true" />
-                Pre-NDA Stage Only
-              </span>
-            </div>
-            <h2 className="mt-2 font-heading text-xl font-bold !text-white">
-              {headerTitle ?? "Confidential Strategic, Integration & M&A Intake"}
-            </h2>
-            {headerDescription && (
-              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-white/80">
-                {headerDescription}
-              </p>
-            )}
-            <dl className="mt-4 grid gap-3 border-t border-white/15 pt-4 text-[11px] sm:grid-cols-3">
-              <div>
-                <dt className="font-semibold uppercase tracking-wider text-white/60">
-                  Routing Queue
-                </dt>
-                <dd className="mt-0.5 font-medium text-white">
-                  Segregated Executive Review
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold uppercase tracking-wider text-white/60">
-                  Narrative Handling
-                </dt>
-                <dd className="mt-0.5 font-medium text-white">
-                  Excluded from email / standard logs
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold uppercase tracking-wider text-white/60">
-                  Diligence Gate
-                </dt>
-                <dd className="mt-0.5 font-medium text-white">
-                  Subject to Mutual NDA Execution
-                </dd>
-              </div>
-            </dl>
-          </div>
-        )
-      ) : isMultiStep ? (
-        <div
-          aria-label="Application progress"
-          className="border-b border-line bg-soft/75 px-6 py-5 sm:px-8"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-magenta">
-                {headerEyebrow ? `${headerEyebrow} · ` : ""}Step{" "}
-                {Math.min(stepIndex + 1, totalSteps)} of {totalSteps}
-              </p>
-              <h2 className="mt-1 font-heading text-xl font-bold text-navy">
-                {isReviewStep ? reviewTitle ?? "Review & Submit" : currentStep.title}
-              </h2>
-              {isReviewStep ? (
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">
-                  {reviewDescription ??
-                    "Verify all entered details, confirm your declaration, and submit when ready."}
-                </p>
-              ) : (
-                currentStep.description && (
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted">
-                    {currentStep.description}
-                  </p>
-                )
-              )}
-            </div>
-            <div className="flex flex-col items-start gap-1 sm:items-end">
-              <span className="rounded-sm border border-line bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-navy">
-                {progressPct}% complete
-              </span>
-              <span className="text-xs text-muted">
-                Fields marked <span className="font-semibold text-magenta">*</span> required
-              </span>
-            </div>
-          </div>
-
-          <div
-            className="mt-4 h-1.5 w-full overflow-hidden rounded-[2px] bg-line"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={progressPct}
-            aria-label={`Form progress: ${progressPct}% complete`}
-          >
-            <div
-              className="h-full bg-magenta"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-
-          <ol className={`mt-5 grid gap-x-5 ${getStepGridColumns(totalSteps)}`}>
-            {[
-              ...steps.map((s) => s.title),
-              reviewTitle ? reviewTitle.split(" ")[0] : "Review",
-            ].map((label, idx) => {
-              const completed = idx < stepIndex;
-              const active = idx === stepIndex;
-              const clickable = idx < stepIndex;
-              const stepNumber = String(idx + 1).padStart(2, "0");
-              return (
-                <li
-                  key={label}
-                  className={`border-t ${active ? "border-magenta" : "border-navy/15"}`}
-                >
-                  {clickable ? (
-                    <button
-                      type="button"
-                      onClick={() => goToStep(idx)}
-                      className="flex w-full items-baseline gap-2 py-2 text-left"
-                    >
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-magenta">
-                        <Check className="h-3 w-3" aria-hidden="true" />
-                        {stepNumber}
-                      </span>
-                      <span className="text-xs font-semibold leading-snug text-navy">
-                        {label}
-                      </span>
-                    </button>
-                  ) : (
-                    <div
-                      aria-current={active ? "step" : undefined}
-                      className={`flex items-baseline gap-2 py-2 ${
-                        active ? "text-navy" : completed ? "text-navy/80" : "text-muted"
-                      }`}
-                    >
-                      <span
-                        className={`text-xs font-semibold tabular-nums ${
-                          active ? "text-magenta" : ""
-                        }`}
-                      >
-                        {stepNumber}
-                      </span>
-                      <span className="text-xs font-semibold leading-snug">
-                        {label}
-                      </span>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      ) : (
-        headerTitle && (
-          <div className="border-b border-line bg-soft/75 px-6 py-5 sm:px-8">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                {headerEyebrow && (
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-magenta">
-                    {headerEyebrow}
-                  </p>
+                  </div>
                 )}
-                <h2 className="mt-1 font-heading text-xl font-bold text-navy">
-                  {headerTitle}
-                </h2>
-                {headerDescription && (
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted">
-                    {headerDescription}
-                  </p>
-                )}
-              </div>
-              <span className="rounded-sm border border-line bg-white px-2.5 py-1 text-xs font-medium text-muted">
-                <span className="font-semibold text-magenta">*</span> Required · Draft preserved
-              </span>
-            </div>
-          </div>
-        )
+              </Fragment>
+            );
+          })}
+        </div>
       )}
 
-      <div className="p-4 sm:p-6 lg:p-8">
-        {renderFormFieldsContent(false)}
+      {!isReviewStep && (
+        <p className="text-xs text-navy2/70">
+          Fields marked <span className="font-semibold text-[#D8561A]">*</span>{" "}
+          are required.
+        </p>
+      )}
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-          <div className="flex items-center gap-3">
-            {stepIndex > 0 && (
-              <button
-                type="button"
-                disabled={status === "submitting"}
-                onClick={() => goToStep(stepIndex - 1)}
-                className="inline-flex h-11 items-center rounded-sm border border-navy/25 bg-white px-5 text-sm font-semibold text-navy hover:border-navy hover:bg-soft disabled:opacity-50"
-              >
-                Previous
-              </button>
-            )}
-            {status === "submitting" && submittingPhase && (
-              <span role="status" className="text-xs font-medium text-navy2">
-                {submittingPhase}
+      {Object.keys(errors).length > 0 && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-md border border-[#C42466]/35 bg-[#C42466]/5 px-4 py-3 text-sm text-[#A51D55]"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Fix the highlighted fields to continue.</span>
+        </div>
+      )}
+
+      {(!isMultiStep || isReviewStep) && (
+        <TurnstileWidget
+          ref={turnstileRef}
+          action={formType.replace(/-/g, "_")}
+        />
+      )}
+
+      {status === "error" && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-md border border-[#C42466]/35 bg-[#C42466]/5 px-4 py-3.5 text-sm text-navy"
+        >
+          <AlertCircle
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#C42466]"
+            aria-hidden="true"
+          />
+          <div>
+            <p className="font-semibold text-[#A51D55]">Submission failed.</p>
+            <p className="mt-0.5 text-navy2">
+              {errorMessage ||
+                "Your answers remain preserved above. Check your connection and try again."}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {status === "blocked" && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-md border border-orange/40 bg-[#FFF7F0] px-4 py-3.5 text-sm text-navy"
+        >
+          <div>
+            <p className="font-semibold text-navy">
+              Live submission blocked pending anti-bot verification setup.
+            </p>
+            <p className="mt-1 text-navy2">
+              Your inputs are validated and preserved above. Live transmission
+              requires anti-bot verification and CORS origin approval to be
+              active.{" "}
+              <Link href="/contact#status" className="font-semibold underline">
+                Check existing reference status
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-navy/10 pt-5">
+        <div className="flex items-center gap-3">
+          {stepIndex > 0 && (
+            <button
+              type="button"
+              disabled={status === "submitting"}
+              onClick={() => goToStep(stepIndex - 1)}
+              className="inline-flex h-11 items-center rounded-md border border-navy/25 bg-white px-5 text-sm font-semibold text-navy transition-colors hover:border-navy hover:bg-[#FAF8F4] disabled:opacity-50"
+            >
+              Previous
+            </button>
+          )}
+          {status === "submitting" && submittingPhase && (
+            <span role="status" className="text-xs font-medium text-navy2">
+              {submittingPhase}
+            </span>
+          )}
+        </div>
+
+        <div>
+          {isMultiStep && !isReviewStep ? (
+            <button
+              type="submit"
+              className="inline-flex h-11 items-center rounded-md bg-navy px-7 text-sm font-semibold text-white transition-colors hover:bg-[#D8561A]"
+            >
+              {isLastFormStep ? reviewButtonLabel : "Next step"}
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={status === "submitting"}
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-navy px-7 text-sm font-semibold text-white transition-colors hover:bg-[#D8561A] disabled:cursor-not-allowed disabled:opacity-65"
+            >
+              {status === "submitting" && (
+                <Clock className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>
+                {status === "submitting" ? "Sending…" : resolvedSubmitLabel}
               </span>
-            )}
-          </div>
-          <div className="flex items-center gap-3">
-            {isMultiStep && !isReviewStep ? (
-              <button
-                type="submit"
-                className="inline-flex h-11 items-center rounded-sm bg-navy px-6 text-sm font-semibold text-white hover:bg-navy2"
-              >
-                {isLastFormStep ? reviewButtonLabel : "Next step"}
-              </button>
-            ) : (
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                className="inline-flex h-11 items-center gap-2 rounded-sm bg-navy px-6 text-sm font-semibold text-white hover:bg-navy2 disabled:cursor-not-allowed disabled:opacity-65"
-              >
-                {status === "submitting" && (
-                  <Clock className="h-4 w-4" aria-hidden="true" />
-                )}
-                <span>
-                  {status === "submitting" ? "Sending…" : resolvedSubmitLabel}
-                </span>
-              </button>
-            )}
-          </div>
+            </button>
+          )}
         </div>
       </div>
     </form>
   );
+
+  if (!isStandalonePage) {
+    return (
+      <div className="bg-white p-5 sm:p-6">
+        {formBody}
+        {bottomSlot && <div className="mt-8">{bottomSlot}</div>}
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white">
+      <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+        {formBody}
+        {bottomSlot && (
+          <div className="mt-12 border-t border-navy/10 pt-10">{bottomSlot}</div>
+        )}
+      </div>
+    </div>
+  );
 }
 
-function formatReviewValue(field: Field, val: FieldValue | undefined): string {
+function formatReviewValue(
+  field: Field,
+  val: FieldValue | undefined
+): string {
   if (field.type === "checkbox") {
     return val === true ? "Confirmed" : "Not confirmed";
   }
@@ -1866,30 +1322,23 @@ function FieldLabelHeader({
 }) {
   const LabelTag = htmlFor ? "label" : "span";
   return (
-    <div className="flex items-center justify-between gap-2">
-      <LabelTag
-        {...(htmlFor ? { htmlFor } : {})}
-        className="block text-[13px] font-semibold text-navy"
-      >
-        {field.label}
-        {field.reviewLabel && field.reviewLabel !== field.label && (
-          <span className="sr-only"> ({field.reviewLabel})</span>
-        )}
-        {field.required && (
-          <>
-            <span className="ml-1 font-bold text-magenta" aria-hidden="true">
-              *
-            </span>
-            <span className="sr-only"> (required)</span>
-          </>
-        )}
-      </LabelTag>
-      {!field.required && (
-        <span className="shrink-0 rounded-sm border border-line bg-soft px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
-          Optional
-        </span>
+    <LabelTag
+      {...(htmlFor ? { htmlFor } : {})}
+      className="block text-sm font-medium text-navy"
+    >
+      {field.label}
+      {field.reviewLabel && field.reviewLabel !== field.label && (
+        <span className="sr-only"> ({field.reviewLabel})</span>
       )}
-    </div>
+      {field.required && (
+        <>
+          <span className="ml-1 font-semibold text-[#D8561A]" aria-hidden="true">
+            *
+          </span>
+          <span className="sr-only"> (required)</span>
+        </>
+      )}
+    </LabelTag>
   );
 }
 
@@ -1908,7 +1357,6 @@ function FieldControl({
   selectedTimezone: string;
   onChange: (name: string, val: FieldValue) => void;
 }) {
-  const [dragActive, setDragActive] = useState(false);
   const id = `f-${field.name}`;
   const describedBy = error
     ? `${id}-error`
@@ -1917,23 +1365,15 @@ function FieldControl({
       : undefined;
 
   const borderClass = error
-    ? "border-magenta bg-magenta/[0.03] focus:border-magenta"
-    : "border-gray-200 hover:border-gray-300 focus:border-magenta";
+    ? "border-[#C42466] bg-[#C42466]/[0.03] focus:border-[#C42466]"
+    : "border-navy/20 hover:border-navy/40 focus:border-navy";
 
   if (field.type === "checkbox") {
     return (
-      <div
-        className={`rounded-xl border p-4 transition-colors ${
-          error
-            ? "border-magenta bg-magenta/[0.04]"
-            : value === true
-              ? "border-magenta/40 bg-magenta/[0.02]"
-              : "border-gray-200 bg-white hover:border-gray-300"
-        }`}
-      >
+      <div>
         <label
           htmlFor={id}
-          className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-navy"
+          className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-navy2"
         >
           <input
             id={id}
@@ -1943,24 +1383,22 @@ function FieldControl({
             aria-invalid={Boolean(error)}
             aria-describedby={describedBy}
             onChange={(e) => onChange(field.name, e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-gray-300 text-magenta accent-magenta focus:ring-magenta"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-navy/30 accent-navy"
           />
-          <span className="font-medium text-navy">
+          <span>
             {field.label}
             {field.required && (
-              <span className="ml-1 font-semibold text-magenta" aria-hidden="true">
+              <span
+                className="ml-1 font-semibold text-[#D8561A]"
+                aria-hidden="true"
+              >
                 *
               </span>
             )}
           </span>
         </label>
-        {field.help && !error && (
-          <p id={`${id}-help`} className="mt-1.5 pl-7 text-xs text-muted">
-            {field.help}
-          </p>
-        )}
         {error && (
-          <p id={`${id}-error`} className="mt-1.5 pl-7 text-xs font-semibold text-magenta">
+          <p id={`${id}-error`} className="mt-1.5 pl-7 text-xs font-medium text-[#A51D55]">
             {error}
           </p>
         )}
@@ -1979,20 +1417,23 @@ function FieldControl({
 
     return (
       <fieldset aria-describedby={describedBy}>
-        <div className="flex items-center justify-between gap-2">
-          <legend className="block text-[13px] font-semibold text-navy">
+        <div className="flex items-baseline justify-between gap-2">
+          <legend className="block text-sm font-medium text-navy">
             {field.label}
             {field.required && (
-              <span className="ml-1 font-bold text-magenta" aria-hidden="true">
+              <span
+                className="ml-1 font-semibold text-[#D8561A]"
+                aria-hidden="true"
+              >
                 *
               </span>
             )}
           </legend>
-          <span className="text-[11px] font-medium text-muted">
+          <span className="text-xs text-navy2/70">
             {selected.length} selected
           </span>
         </div>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+        <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
           {field.options?.map((opt) => {
             const optVal = getOptionValue(opt);
             const optLabel = getOptionLabel(opt);
@@ -2000,30 +1441,25 @@ function FieldControl({
             return (
               <label
                 key={optVal}
-                className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm transition-all ${
+                className={`flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2.5 text-sm transition-colors ${
                   checked
-                    ? "border-magenta bg-magenta/[0.04] font-semibold text-navy shadow-xs"
-                    : "border-gray-200 bg-white text-navy2 hover:border-gray-300"
+                    ? "border-navy bg-[#FAF8F4] font-medium text-navy"
+                    : "border-navy/15 bg-white text-navy2 hover:border-navy/35"
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggleItem(optVal)}
-                  className="h-4 w-4 rounded border-gray-300 text-magenta accent-magenta focus:ring-magenta"
+                  className="h-4 w-4 rounded border-navy/30 accent-navy"
                 />
                 <span className="leading-snug">{optLabel}</span>
               </label>
             );
           })}
         </div>
-        {field.help && !error && (
-          <p id={`${id}-help`} className="mt-1.5 text-xs text-muted">
-            {field.help}
-          </p>
-        )}
         {error && (
-          <p id={`${id}-error`} className="mt-1.5 text-xs font-semibold text-magenta">
+          <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-[#A51D55]">
             {error}
           </p>
         )}
@@ -2071,40 +1507,41 @@ function FieldControl({
     return (
       <fieldset aria-describedby={describedBy}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <legend className="block text-[13px] font-semibold text-navy">
+          <legend className="block text-sm font-medium text-navy">
             {field.label}
             {field.required && (
-              <span className="ml-1 font-bold text-magenta" aria-hidden="true">
+              <span
+                className="ml-1 font-semibold text-[#D8561A]"
+                aria-hidden="true"
+              >
                 *
               </span>
             )}
           </legend>
-          <span className="text-[11px] font-medium text-muted">
-            {currentRefs.length} / {maxRefs} references (min 2)
-          </span>
+          <span className="text-xs text-navy2/70">Minimum 2 required</span>
         </div>
-        <div className="mt-2.5 space-y-3.5">
+        <div className="mt-2.5 space-y-3">
           {currentRefs.slice(0, maxRefs).map((ref, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-gray-200 bg-gray-50/50 p-4 sm:p-5"
+              className="rounded-md border border-navy/15 bg-[#FAF8F4]/50 p-4"
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-navy">
-                  Reference {String(idx + 1).padStart(2, "0")} ·{" "}
+                <p className="text-xs font-semibold text-navy">
+                  Reference {idx + 1}{" "}
                   {idx < 2 ? (
-                    <span className="text-magenta">Required</span>
+                    <span className="text-[#D8561A]">*</span>
                   ) : (
-                    <span className="text-muted">Optional</span>
+                    <span className="font-normal text-navy2/65">(Optional)</span>
                   )}
                 </p>
                 {idx >= 2 && (
                   <button
                     type="button"
                     onClick={() => removeRef(idx)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-1 text-[11px] font-semibold text-muted hover:border-magenta hover:text-magenta transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-navy2/70 hover:text-[#A51D55]"
                   >
-                    <Trash2 className="h-3 w-3" aria-hidden="true" />
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Remove</span>
                   </button>
                 )}
@@ -2113,7 +1550,7 @@ function FieldControl({
                 <div>
                   <label
                     htmlFor={`${id}-${idx}-name`}
-                    className="block text-xs font-semibold text-navy2"
+                    className="block text-xs font-medium text-navy2"
                   >
                     Contact Name *
                   </label>
@@ -2129,7 +1566,7 @@ function FieldControl({
                 <div>
                   <label
                     htmlFor={`${id}-${idx}-org`}
-                    className="block text-xs font-semibold text-navy2"
+                    className="block text-xs font-medium text-navy2"
                   >
                     Organization *
                   </label>
@@ -2147,7 +1584,7 @@ function FieldControl({
                 <div>
                   <label
                     htmlFor={`${id}-${idx}-contact`}
-                    className="block text-xs font-semibold text-navy2"
+                    className="block text-xs font-medium text-navy2"
                   >
                     Email or Phone *
                   </label>
@@ -2168,19 +1605,16 @@ function FieldControl({
           <button
             type="button"
             onClick={addRef}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-navy hover:bg-gray-50 transition-colors shadow-xs"
+            className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-navy underline hover:text-[#D8561A]"
           >
-            <Plus className="h-3.5 w-3.5 text-magenta" aria-hidden="true" />
-            <span>Add optional client reference ({currentRefs.length}/{maxRefs})</span>
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              Add optional client reference ({currentRefs.length}/{maxRefs})
+            </span>
           </button>
         )}
-        {field.help && !error && (
-          <p id={`${id}-help`} className="mt-1.5 text-xs text-muted">
-            {field.help}
-          </p>
-        )}
         {error && (
-          <p id={`${id}-error`} className="mt-1.5 text-xs font-semibold text-magenta">
+          <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-[#A51D55]">
             {error}
           </p>
         )}
@@ -2214,32 +1648,33 @@ function FieldControl({
     return (
       <fieldset
         aria-describedby={describedBy}
-        className={`rounded-sm border p-4 ${
-          error ? "border-magenta bg-magenta/[0.03]" : "border-line bg-soft/35"
+        className={`rounded-md border p-4 ${
+          error
+            ? "border-[#C42466] bg-[#C42466]/[0.03]"
+            : "border-navy/15 bg-[#FAF8F4]/50"
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <legend className="block text-[13px] font-semibold text-navy">
+          <legend className="block text-sm font-medium text-navy">
             {field.label}
-            {field.required ? (
-              <span className="ml-1 font-bold text-magenta" aria-hidden="true">
+            {field.required && (
+              <span
+                className="ml-1 font-semibold text-[#D8561A]"
+                aria-hidden="true"
+              >
                 *
-              </span>
-            ) : (
-              <span className="ml-2 rounded-sm border border-line bg-white px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
-                Optional
               </span>
             )}
           </legend>
 
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] text-muted">Duration:</span>
+            <span className="text-xs text-navy2/70">Duration:</span>
             {[30, 45, 60].map((mins) => (
               <button
                 key={mins}
                 type="button"
                 onClick={() => applyDurationPreset(mins)}
-                className="rounded-sm border border-line bg-white px-2 py-0.5 text-[11px] font-semibold text-navy hover:border-navy hover:bg-soft"
+                className="rounded border border-navy/20 bg-white px-2 py-0.5 text-xs font-medium text-navy hover:border-navy"
               >
                 +{mins}m
               </button>
@@ -2249,7 +1684,10 @@ function FieldControl({
 
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <div>
-            <label htmlFor={`${id}-date`} className="block text-xs font-semibold text-navy2">
+            <label
+              htmlFor={`${id}-date`}
+              className="block text-xs font-medium text-navy2"
+            >
               Date
             </label>
             <input
@@ -2261,7 +1699,10 @@ function FieldControl({
             />
           </div>
           <div>
-            <label htmlFor={`${id}-start`} className="block text-xs font-semibold text-navy2">
+            <label
+              htmlFor={`${id}-start`}
+              className="block text-xs font-medium text-navy2"
+            >
               Start (UTC)
             </label>
             <input
@@ -2273,7 +1714,10 @@ function FieldControl({
             />
           </div>
           <div>
-            <label htmlFor={`${id}-end`} className="block text-xs font-semibold text-navy2">
+            <label
+              htmlFor={`${id}-end`}
+              className="block text-xs font-medium text-navy2"
+            >
               End (UTC)
             </label>
             <input
@@ -2287,13 +1731,13 @@ function FieldControl({
         </div>
 
         {selectedZoneText && (
-          <div className="mt-3 rounded-sm border border-navy/15 bg-white px-3 py-2 text-[11px] text-navy2">
-            <p className="font-semibold text-navy">
+          <div className="mt-2.5 text-xs text-navy2">
+            <p className="font-medium text-navy">
               Local Conversion Check ({selectedTimezone}):{" "}
-              <span className="font-mono text-magenta">{selectedZoneText}</span>
+              <span className="font-mono text-[#D8561A]">{selectedZoneText}</span>
             </p>
             {istZoneText && (
-              <p className="mt-0.5 text-muted">
+              <p className="mt-0.5 text-navy2/75">
                 India Ops (Asia/Kolkata):{" "}
                 <span className="font-mono text-navy">{istZoneText}</span>
               </p>
@@ -2301,17 +1745,121 @@ function FieldControl({
           </div>
         )}
 
-        {field.help && !error && (
-          <p id={`${id}-help`} className="mt-2 text-xs text-muted">
-            {field.help}
-          </p>
-        )}
         {error && (
-          <p id={`${id}-error`} className="mt-2 text-xs font-semibold text-magenta">
+          <p id={`${id}-error`} className="mt-2 text-xs font-medium text-[#A51D55]">
             {error}
           </p>
         )}
       </fieldset>
+    );
+  }
+
+  if (field.type === "file") {
+    const attached = extractFilesFromValue(value);
+    const allowMultiple = Boolean(field.multiple);
+
+    const applySelectedFiles = (fileList: FileList | null) => {
+      if (!fileList || fileList.length === 0) return;
+      const picked = Array.from(fileList);
+      if (!allowMultiple) {
+        onChange(field.name, picked[0]);
+        return;
+      }
+      const merged = [...attached];
+      for (const f of picked) {
+        const fp = getFileFingerprint(f);
+        if (!merged.some((existing) => getFileFingerprint(existing) === fp)) {
+          merged.push(f);
+        }
+      }
+      const cap = field.maxFiles ?? MAX_FILES_PER_SUBMISSION;
+      onChange(field.name, merged.slice(0, cap));
+    };
+
+    const removeFileAt = (idx: number) => {
+      if (!allowMultiple) {
+        onChange(field.name, null);
+        return;
+      }
+      const next = attached.filter((_, i) => i !== idx);
+      onChange(field.name, next.length > 0 ? next : null);
+    };
+
+    return (
+      <div>
+        <FieldLabelHeader htmlFor={id} field={field} />
+        <div className="mt-1.5 rounded-md border border-navy/20 bg-[#FAF8F4]/50 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs text-navy2/75">
+              {field.help || "PDF, PNG, JPG, DOCX, or XLSX (max 5 MB per file)"}
+            </span>
+            <label
+              htmlFor={id}
+              className="cursor-pointer rounded-md border border-navy/25 bg-white px-3.5 py-1.5 text-xs font-semibold text-navy transition-colors hover:border-navy hover:bg-[#FAF8F4]"
+            >
+              {attached.length > 0
+                ? allowMultiple
+                  ? "Add file(s)"
+                  : "Replace file"
+                : "Attach file"}
+            </label>
+          </div>
+
+          {attached.length > 0 && (
+            <ul className="mt-3 space-y-2 border-t border-navy/10 pt-2.5">
+              {attached.map((file, idx) => {
+                const docCache =
+                  uploadedDocs[`${field.name}:${getFileFingerprint(file)}`];
+                return (
+                  <li
+                    key={getFileFingerprint(file)}
+                    className="flex items-center justify-between gap-2 text-xs text-navy"
+                  >
+                    <span className="min-w-0 truncate font-medium">
+                      {file.name}{" "}
+                      <span className="font-normal text-navy2/70">
+                        ({formatFileSize(file.size)} ·{" "}
+                        {docCache
+                          ? `Uploaded (${docCache.uploadStatus})`
+                          : "Selected locally"}
+                        )
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeFileAt(idx)}
+                      aria-label={`Remove ${file.name}`}
+                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-navy/15 bg-white text-navy2 hover:text-[#A51D55]"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          <input
+            id={id}
+            name={field.name}
+            type="file"
+            multiple={allowMultiple}
+            accept=".pdf,.png,.jpg,.jpeg,.docx,.xlsx"
+            aria-invalid={Boolean(error)}
+            aria-describedby={describedBy}
+            onChange={(e) => {
+              applySelectedFiles(e.target.files);
+              e.target.value = "";
+            }}
+            className="sr-only"
+          />
+        </div>
+        {error && (
+          <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-[#A51D55]">
+            {error}
+          </p>
+        )}
+      </div>
     );
   }
 
@@ -2323,7 +1871,7 @@ function FieldControl({
         <textarea
           id={id}
           name={field.name}
-          rows={4}
+          rows={5}
           placeholder={field.placeholder}
           value={(value as string) ?? ""}
           aria-invalid={Boolean(error)}
@@ -2354,233 +1902,10 @@ function FieldControl({
             })}
           </select>
           <ChevronDown
-            className="pointer-events-none absolute right-3 top-1/2 mt-0.5 h-4 w-4 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute right-3 top-1/2 mt-0.5 h-4 w-4 -translate-y-1/2 text-navy2/60"
             aria-hidden="true"
           />
         </div>
-      ) : field.type === "file" ? (
-        (() => {
-          const attached = extractFilesFromValue(value);
-          const allowMultiple = Boolean(field.multiple);
-
-          const applySelectedFiles = (fileList: FileList | null) => {
-            if (!fileList || fileList.length === 0) return;
-            const picked = Array.from(fileList);
-            if (!allowMultiple) {
-              onChange(field.name, picked[0]);
-              return;
-            }
-            const merged = [...attached];
-            for (const f of picked) {
-              const fp = getFileFingerprint(f);
-              if (!merged.some((existing) => getFileFingerprint(existing) === fp)) {
-                merged.push(f);
-              }
-            }
-            const cap = field.maxFiles ?? MAX_FILES_PER_SUBMISSION;
-            onChange(field.name, merged.slice(0, cap));
-          };
-
-          const removeFileAt = (idx: number) => {
-            if (!allowMultiple) {
-              onChange(field.name, null);
-              return;
-            }
-            const next = attached.filter((_, i) => i !== idx);
-            onChange(field.name, next.length > 0 ? next : null);
-          };
-
-          if (field.layout === "compact") {
-            return (
-              <div className="mt-1.5 rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="min-w-0 text-xs text-muted">
-                    {field.help || "PDF, PNG, JPG, DOCX, or XLSX (max 5 MB each)"}
-                  </div>
-                  <label
-                    htmlFor={id}
-                    className="cursor-pointer rounded-xl border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-navy hover:bg-gray-50 transition-colors shadow-xs"
-                  >
-                    {attached.length > 0 ? "Add file(s)" : "Attach file"}
-                  </label>
-                </div>
-                {attached.length > 0 && (
-                  <ul className="mt-2.5 space-y-1.5 border-t border-gray-200 pt-2.5">
-                    {attached.map((file, idx) => {
-                      const docCache =
-                        uploadedDocs[`${field.name}:${getFileFingerprint(file)}`];
-                      return (
-                        <li
-                          key={getFileFingerprint(file)}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs shadow-xs"
-                        >
-                          <div className="min-w-0 truncate font-medium text-navy">
-                            {file.name}{" "}
-                            <span className="font-normal text-muted">
-                              ({formatFileSize(file.size)} ·{" "}
-                              {docCache ? `Quarantined (${docCache.uploadStatus})` : "Local draft"})
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => removeFileAt(idx)}
-                            aria-label={`Remove ${file.name}`}
-                            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-muted hover:border-magenta hover:text-magenta transition-colors"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-                <input
-                  id={id}
-                  name={field.name}
-                  type="file"
-                  multiple={allowMultiple}
-                  accept=".pdf,.png,.jpg,.jpeg,.docx,.xlsx"
-                  aria-invalid={Boolean(error)}
-                  aria-describedby={describedBy}
-                  onChange={(e) => {
-                    applySelectedFiles(e.target.files);
-                    e.target.value = "";
-                  }}
-                  className="sr-only"
-                />
-              </div>
-            );
-          }
-
-          return (
-            <div className="mt-1.5">
-              <div
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setDragActive(true);
-                }}
-                onDragLeave={() => setDragActive(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragActive(false);
-                  applySelectedFiles(e.dataTransfer.files);
-                }}
-                className={`rounded-2xl border-2 border-dashed p-5 transition-colors ${
-                  error
-                    ? "border-magenta bg-magenta/[0.04]"
-                    : dragActive
-                      ? "border-magenta bg-magenta/[0.04]"
-                      : attached.length > 0
-                        ? "border-magenta/40 bg-white"
-                        : "border-gray-200 bg-gray-50/40 hover:border-gray-300"
-                }`}
-              >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-line bg-white text-navy">
-                      {attached.length > 0 ? (
-                        <FileText className="h-4 w-4 text-magenta" aria-hidden="true" />
-                      ) : (
-                        <Upload className="h-4 w-4 text-navy" aria-hidden="true" />
-                      )}
-                    </div>
-                    <div className="min-w-0 text-xs">
-                      <p className="font-semibold text-navy">
-                        {attached.length > 0
-                          ? `${attached.length} file${attached.length === 1 ? "" : "s"} selected`
-                          : allowMultiple
-                            ? "Drop files here or select supporting documents"
-                            : "Drop file here or select a document to attach"}
-                      </p>
-                      <p className="text-muted">
-                        PDF, PNG, JPG, DOCX, or XLSX · max 5 MB per file
-                        {allowMultiple ? ` · up to ${field.maxFiles ?? MAX_FILES_PER_SUBMISSION}` : ""}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <label
-                      htmlFor={id}
-                      className="cursor-pointer rounded-sm border border-navy/25 bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:border-navy hover:bg-soft"
-                    >
-                      {attached.length > 0
-                        ? allowMultiple
-                          ? "Add file(s)"
-                          : "Replace file"
-                        : "Choose file"}
-                    </label>
-                    {attached.length > 0 && !allowMultiple && (
-                      <button
-                        type="button"
-                        onClick={() => onChange(field.name, null)}
-                        aria-label={`Remove ${field.label}`}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-line bg-white text-muted hover:text-magenta"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {attached.length > 0 && (
-                  <ul className="mt-3 space-y-2 border-t border-line pt-3">
-                    {attached.map((file, idx) => {
-                      const docCache =
-                        uploadedDocs[`${field.name}:${getFileFingerprint(file)}`];
-                      return (
-                        <li
-                          key={getFileFingerprint(file)}
-                          className="flex items-center justify-between gap-2 rounded-sm border border-line bg-soft/60 px-3 py-2 text-xs"
-                        >
-                          <div className="min-w-0">
-                            <p className="truncate font-semibold text-navy">
-                              {file.name}
-                            </p>
-                            <p className="text-muted">
-                              {formatFileSize(file.size)} ·{" "}
-                              {docCache ? (
-                                <span className="font-semibold text-navy">
-                                  Uploaded to quarantine ({docCache.uploadStatus})
-                                </span>
-                              ) : (
-                                "Selected locally · uploads on submission"
-                              )}
-                            </p>
-                          </div>
-                          {allowMultiple && (
-                            <button
-                              type="button"
-                              onClick={() => removeFileAt(idx)}
-                              aria-label={`Remove ${file.name}`}
-                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-sm border border-line bg-white text-muted hover:text-magenta"
-                            >
-                              <X className="h-3 w-3" />
-                            </button>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-
-                <input
-                  id={id}
-                  name={field.name}
-                  type="file"
-                  multiple={allowMultiple}
-                  accept=".pdf,.png,.jpg,.jpeg,.docx,.xlsx"
-                  aria-invalid={Boolean(error)}
-                  aria-describedby={describedBy}
-                  onChange={(e) => {
-                    applySelectedFiles(e.target.files);
-                    e.target.value = "";
-                  }}
-                  className="sr-only"
-                />
-              </div>
-            </div>
-          );
-        })()
       ) : (
         <input
           id={id}
@@ -2606,25 +1931,22 @@ function FieldControl({
         />
       )}
 
-      {field.maxLength && typeof value === "string" && (
-        <p
-          className={`mt-1 text-right text-[11px] tabular-nums ${
-            value.trim().length > field.maxLength
-              ? "font-semibold text-magenta"
-              : "text-muted"
-          }`}
-        >
-          {value.trim().length} / {field.maxLength}
-        </p>
-      )}
+      {field.type === "textarea" &&
+        field.maxLength &&
+        typeof value === "string" && (
+          <p
+            className={`mt-1 text-right text-[11px] tabular-nums ${
+              value.trim().length > field.maxLength
+                ? "font-semibold text-[#A51D55]"
+                : "text-navy2/65"
+            }`}
+          >
+            {value.trim().length} / {field.maxLength}
+          </p>
+        )}
 
-      {field.help && !error && field.layout !== "compact" && (
-        <p id={`${id}-help`} className="mt-1.5 text-xs text-muted">
-          {field.help}
-        </p>
-      )}
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs font-semibold text-magenta">
+        <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-[#A51D55]">
           {error}
         </p>
       )}

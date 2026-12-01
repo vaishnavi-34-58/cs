@@ -30,23 +30,15 @@ export default function ProjectOpportunityForm({
       steps={steps}
       reviewFields={reviewFields}
       layoutVariant="split-screen"
-      sidebarEyebrow="REQUIREMENT SCOPING"
-      sidebarTitle="Submit a Project Requirement"
-      sidebarDescription="Describe your technical or operational scope for structured validation and delivery alignment."
-      sidebarChecklist={[
-        "Organization profile",
-        "Scope & capabilities",
-        "Expected timeline",
-        "Target geography",
-      ]}
-      reviewTitle="Review requirements"
-      reviewDescription="Verify your organization details, scope requirements, and delivery expectations before submitting."
+      sidebarTitle="Discuss a Project Requirement"
+      sidebarDescription="Share your business requirement and delivery expectations so we can align qualified expertise."
+      reviewTitle="Review & submit"
       reviewButtonLabel="Review requirements"
-      submitLabel="Submit Project Enquiry"
+      submitLabel="Submit requirement"
       initialValues={initialValues}
       noticeBanner={
         categoryParam
-          ? `Pre-selected opportunity domain: ${matchedTitle ?? categoryParam}. You can review or change this category in Step 2.`
+          ? `Pre-selected category: ${matchedTitle ?? categoryParam}. You can adjust this in Step 2.`
           : undefined
       }
     />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   EnquirySearchIcon,
   MeetingCalendarIcon,
@@ -215,15 +215,7 @@ export default async function HomePage() {
 
         <div className="shell relative z-10">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="flex items-center justify-center gap-3 sm:gap-5">
-              <span className="h-px w-10 bg-white/25 sm:w-20" aria-hidden="true" />
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
-                Coral Swift · Operating Model
-              </p>
-              <span className="h-px w-10 bg-white/25 sm:w-20" aria-hidden="true" />
-            </div>
-
-            <h2 className="mt-4 text-balance font-heading text-3xl font-bold leading-tight tracking-tight !text-white sm:text-4xl lg:text-[42px]">
+            <h2 className="text-balance font-heading text-3xl font-bold leading-tight tracking-tight !text-white sm:text-4xl lg:text-[42px]">
               A clear, dependable path from project need to delivery
             </h2>
           </div>
@@ -265,31 +257,7 @@ export default async function HomePage() {
       {/* Capabilities: distinct IT carousel & Non-IT editorial grid */}
       <section className="bg-white">
         <div className="shell section-space">
-          <div className="mb-4 flex justify-end">
-            <Link
-              href="/services"
-              className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-magenta"
-            >
-              Explore all solutions
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          {/* IT Solutions: horizontal editorial card strip with right-edge peek */}
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-t border-navy/15 pt-5">
-            <h3 className="font-heading text-2xl font-bold text-navy">
-              IT Solutions
-            </h3>
-            <Link
-              href="/services#it-solutions"
-              className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-magenta"
-            >
-              Six engineering disciplines
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <ItSolutionsCarousel services={IT_SERVICES} />
+          <ItSolutionsCarousel services={IT_SERVICES} showHeader />
 
           {/* Non-IT Operations: asymmetrical editorial image grid (title-only cards, scroll-mt accounts for fixed navbar) */}
           <div
@@ -387,10 +355,7 @@ export default async function HomePage() {
       >
         <div className="shell py-10 sm:py-12 lg:py-14">
           <div className="mx-auto max-w-xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-magenta">
-              Coral Swift · Get in Touch
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy sm:text-3xl lg:text-[34px]">
+            <h2 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl lg:text-[34px]">
               Connect with our team
             </h2>
           </div>
@@ -408,7 +373,7 @@ export default async function HomePage() {
                 <Link
                   key={card.href}
                   href={card.href}
-                  className="group flex flex-col items-center justify-between px-4 py-5 text-center transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
+                  className="group flex flex-col items-center px-4 py-5 text-center transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
                 >
                   <div className="flex flex-col items-center">
                     <div className="transition-transform duration-200 group-hover:scale-105">
@@ -422,13 +387,6 @@ export default async function HomePage() {
                     <p className="mx-auto mt-2.5 max-w-xs text-xs leading-relaxed text-slate-600 sm:text-sm">
                       {card.description}
                     </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-center">
-                    <ChevronRight
-                      className="h-4 w-4 text-sky-600 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-magenta"
-                      aria-hidden="true"
-                    />
                   </div>
                 </Link>
               );

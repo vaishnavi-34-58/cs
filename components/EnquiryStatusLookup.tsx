@@ -9,7 +9,6 @@ import {
   Search,
   FileText,
   Shield,
-  ArrowRight,
 } from "lucide-react";
 import type { ApiErrorResponse, ApiSuccess, EnquiryStatusOut } from "@/lib/api";
 
@@ -165,52 +164,36 @@ export default function EnquiryStatusLookup({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-white shadow-card transition-shadow duration-300 hover:shadow-elevated">
-      {/* Virtusa-inspired Enterprise Accent Header */}
-      <div className="border-b border-line bg-gradient-to-r from-[#061028] to-[#111936] px-6 py-5 text-white">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-orange" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-orange">
-            Submission Tracking
-          </p>
-        </div>
-        <h2 className="mt-2 font-heading text-xl font-bold tracking-tight !text-white">
+    <div className="rounded-md border border-navy/15 bg-white p-6 sm:p-8">
+      <div className="border-b border-navy/10 pb-4">
+        <h2 className="font-heading text-xl font-bold text-navy">
           Enquiry status lookup
         </h2>
-        <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-          Check the current review stage and submission timestamp using your official
-          enquiry reference number.
+        <p className="mt-1 text-sm text-navy2/80">
+          Check your current review status using your official reference number.
         </p>
       </div>
 
-      <form onSubmit={handleLookup} noValidate className="space-y-5 p-6">
-        {/* Reference Number Field */}
+      <form onSubmit={handleLookup} noValidate className="mt-5 space-y-5">
         <div>
           <label
             htmlFor="lookup-ref"
-            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-navy"
+            className="block text-sm font-medium text-navy"
           >
-            <Search className="h-3.5 w-3.5 text-orange" aria-hidden="true" />
-            <span>Reference number</span>
-            <span className="text-magenta">*</span>
+            Reference number <span className="text-[#D8561A]">*</span>
           </label>
-          <div className="relative mt-2">
-            <input
-              id="lookup-ref"
-              type="text"
-              autoComplete="off"
-              value={referenceNumber}
-              onChange={(e) => {
-                setReferenceNumber(e.target.value);
-                if (error) setError("");
-              }}
-              placeholder="e.g., CS-ENQ-2026-0001"
-              className="h-12 w-full rounded-lg border border-navy/20 bg-white px-3.5 font-mono text-sm text-navy placeholder:text-muted/70 transition-all duration-200 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10"
-            />
-          </div>
-          <p className="mt-1.5 text-[11px] text-muted">
-            Issued upon form completion for all scoped requirements, partner applications, and meeting requests.
-          </p>
+          <input
+            id="lookup-ref"
+            type="text"
+            autoComplete="off"
+            value={referenceNumber}
+            onChange={(e) => {
+              setReferenceNumber(e.target.value);
+              if (error) setError("");
+            }}
+            placeholder="e.g., CS-ENQ-2026-0001"
+            className="mt-1.5 h-11 w-full rounded-md border border-navy/20 bg-white px-3.5 font-mono text-sm text-navy placeholder:text-navy2/45 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
+          />
         </div>
 
         {/* Error Alert Banner */}
@@ -354,17 +337,14 @@ export default function EnquiryStatusLookup({
         <button
           type="submit"
           disabled={loading}
-          className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-navy px-5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-magenta hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-magenta"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-[#D8561A] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <Clock className="h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <Search className="h-4 w-4 transition-transform group-hover:scale-110" aria-hidden="true" />
+            <Search className="h-4 w-4" aria-hidden="true" />
           )}
           <span>{loading ? "Checking status…" : "Check status"}</span>
-          {!loading && (
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          )}
         </button>
       </form>
     </div>

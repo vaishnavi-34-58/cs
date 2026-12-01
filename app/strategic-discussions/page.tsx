@@ -18,8 +18,6 @@ export const metadata: Metadata = {
 const steps: Step[] = [
   {
     title: "Organization & leadership",
-    subtitle: "Executive details, jurisdiction",
-    description: "Corporate leadership details of the inquiring organization.",
     fields: [
       {
         name: "company",
@@ -43,7 +41,7 @@ const steps: Step[] = [
         required: true,
         maxLength: 150,
         span: 1,
-        placeholder: "e.g., Managing Director, Chief Strategy Officer",
+        placeholder: "e.g., Managing Director",
       },
       {
         name: "country",
@@ -75,8 +73,6 @@ const steps: Step[] = [
   },
   {
     title: "Strategic context",
-    subtitle: "Track, overview, objectives",
-    description: "Share the high-level strategic context and purpose of your proposed discussion.",
     fields: [
       {
         name: "category",
@@ -97,18 +93,16 @@ const steps: Step[] = [
         required: true,
         maxLength: 4000,
         span: 2,
-        placeholder: "Current operating scale, core delivery domains, and market footprint...",
-        help: "Current operating scale, core domains, and market footprint.",
+        placeholder: "Current operating scale, core domains, and market footprint",
       },
       {
         name: "confidential_summary",
-        label: "Confidential summary & strategic objectives",
+        label: "Strategic objectives",
         type: "textarea",
         required: true,
         maxLength: 4000,
         span: 2,
-        placeholder: "High-level integration rationale or strategic partnership goals...",
-        help: "Share high-level objectives only prior to mutual NDA execution.",
+        placeholder: "High-level partnership or integration objectives (pre-NDA summary)",
       },
     ],
   },
@@ -122,12 +116,12 @@ const reviewFields: Field[] = [
     multiple: true,
     maxFiles: 10,
     span: 2,
-    help: "Optional. Attach up to 10 PDF, PNG, JPG, DOCX, or XLSX files (max 5 MB each).",
+    help: "Optional. Attach PDF, PNG, JPG, DOCX, or XLSX files (max 5 MB each).",
   },
   {
     name: "authorized_representative",
     label:
-      "I confirm I am an authorized representative of this organization with authority to start this confidential discussion.",
+      "I confirm I am an authorized representative with authority to start this confidential discussion.",
     type: "checkbox",
     required: true,
     span: 2,
@@ -135,7 +129,7 @@ const reviewFields: Field[] = [
   {
     name: "consent",
     label:
-      "I consent to Coral Swift handling these details confidentially to assess and respond to this strategic discussion enquiry.",
+      "I consent to Coral Swift handling these details confidentially to assess and respond to this strategic enquiry.",
     type: "checkbox",
     required: true,
     span: 2,
@@ -144,31 +138,19 @@ const reviewFields: Field[] = [
 
 export default function StrategicDiscussionsPage() {
   return (
-    <>
-      <FormFlow
-        formType="strategic-discussion"
-        submitPath="/api/v1/enquiries/strategic"
-        uploadPurpose="strategic_attachment"
-        steps={steps}
-        reviewFields={reviewFields}
-        reviewFieldsHeader="Required Authorizations & Supporting Brief"
-        layoutVariant="split-screen"
-        variant="executive"
-        sidebarEyebrow="RESTRICTED EXECUTIVE TRACK"
-        sidebarTitle="Confidential Strategic Discussions"
-        sidebarDescription="Dedicated executive discussions for leadership teams exploring deeper partnerships, international growth, or mergers."
-        sidebarChecklist={[
-          "Corporate profile",
-          "Operating scale",
-          "Strategic objectives",
-          "Executive sign-off",
-        ]}
-        reviewTitle="Supporting Information & Review"
-        reviewDescription="Corporate leadership details and strategic context summary prior to mutual NDA execution."
-        headerEyebrow="Restricted Executive Track"
-        reviewButtonLabel="Review & Authorize"
-        submitLabel="Submit Strategic Discussion Request"
-      />
-    </>
+    <FormFlow
+      formType="strategic-discussion"
+      submitPath="/api/v1/enquiries/strategic"
+      uploadPurpose="strategic_attachment"
+      steps={steps}
+      reviewFields={reviewFields}
+      reviewFieldsHeader="Authorizations & Supporting Documents"
+      layoutVariant="split-screen"
+      sidebarTitle="Strategic Discussions"
+      sidebarDescription="Start a confidential leadership discussion regarding strategic collaboration, business integration, or mergers."
+      reviewTitle="Review & submit"
+      reviewButtonLabel="Review & continue"
+      submitLabel="Submit request"
+    />
   );
 }

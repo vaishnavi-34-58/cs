@@ -33,15 +33,9 @@ export function PartnershipsReinhartHero() {
       {/* Main Content Area */}
       <div className="shell relative z-10 w-full">
         <div className="max-w-2xl">
-          {/* Vertical Accent Line Container inspired by Reinhart reference */}
-          <div className="border-l-[3px] border-orange pl-6 sm:pl-8 py-2">
-            {/* Introductory Label */}
-            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              PARTNERSHIP NETWORK
-            </p>
-
+          <div>
             {/* Large Elegant Heading */}
-            <h1 className="mt-4 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[60px] font-bold leading-[1.12] tracking-tight text-white">
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[60px] font-bold leading-[1.12] tracking-tight text-white">
               Partnering for <br />
               <span className="text-orange">Stronger Delivery</span>
             </h1>

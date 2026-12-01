@@ -6,11 +6,11 @@ import { COUNTRY_OPTIONS } from "@/lib/content";
 import type { FormCategory, Step } from "@/lib/forms";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Us",
   description:
     "Send a general corporate enquiry to Coral Swift, check submitted reference status, or route to project scoping, partner applications, or meeting requests.",
   openGraph: {
-    title: "Contact | Coral Swift",
+    title: "Contact Us | Coral Swift",
     description:
       "Connect with Coral Swift for general enquiries, status lookup, IT and Non-IT project scoping, or partnership discussions.",
     type: "website",
@@ -23,31 +23,31 @@ const CATEGORIES: FormCategory[] = [
   {
     id: "general",
     label: "General Enquiry",
-    subtitle: "Use this contact form",
+    subtitle: "Ask a question",
     value: "general_information",
   },
   {
     id: "project",
     label: "Project",
-    subtitle: "Scope a requirement",
+    subtitle: "Scope work",
     href: "/project-opportunities",
   },
   {
     id: "partnership",
     label: "Partnership",
-    subtitle: "Apply to join",
+    subtitle: "Apply to partner",
     href: "/partnerships/apply",
   },
   {
     id: "strategic",
     label: "Strategic Discussion",
-    subtitle: "Confidential talks",
+    subtitle: "Executive talks",
     href: "/strategic-discussions",
   },
   {
     id: "meeting",
     label: "Meeting",
-    subtitle: "Request a call",
+    subtitle: "Schedule a call",
     href: "/meetings",
   },
 ];
@@ -67,7 +67,14 @@ const steps: Step[] = [
         ],
         required: true,
       },
-      // Row 1: Full name, Email, Phone
+      {
+        name: "country",
+        label: "Country",
+        type: "select",
+        options: COUNTRY_OPTIONS,
+        required: true,
+        span: 1,
+      },
       {
         name: "contact",
         label: "Full name",
@@ -75,7 +82,7 @@ const steps: Step[] = [
         required: true,
         maxLength: 150,
         span: 1,
-        placeholder: "Your name",
+        placeholder: "Your full name",
       },
       {
         name: "email",
@@ -96,47 +103,30 @@ const steps: Step[] = [
         span: 1,
         placeholder: "+1 555 234 5678",
       },
-      // Row 2: Company, Designation, Country
       {
         name: "company",
         label: "Company",
         reviewLabel: "Company name",
         maxLength: 200,
         span: 1,
-        placeholder: "Company name",
+        placeholder: "Company or organization",
       },
-      {
-        name: "designation",
-        label: "Designation",
-        maxLength: 150,
-        span: 1,
-        placeholder: "Head of Operations",
-      },
-      {
-        name: "country",
-        label: "Country",
-        type: "select",
-        options: COUNTRY_OPTIONS,
-        required: true,
-        span: 1,
-      },
-      // Row 3: Message (full width)
       {
         name: "message",
-        label: "Message",
+        label: "How can we help you?",
         type: "textarea",
         minLength: 5,
         maxLength: 5000,
         required: true,
         span: 2,
-        placeholder: "Tell us about your requirement",
-        help: "Business enquiries only (5–5,000 characters). Do not include patient, banking, or personal financial information.",
+        placeholder: "Share your requirement or question (minimum 5 characters)",
       },
       {
         name: "consent",
         label: "I consent to Coral Swift contacting me regarding this enquiry.",
         type: "checkbox",
         required: true,
+        span: 2,
       },
     ],
   },
@@ -151,12 +141,11 @@ export default async function ContactPage() {
       submitPath="/api/v1/enquiries/contact"
       steps={steps}
       layoutVariant="centered-card"
-      headerEyebrow="GET IN TOUCH"
-      headerTitle="One conversation from demand to delivery"
-      headerDescription="Pick the route that matches your goal."
+      headerTitle="Contact Us"
+      headerDescription="Tell us what you are looking for and our team will connect you with the right people."
       categories={CATEGORIES}
       initialValues={{ enquiryType: "general_information" }}
-      submitLabel="Send enquiry"
+      submitLabel="Submit enquiry"
       bottomSlot={<ContactBottomSlot siteContact={siteContactRes} />}
     />
   );

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { PublicContentItem } from "@/lib/api";
 import { parseCmsPrimaryNav } from "@/lib/cms";
 import { PARTNERSHIPS_MENU, SOLUTIONS_MENU } from "@/lib/content";
@@ -133,6 +133,20 @@ export default function Header({
 
   const toggleDropdown = (key: Exclude<DropdownKey, null>) => {
     setOpenDropdown((prev) => (prev === key ? null : key));
+  };
+
+  const handleAnchorLinkClick = (href: string, onClose: () => void) => {
+    onClose();
+    const hashIndex = href.indexOf("#");
+    if (hashIndex === -1) return;
+    const targetPath = href.slice(0, hashIndex) || "/";
+    const targetId = href.slice(hashIndex + 1);
+    if (pathname === targetPath && targetId && typeof document !== "undefined") {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
   };
 
   return (
@@ -327,7 +341,11 @@ export default function Header({
                               <li key={menuItem.href}>
                                 <Link
                                   href={menuItem.href}
-                                  onClick={() => setOpenDropdown(null)}
+                                  onClick={() =>
+                                    handleAnchorLinkClick(menuItem.href, () =>
+                                      setOpenDropdown(null)
+                                    )
+                                  }
                                   className="group block px-4 py-3 hover:bg-soft"
                                 >
                                   <p className="font-heading text-sm font-semibold text-navy group-hover:text-magenta">
@@ -364,14 +382,10 @@ export default function Header({
             })}
 
             <Link
-              href="/partnerships/apply"
-              className="group relative ml-4 hidden items-center justify-center border border-white/40 bg-transparent px-4 py-2 text-[13.5px] font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/10 lg:inline-flex xl:ml-6"
+              href="/contact"
+              className="ml-4 hidden items-center justify-center rounded-sm border border-white/40 bg-transparent px-4 py-2 text-[13.5px] font-medium text-white transition-colors duration-200 hover:border-white hover:bg-white/10 lg:inline-flex xl:ml-6"
             >
-              <span>Partnerships</span>
-              <ArrowUpRight
-                className="ml-1.5 h-3.5 w-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
+              <span>Contact Us</span>
             </Link>
           </nav>
 
@@ -512,7 +526,11 @@ export default function Header({
                       <li key={menuItem.href}>
                         <Link
                           href={menuItem.href}
-                          onClick={() => setMobileOpen(false)}
+                          onClick={() =>
+                            handleAnchorLinkClick(menuItem.href, () =>
+                              setMobileOpen(false)
+                            )
+                          }
                           className="block py-1.5 text-sm text-navy2 hover:text-navy"
                         >
                           {menuItem.label}
@@ -541,15 +559,11 @@ export default function Header({
             </ul>
 
             <Link
-              href="/partnerships/apply"
+              href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 border border-navy bg-navy px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-magenta"
+              className="mt-5 flex min-h-[48px] w-full items-center justify-center rounded-sm border border-navy bg-transparent px-4 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-navy hover:text-white"
             >
-              <span>Partnerships</span>
-              <ArrowUpRight
-                className="h-4 w-4"
-                aria-hidden="true"
-              />
+              <span>Contact Us</span>
             </Link>
           </div>
         </nav>

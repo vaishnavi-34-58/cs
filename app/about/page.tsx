@@ -164,31 +164,17 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Core Principles & Commitments (Five-Column Numbered Process Cards) */}
+      {/* 5. Core Principles & Commitments (Interactive Expandable Standards Cards) */}
       <section
         id="principles"
-        className="relative scroll-mt-32 overflow-hidden border-y border-line/60 bg-gradient-to-b from-[#F8F9FE] via-[#FCFCFE] to-[#F5F6FC] text-navy"
+        className="scroll-mt-32 border-y border-navy/10 bg-white text-navy"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-0 h-80 w-80 rounded-full bg-[#635BFF]/5 blur-3xl"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-orange/5 blur-3xl"
-        />
-
-        <div className="shell relative z-10 py-12 sm:py-14 lg:py-16">
+        <div className="shell py-12 sm:py-14 lg:py-16">
           {/* Centered Section Header */}
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="font-heading text-2xl font-extrabold tracking-tight text-navy sm:text-3xl lg:text-4xl">
               Clear standards guiding every project
             </h2>
-
-            <p className="mt-3.5 text-[15px] sm:text-base leading-relaxed text-navy2">
-              Five clear commitments that guide how we define project goals,
-              review delivery partners, and deliver results.
-            </p>
           </div>
 
           {/* Five-Column Numbered Process Cards */}

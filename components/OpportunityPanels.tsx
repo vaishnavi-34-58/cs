@@ -147,30 +147,13 @@ export function OpportunityPanels({
                 </p>
 
                 <div
-                  className={`pointer-events-auto mt-5 flex flex-wrap items-center gap-4 border-t pt-4 ${theme.border}`}
+                  className={`pointer-events-auto mt-5 flex flex-wrap items-center border-t pt-4 ${theme.border}`}
                 >
                   <Link
                     href={`/services/${item.serviceSlug}`}
-                    className="inline-flex min-h-[38px] items-center gap-2 bg-white px-4 py-2 text-xs font-semibold text-navy transition-colors hover:bg-warm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-semibold text-white/95 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     <span>Explore capability</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    href={`/project-opportunities?category=${encodeURIComponent(
-                      item.serviceSlug === "erp-solutions"
-                        ? "erp_implementation"
-                        : item.serviceSlug === "web-applications-and-business-portals"
-                          ? "web_app_development"
-                          : item.serviceSlug === "medical-coding-and-billing"
-                            ? "medical_coding_billing"
-                            : item.serviceSlug === "banking-kyc-operations"
-                              ? "banking_kyc"
-                              : "document_processing"
-                    )}`}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-semibold text-white/90 hover:text-white"
-                  >
-                    <span>Submit scope</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>

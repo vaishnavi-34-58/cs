@@ -7,7 +7,7 @@ export function ServicesNewfrontHero() {
   return (
     <section
       aria-label="Enterprise solutions overview"
-      className="relative overflow-hidden bg-[#0A0E17] text-white min-h-[580px] lg:min-h-[640px] xl:min-h-[700px] flex items-center py-14 sm:py-16 lg:py-20 xl:py-24"
+      className="relative overflow-hidden bg-[#0A0E17] py-10 text-white sm:py-12 lg:py-14"
     >
       {/* Subtle Curved Wireframe Pattern inspired by NEWFRONT reference */}
       <svg
@@ -76,13 +76,8 @@ export function ServicesNewfrontHero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           {/* Left-Side Content */}
           <div className="lg:col-span-7 xl:col-span-7">
-            {/* Introductory Eyebrow */}
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
-              Coral Swift · Enterprise Solutions
-            </p>
-
             {/* Oversized Elegant Heading */}
-            <h1 className="mt-4 font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-xl">
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-xl">
               Technology that <br />
               <span className="font-normal text-white/95">
                 enables business

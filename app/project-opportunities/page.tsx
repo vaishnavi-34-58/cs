@@ -85,7 +85,7 @@ function buildSteps(categoryOptions: SelectOption[]): Step[] {
       fields: [
         {
           name: "project_category",
-          label: "Project Category (Illustrative category)",
+          label: "Project category",
           type: "select",
           options: categoryOptions,
           required: true,
@@ -99,8 +99,7 @@ function buildSteps(categoryOptions: SelectOption[]): Step[] {
           maxLength: 4000,
           span: 2,
           placeholder:
-            "Outline the business objective, background context, and expected delivery outcomes",
-          help: "High-level business objective. Do not include patient, banking, or personal financial data.",
+            "Outline the business objective, context, and expected delivery outcomes",
         },
         {
           name: "scope",

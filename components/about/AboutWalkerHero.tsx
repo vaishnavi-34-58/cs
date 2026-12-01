@@ -1,35 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { isExternalImageUrl } from "@/lib/cms";
 import { IMAGES } from "@/lib/images";
-
-const BOTTOM_NAV_CARDS = [
-  {
-    label: "Vision & Mission",
-    href: "#purpose",
-  },
-  {
-    label: "Core Principles",
-    href: "#principles",
-  },
-  {
-    label: "Operating Model",
-    href: "#operating-model",
-  },
-  {
-    label: "Delivery Corridor",
-    href: "#corridor",
-  },
-  {
-    label: "Explore Solutions",
-    href: "/services",
-  },
-  {
-    label: "Review Partnerships",
-    href: "/partnerships",
-  },
-];
 
 export function AboutWalkerHero({
   cmsTitle,
@@ -49,7 +22,7 @@ export function AboutWalkerHero({
     <section
       id="overview"
       aria-label="About Coral Swift overview"
-      className="relative overflow-hidden bg-[#061028] text-white min-h-[calc(100vh-80px)] flex flex-col justify-between pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-10"
+      className="relative overflow-hidden bg-[#061028] text-white min-h-[540px] sm:min-h-[600px] lg:min-h-[calc(100vh-80px)] flex items-center py-14 sm:py-20 lg:py-24"
     >
       {/* Full-bleed background corporate team photograph */}
       <div className="absolute inset-0 z-0">
@@ -58,7 +31,7 @@ export function AboutWalkerHero({
           <img
             src={heroSrc}
             alt={heroAlt}
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[center_30%] brightness-[1.06] contrast-[1.04]"
           />
         ) : (
           <Image
@@ -67,25 +40,23 @@ export function AboutWalkerHero({
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[center_30%] brightness-[1.06] contrast-[1.04]"
           />
         )}
-        {/* Dark Navy-Blue Overlay allowing the image to remain visible beneath */}
+        {/* Subtle navy readability scrim concentrated behind left text while letting the photo stand out */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#061028]/95 via-[#061028]/85 to-[#061028]/70"
+          className="absolute inset-0 bg-gradient-to-r from-[#061028]/75 via-[#061028]/35 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#061028] via-transparent to-[#061028]/60"
+          className="absolute inset-0 bg-gradient-to-t from-[#061028]/35 via-transparent to-[#061028]/15"
         />
       </div>
 
       {/* Main Content Area */}
-      <div className="shell relative z-10 w-full flex-1 flex flex-col justify-between">
-        {/* Top/Middle Section */}
-        <div className="pt-4 sm:pt-6">
-          <div className="max-w-3xl">
+      <div className="shell relative z-10 w-full">
+        <div className="max-w-3xl">
             {/* Main Elegant Heading */}
             <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-2xl">
               {cmsTitle ? (
@@ -114,34 +85,6 @@ export function AboutWalkerHero({
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Horizontal Navigation Section */}
-        <div className="mt-12 sm:mt-14 lg:mt-16 pt-5">
-          {/* Section Label & Thin Horizontal Line */}
-          <div className="flex items-center gap-4 mb-4">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/90 shrink-0">
-              About Coral Swift
-            </span>
-            <div className="h-px bg-white/20 flex-1" />
-          </div>
-
-          {/* Compact Horizontal Cards in One Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-            {BOTTOM_NAV_CARDS.map((card) => (
-              <Link
-                key={card.label}
-                href={card.href}
-                className="group flex items-center justify-between gap-2 rounded border border-white/15 bg-navy/60 px-3.5 py-3 backdrop-blur-sm transition-all hover:border-orange/60 hover:bg-navy/85 hover:shadow-md"
-              >
-                <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white/90 group-hover:text-orange transition-colors">
-                  {card.label}
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-orange/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange shrink-0" />
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
     </section>

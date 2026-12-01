@@ -1,22 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { IMAGES } from "@/lib/images";
 
 export type QualificationTrack = {
   key: string;
-  index: string; // e.g. "01"
+  index: string;
   tag?: string;
   title: string;
   shortSummary: string;
+  detailsParagraph: string;
   supportingLabel: string;
   href: string;
   cta: string;
-  matrix: {
-    profile: string;
-    governance: string;
-    reviewFocus: string;
+  image: {
+    src: string;
+    alt: string;
   };
 };
 
@@ -25,54 +27,48 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
     key: "strategic_merger_integration",
     index: "01",
     tag: "",
-    title: "Strategic merger / integration",
+    title: "Strategic Merger / Integration",
     shortSummary: "Confidential leadership discussions for long-term collaboration.",
+    detailsParagraph:
+      "Designed for established IT or operations firms exploring closer collaboration, international reach, or mergers. Proposals undergo a confidential leadership review supported by mutual NDA, legal review, and financial checks.",
     supportingLabel: "CONFIDENTIAL EXECUTIVE REVIEW",
     href: "/strategic-discussions",
     cta: "Start a confidential discussion",
-    matrix: {
-      profile:
-        "Established IT or operations firms exploring closer collaboration, international reach, or mergers.",
-      governance:
-        "Confidential leadership review under mutual NDA, legal review, and financial checks.",
-      reviewFocus:
-        "Leadership vision, market compatibility, operational experience, and corporate governance standards.",
+    image: {
+      src: IMAGES.strategicHero.src,
+      alt: IMAGES.strategicHero.alt,
     },
   },
   {
     key: "direct_project_engagement",
     index: "02",
     tag: "",
-    title: "Direct project delivery",
+    title: "Direct Project Delivery",
     shortSummary: "Direct project delivery for established partner teams.",
-    supportingLabel: "PROPOSED CRITERIA APPLY",
+    detailsParagraph:
+      "Built for financially established delivery partners ready to manage full client projects from start to finish. Standard criteria apply: 3+ operating years, 50+ staff, and an INR 2 crore annual revenue benchmark.",
+    supportingLabel: "",
     href: "/partnerships/apply",
     cta: "Apply for direct delivery",
-    matrix: {
-      profile:
-        "Financially established delivery partners ready to manage full client projects from start to finish.",
-      governance:
-        "Standard criteria apply: 3+ operating years, 50+ staff, and INR 2 crore annual revenue benchmark.",
-      reviewFocus:
-        "Verified business scale, two client references, team availability, and secure infrastructure.",
+    image: {
+      src: IMAGES.partnershipDirect.src,
+      alt: IMAGES.partnershipDirect.alt,
     },
   },
   {
     key: "vendor_subcontracting",
     index: "03",
     tag: "",
-    title: "Vendor / subcontracting",
+    title: "Vendor / Subcontracting",
     shortSummary: "Focused project modules for specialized teams.",
-    supportingLabel: "DOMAIN & SERVICE STANDARDS",
+    detailsParagraph:
+      "Suited to specialized technical teams and operational units seeking focused project modules with clear service standards. Engagements operate under subcontractor agreements based on technical skill review and agreed service levels.",
+    supportingLabel: "",
     href: "/partnerships/apply",
     cta: "Apply as a vendor partner",
-    matrix: {
-      profile:
-        "Specialized technical teams and operational units seeking focused project modules with clear service standards.",
-      governance:
-        "Subcontractor agreements based on technical skill review and agreed service levels.",
-      reviewFocus:
-        "Technical skill in relevant tools or operations, dependable turnaround times, and quality controls.",
+    image: {
+      src: IMAGES.partnershipVendor.src,
+      alt: IMAGES.partnershipVendor.alt,
     },
   },
 ] as const;
@@ -85,20 +81,12 @@ export function QualificationPostureVerticalTabs({
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const activeTrack = tracks[selectedIndex] ?? tracks[0];
 
-  const handlePrev = useCallback(() => {
-    setSelectedIndex((prev) => (prev - 1 + tracks.length) % tracks.length);
-  }, [tracks.length]);
-
-  const handleNext = useCallback(() => {
-    setSelectedIndex((prev) => (prev + 1) % tracks.length);
-  }, [tracks.length]);
-
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent, index: number) => {
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         e.preventDefault();
         setSelectedIndex((index + 1) % tracks.length);
-      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
         e.preventDefault();
         setSelectedIndex((index - 1 + tracks.length) % tracks.length);
       } else if (e.key === "Home") {
@@ -114,142 +102,107 @@ export function QualificationPostureVerticalTabs({
 
   return (
     <section
-      id="compare-posture"
-      aria-label="Compare qualification posture across tracks"
-      className="bg-white text-navy"
+      id="criteria"
+      aria-label="Partner Requirements"
+      className="scroll-mt-24 border-y border-navy/10 bg-[#FAF9F6] py-14 sm:py-16 lg:py-20 text-navy"
     >
-      <div className="shell py-10 sm:py-12 lg:py-14">
-        {/* Two-Column Balanced Layout: Left Tracks (~40%) + Right Details Panel (~60%) */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
-          {/* LEFT SIDE: Minimal vertical tracks on light background */}
-          <div
-            aria-label="Partnership qualification tracks"
-            className="flex flex-col justify-between border-y border-navy/15 lg:col-span-5"
-          >
-            {tracks.map((track, idx) => {
-              const isSelected = idx === selectedIndex;
-              const tabId = `track-tab-${track.key}`;
-              const panelId = `track-panel-${track.key}`;
+      <div className="shell max-w-7xl mx-auto">
+        {/* Section Eyebrow */}
+        <div className="max-w-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-orange">
+            PARTNER REQUIREMENTS
+          </p>
+        </div>
 
-              return (
-                <div
-                  key={track.key}
-                  className="border-b border-navy/15 last:border-b-0"
+        {/* Horizontal Three-Pathway Selector */}
+        <div
+          role="tablist"
+          aria-label="Partner pathways"
+          className="mt-5 grid grid-cols-1 border-b border-navy/15 sm:mt-6 sm:grid-cols-3"
+        >
+          {tracks.map((track, idx) => {
+            const isSelected = idx === selectedIndex;
+            const tabId = `track-tab-${track.key}`;
+            const panelId = `track-panel-${track.key}`;
+
+            return (
+              <button
+                key={track.key}
+                id={tabId}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls={panelId}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setSelectedIndex(idx)}
+                onKeyDown={(e) => handleKeyDown(e, idx)}
+                className={`relative border-b-2 px-2 py-4 text-left sm:text-center transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange sm:px-4 sm:py-5 ${
+                  isSelected
+                    ? "border-orange text-navy"
+                    : "border-transparent text-navy/80 hover:text-navy"
+                }`}
+              >
+                <span
+                  className={`block font-heading text-base tracking-tight sm:text-[17px] ${
+                    isSelected ? "font-bold text-navy" : "font-semibold text-navy/80"
+                  }`}
                 >
-                  <button
-                    id={tabId}
-                    type="button"
-                    aria-pressed={isSelected}
-                    aria-controls={panelId}
-                    onMouseEnter={() => setSelectedIndex(idx)}
-                    onFocus={() => setSelectedIndex(idx)}
-                    onClick={() => setSelectedIndex(idx)}
-                    onKeyDown={(e) => handleKeyDown(e, idx)}
-                    className={`group relative flex w-full items-start gap-4 py-7 sm:py-8 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange cursor-pointer ${
-                      isSelected ? "opacity-100" : "opacity-60 hover:opacity-90"
-                    }`}
-                  >
-                    {/* Content Block */}
-                    <div className="pl-5 sm:pl-6 w-full">
-                      {/* Main Title */}
-                      <h3
-                        className={`font-heading text-xl sm:text-2xl font-bold transition-colors duration-200 ${
-                          isSelected
-                            ? "text-navy"
-                            : "text-navy/40 group-hover:text-navy/70"
-                        }`}
-                      >
-                        {track.title}
-                      </h3>
+                  {track.title}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-                      {/* Short Summary */}
-                      <p
-                        className={`mt-1.5 text-xs sm:text-sm leading-relaxed transition-colors duration-200 ${
-                          isSelected
-                            ? "text-navy2"
-                            : "text-navy/40 group-hover:text-navy/60"
-                        }`}
-                      >
-                        {track.shortSummary}
-                      </p>
-                    </div>
-                  </button>
-                </div>
-              );
-            })}
+        {/* Selected Pathway Two-Column Content */}
+        <div
+          id={`track-panel-${activeTrack.key}`}
+          role="tabpanel"
+          aria-labelledby={`track-tab-${activeTrack.key}`}
+          className="mt-10 grid grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-12 lg:items-center lg:gap-12"
+        >
+          {/* Left Column: Heading, Intro, Cohesive Paragraph & CTA */}
+          <div className="lg:col-span-6">
+            {activeTrack.supportingLabel && (
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-orange">
+                {activeTrack.supportingLabel}
+              </p>
+            )}
+
+            <h3 className="font-heading text-2xl font-bold leading-snug tracking-tight text-navy sm:text-3xl lg:text-[34px]">
+              {activeTrack.title}
+            </h3>
+
+            <p className="mt-3 text-base font-medium leading-relaxed text-navy sm:text-lg">
+              {activeTrack.shortSummary}
+            </p>
+
+            <p className="mt-4 max-w-xl text-sm leading-[1.75] text-navy2 sm:text-[15.5px]">
+              {activeTrack.detailsParagraph}
+            </p>
+
+            <div className="mt-8">
+              <Link
+                href={activeTrack.href}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-orange px-7 py-2.5 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+              >
+                <span>{activeTrack.cta}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
-          {/* RIGHT SIDE: Qualification details panel on clean page background */}
-          <div className="lg:col-span-7">
-            <div
-              id={`track-panel-${activeTrack.key}`}
-              role="region"
-              aria-live="polite"
-              aria-labelledby={`track-tab-${activeTrack.key}`}
-              className="flex min-h-[440px] lg:min-h-[460px] h-full flex-col justify-between overflow-hidden rounded-2xl border border-navy/15 bg-[#FAFBFD] p-6 sm:p-8 shadow-sm transition-all duration-300"
-            >
-              {/* Top Controls Row */}
-              <div className="flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous qualification track"
-                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-navy/20 bg-white text-navy shadow-xs transition-colors duration-200 hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next qualification track"
-                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-navy bg-navy text-white shadow-xs transition-colors duration-200 hover:border-orange hover:bg-orange hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-                </button>
-              </div>
-
-              {/* Center Content: Title & 2 Supporting Information Blocks */}
-              <div className="my-6">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-orange">
-                  {activeTrack.supportingLabel}
-                </span>
-
-                <h3 className="mt-1.5 font-heading text-2xl sm:text-3xl font-bold text-navy">
-                  {activeTrack.title}
-                </h3>
-
-                {/* Two Supporting Information Blocks: Intended Profile & Governance */}
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-navy/10 bg-white p-5 shadow-xs">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-orange">
-                      Intended Profile
-                    </p>
-                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-navy2">
-                      {activeTrack.matrix.profile}
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-navy/10 bg-white p-5 shadow-xs">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-magenta">
-                      Qualification &amp; Governance
-                    </p>
-                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-navy2">
-                      {activeTrack.matrix.governance}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Row: Action Button */}
-              <div className="flex justify-end border-t border-navy/10 pt-5 mt-2">
-                <Link
-                  href={activeTrack.href}
-                  className="inline-flex min-h-[42px] items-center gap-2 rounded-md bg-orange px-5 py-2.5 text-xs sm:text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
-                >
-                  <span>{activeTrack.cta}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
+          {/* Right Column: Supporting Photograph */}
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-navy/10 bg-navy/5">
+              <Image
+                key={activeTrack.key}
+                src={activeTrack.image.src}
+                alt={activeTrack.image.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>

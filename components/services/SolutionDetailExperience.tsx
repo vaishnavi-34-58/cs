@@ -9,10 +9,11 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import type { ServiceDetail } from "@/lib/services-data";
+import { getServiceImage, type ServiceDetail } from "@/lib/services-data";
 import { getServicePresentationData } from "@/lib/services-presentation-data";
 import { getSolutionDetailCopy } from "@/lib/solution-detail-copy";
 import { getServiceCapabilityCards } from "@/components/services/ServiceSplitScreenSection";
+import { SolutionDetailHero } from "@/components/services/SolutionDetailHero";
 
 interface SolutionDetailExperienceProps {
   service: ServiceDetail;
@@ -34,6 +35,7 @@ export function SolutionDetailExperience({
   const capabilities = getServiceCapabilityCards(service);
   const presentation = getServicePresentationData(service.slug);
   const detailCopy = getSolutionDetailCopy(service);
+  const identityImage = getServiceImage(service.slug);
   const categories = presentation?.categories ?? [];
   const [activeCatId, setActiveCatId] = useState<string>(
     categories[0]?.id ?? ""
@@ -44,7 +46,14 @@ export function SolutionDetailExperience({
 
   return (
     <>
-      {/* 1. Key Capabilities — First content section on individual solution pages */}
+      {/* 0. Dark Navy Individual Solution Hero with Centered Overlapping Visual */}
+      <SolutionDetailHero
+        service={service}
+        heroImage={identityImage}
+        description={detailCopy.identitySummary}
+      />
+
+      {/* 1. Key Capabilities — What This Service Covers */}
       <section
         id="capabilities"
         aria-label="What This Service Covers"
@@ -52,9 +61,9 @@ export function SolutionDetailExperience({
       >
         <div className="shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-navy leading-[1.15]">
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-navy leading-[1.15]">
               What This Service Covers
-            </h1>
+            </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-navy2/85">
               {detailCopy.summary}
             </p>

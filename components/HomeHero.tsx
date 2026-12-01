@@ -1,11 +1,154 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { isExternalImageUrl, type CmsHeroData } from "@/lib/cms";
-import { IMAGES } from "@/lib/images";
 
+type ShowcaseTile = {
+  src: string;
+  alt: string;
+  aspectClass: string;
+};
+
+type ShowcaseColumn = {
+  id: string;
+  directionClass: "animate-hero-marquee-up" | "animate-hero-marquee-down";
+  duration: string;
+  desktopOnly?: boolean;
+  tiles: ShowcaseTile[];
+};
+
+/**
+ * Exclusive image collection curated solely for the Home page hero showcase.
+ * None of these assets are reused in other sections or pages.
+ */
+const HERO_SHOWCASE_COLUMNS: ShowcaseColumn[] = [
+  {
+    id: "col-left",
+    directionClass: "animate-hero-marquee-up",
+    duration: "38s",
+    tiles: [
+      {
+        src: "/images/hero-showcase-01.jpg",
+        alt: "Modern enterprise data center corridor with brushed-aluminum and dark-slate server racks",
+        aspectClass: "aspect-[4/3]",
+      },
+      {
+        src: "/images/hero-showcase-02.jpg",
+        alt: "Dual-monitor software engineering workstation displaying dark-mode code architecture in daylight",
+        aspectClass: "aspect-[4/5]",
+      },
+      {
+        src: "/images/hero-showcase-03.jpg",
+        alt: "Architectural 3D model of interconnected ceramic and smoked-glass distributed cloud nodes",
+        aspectClass: "aspect-[4/3]",
+      },
+      {
+        src: "/images/hero-showcase-04.jpg",
+        alt: "Curved ultrawide display in a network operations studio showing global telemetry charts",
+        aspectClass: "aspect-[5/4]",
+      },
+    ],
+  },
+  {
+    id: "col-middle",
+    directionClass: "animate-hero-marquee-down",
+    duration: "44s",
+    tiles: [
+      {
+        src: "/images/hero-showcase-05.jpg",
+        alt: "Structured white and navy fiber-optic patch cables connected to enterprise network switches",
+        aspectClass: "aspect-[4/5]",
+      },
+      {
+        src: "/images/hero-showcase-06.jpg",
+        alt: "Three systems engineers reviewing cloud architecture diagrams in a sunlit glass technology lab",
+        aspectClass: "aspect-[4/3]",
+      },
+      {
+        src: "/images/hero-showcase-07.jpg",
+        alt: "Layered frosted glass planes over deep-navy geometric routing traces and copper nodes",
+        aspectClass: "aspect-[5/4]",
+      },
+      {
+        src: "/images/hero-showcase-08.jpg",
+        alt: "Analyst reviewing enterprise business intelligence charts and operational metrics on a laptop",
+        aspectClass: "aspect-[4/3]",
+      },
+    ],
+  },
+  {
+    id: "col-right",
+    directionClass: "animate-hero-marquee-up",
+    duration: "50s",
+    desktopOnly: true,
+    tiles: [
+      {
+        src: "/images/hero-showcase-09.jpg",
+        alt: "Isometric arrangement of modular brushed-aluminum compute blades and navy storage blocks",
+        aspectClass: "aspect-[4/3]",
+      },
+      {
+        src: "/images/hero-showcase-10.jpg",
+        alt: "Sunlit developer workstation with a vertical test-log display and build pipeline laptop",
+        aspectClass: "aspect-[4/5]",
+      },
+      {
+        src: "/images/hero-showcase-11.jpg",
+        alt: "Minimalist technology operations corridor with acoustic glass and secure server suite entrance",
+        aspectClass: "aspect-[5/4]",
+      },
+      {
+        src: "/images/hero-showcase-12.jpg",
+        alt: "Two software systems architects collaborating on a system flow diagram at a wood studio bench",
+        aspectClass: "aspect-[4/3]",
+      },
+    ],
+  },
+];
+
+function ShowcaseTileMedia({
+  tile,
+  decorative,
+  priority,
+}: {
+  tile: ShowcaseTile;
+  decorative: boolean;
+  priority: boolean;
+}) {
+  const imageAlt = decorative ? "" : tile.alt;
+
+  if (isExternalImageUrl(tile.src)) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={tile.src}
+        alt={imageAlt}
+        className="h-full w-full object-cover"
+      />
+    );
+  }
+
+  return (
+    <Image
+      src={tile.src}
+      alt={imageAlt}
+      fill
+      priority={priority}
+      sizes="(max-width: 1024px) 45vw, 20vw"
+      quality={85}
+      className="object-cover"
+    />
+  );
+}
+
+/**
+ * Split-screen Home hero pairing CoralSwift's editorial positioning and CTAs
+ * on the left with a multi-column vertical capability showcase on the right.
+ */
 export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
-  const headlineLine1 = cmsHero?.headlineLine1 || "Connecting Global Opportunities";
+  const headlineLine1 =
+    cmsHero?.headlineLine1 || "Connecting Global Opportunities";
   const headlineLine2 = cmsHero
     ? cmsHero.headlineLine2
     : "with Delivery Excellence";
@@ -20,103 +163,116 @@ export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
     label: "Become a Partner",
     href: "/partnerships/apply",
   };
-  const heroSrc = cmsHero?.imageSrc || IMAGES.homeHero.src;
-  const heroAlt = cmsHero?.imageAlt || IMAGES.homeHero.alt;
+
+  const columns: ShowcaseColumn[] = cmsHero?.imageSrc
+    ? HERO_SHOWCASE_COLUMNS.map((col, idx) =>
+        idx === 0
+          ? {
+              ...col,
+              tiles: [
+                {
+                  src: cmsHero.imageSrc!,
+                  alt:
+                    cmsHero.imageAlt ||
+                    "Enterprise technology infrastructure showcase",
+                  aspectClass: "aspect-[4/3]",
+                },
+                ...col.tiles.slice(1),
+              ],
+            }
+          : col
+      )
+    : HERO_SHOWCASE_COLUMNS;
 
   return (
     <section
       aria-label="CoralSwift Overview"
-      className="relative isolate flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#06081B] text-white"
+      className="bg-[#080B2E] px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8"
     >
-      {/* Background Corporate Collaboration Photograph */}
-      {isExternalImageUrl(heroSrc) ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={heroSrc}
-          alt={heroAlt}
-          className="absolute inset-0 h-full w-full object-cover object-[center_30%] pointer-events-none select-none"
-        />
-      ) : (
-        <Image
-          src={heroSrc}
-          alt={heroAlt}
-          fill
-          priority
-          sizes="100vw"
-          quality={90}
-          className="object-cover object-[center_30%] pointer-events-none select-none"
-        />
-      )}
+      <div className="mx-auto max-w-[1380px] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_24px_64px_rgba(0,0,0,0.35)] sm:rounded-3xl">
+        <div className="grid grid-cols-1 items-stretch lg:grid-cols-[minmax(0,45%)_minmax(0,55%)]">
+          {/* Left Side (~45%): Static editorial heading, supporting copy, and primary CTAs */}
+          <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12 lg:py-14 xl:px-14">
+            <h1 className="font-heading text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] text-navy sm:text-[2.65rem] lg:text-[2.85rem] xl:text-[3.35rem]">
+              <span className="block">{headlineLine1}</span>
+              {headlineLine2 && (
+                <span className="mt-1 block bg-gradient-to-r from-[#D8561A] via-[#C83B38] to-[#BC206B] bg-clip-text text-transparent">
+                  {headlineLine2}
+                </span>
+              )}
+            </h1>
 
-      {/* Layered Sophisticated Overlays — Denara Group Cinematic Reference */}
-      {/* 1. Base dark tone */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[#06081B]/60 pointer-events-none"
-      />
+            <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.65] text-navy2/80 text-pretty sm:mt-6 sm:text-[17px]">
+              {supportingText}
+            </p>
 
-      {/* 2. Directional horizontal gradient for left-aligned text legibility */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#06081B]/95 via-[#06081B]/75 to-[#06081B]/30 pointer-events-none"
-      />
+            <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-9 sm:gap-4">
+              <Link
+                href={primaryCta.href}
+                className="group inline-flex items-center gap-2.5 rounded-lg bg-navy px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-magenta"
+              >
+                <span>{primaryCta.label}</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
 
-      {/* 3. Subtle vertical gradient for nav clearance and bottom transition */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#06081B]/70 via-transparent to-[#06081B]/90 pointer-events-none"
-      />
+              <Link
+                href={secondaryCta.href}
+                className="group inline-flex items-center gap-2.5 rounded-lg border border-navy/20 bg-[#FAF8F4] px-6 py-3.5 text-sm font-semibold text-navy transition-all duration-200 hover:border-orange hover:bg-orange/10"
+              >
+                <span>{secondaryCta.label}</span>
+                <ArrowUpRight
+                  className="h-4 w-4 text-navy/75 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
 
-      {/* Top spacer for transparent navigation clearance */}
-      <div aria-hidden="true" className="h-20 sm:h-24 lg:h-28 shrink-0" />
-
-      {/* Hero Content Container */}
-      <div className="relative shell my-auto w-full py-12 sm:py-16 lg:py-20">
-        <div className="max-w-5xl xl:max-w-6xl">
-          {/* Headline in Plus Jakarta Sans with intentional editorial line breaks */}
-          <h1
-            className="font-heading font-bold text-white text-[2.25rem] xs:text-[2.65rem] sm:text-[3.25rem] md:text-[3.75rem] lg:text-[4.25rem] xl:text-[4.75rem] 2xl:text-[5.25rem] leading-[1.08] tracking-[-0.02em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)]"
+          {/* Right Side (~55%): Multi-column continuously scrolling image showcase */}
+          <div
+            role="region"
+            aria-label="IT and business operations capability showcase"
+            className="hero-showcase-group relative h-[320px] overflow-hidden border-t border-navy/10 bg-[#FAF8F4] p-3 sm:h-[400px] sm:p-4 lg:h-[540px] lg:border-l lg:border-t-0 xl:h-[580px]"
           >
-            <span className="block whitespace-normal lg:whitespace-nowrap">{headlineLine1}</span>
-            {headlineLine2 && (
-              <span className="block font-medium text-white/95">{headlineLine2}</span>
-            )}
-          </h1>
-
-          {/* Supporting text in Manrope */}
-          <p className="mt-6 sm:mt-8 max-w-xl text-base sm:text-lg lg:text-[1.125rem] font-sans font-normal leading-relaxed text-white/85 text-pretty drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)]">
-            {supportingText}
-          </p>
-
-          {/* Minimal, restrained CTA treatment */}
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
-            <Link
-              href={primaryCta.href}
-              className="group inline-flex items-center gap-2.5 bg-white px-6 py-3.5 text-sm font-medium text-navy transition-all duration-200 hover:bg-white/90 hover:shadow-[0_4px_24px_rgba(255,255,255,0.18)]"
-            >
-              <span>{primaryCta.label}</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </Link>
-
-            <Link
-              href={secondaryCta.href}
-              className="group inline-flex items-center gap-2.5 border border-white/40 bg-white/5 backdrop-blur-sm px-6 py-3.5 text-sm font-medium text-white transition-all duration-200 hover:border-white hover:bg-white/15"
-            >
-              <span>{secondaryCta.label}</span>
-              <ArrowUpRight
-                className="h-4 w-4 text-white/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+            <div className="grid h-full grid-cols-2 gap-3 overflow-hidden sm:gap-3.5 lg:grid-cols-3">
+              {columns.map((column, colIdx) => (
+                <div
+                  key={column.id}
+                  className={`relative h-full overflow-hidden ${
+                    column.desktopOnly ? "hidden lg:block" : ""
+                  }`}
+                >
+                  <div
+                    className={`hero-marquee-track ${column.directionClass} flex flex-col gap-3 pb-3 sm:gap-3.5 sm:pb-3.5`}
+                    style={
+                      { "--marquee-duration": column.duration } as CSSProperties
+                    }
+                  >
+                    {[false, true].map((isDuplicate) =>
+                      column.tiles.map((tile, tileIdx) => (
+                        <div
+                          key={`${column.id}-${isDuplicate ? "dup" : "src"}-${tileIdx}`}
+                          aria-hidden={isDuplicate || undefined}
+                          className={`relative w-full shrink-0 overflow-hidden rounded-xl border border-navy/10 bg-white shadow-sm ${tile.aspectClass}`}
+                        >
+                          <ShowcaseTileMedia
+                            tile={tile}
+                            decorative={isDuplicate}
+                            priority={!isDuplicate && colIdx < 2 && tileIdx < 2}
+                          />
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Bottom breathing space */}
-      <div aria-hidden="true" className="h-8 sm:h-12 lg:h-16 shrink-0" />
     </section>
   );
 }
