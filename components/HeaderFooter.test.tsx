@@ -131,6 +131,86 @@ describe("Footer", () => {
     expect(
       screen.queryByText(/© Coral Swift\. All rights reserved\./i)
     ).not.toBeInTheDocument();
+
+    // When /api/v1/site/contact is empty or omitted, no empty contact box appears
+    expect(screen.queryByLabelText("Contact information")).not.toBeInTheDocument();
+  });
+
+  it("renders CMS contact details in Footer when populated and handles empty data gracefully", () => {
+    render(
+      <Footer
+        siteContact={{
+          ok: true,
+          status: 200,
+          message: "ok",
+          data: {
+            email: "contact@coralswift.example",
+            phone: "+1 555 0199",
+            office_city: "Hyderabad",
+          },
+        }}
+      />
+    );
+
+    const info = screen.getByLabelText("Contact information");
+    expect(info).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "contact@coralswift.example" })
+    ).toHaveAttribute("href", "mailto:contact@coralswift.example");
+    expect(screen.getByRole("link", { name: "+1 555 0199" })).toHaveAttribute(
+      "href",
+      "tel:+15550199"
+    );
+    expect(screen.getByText("Hyderabad")).toBeInTheDocument();
+  });
+
+  it("applies CMS navigation and dynamic CMS services to Header when provided", async () => {
+    const user = userEvent.setup();
+    render(
+      <Header
+        cmsNav={[
+          {
+            slug: "nav-main",
+            content_type: "navigation",
+            title: "Main Nav",
+            summary: null,
+            category: null,
+            tags: [],
+            published_at: null,
+            last_reviewed_at: null,
+            data: {
+              links: [
+                { label: "Home", href: "/" },
+                { label: "Solutions", href: "/services" },
+                { label: "Insights", href: "/insights" },
+              ],
+            },
+          },
+        ]}
+        cmsServices={[
+          {
+            slug: "erp-solutions",
+            content_type: "service",
+            title: "ERP Modernization CMS",
+            summary: null,
+            category: "IT Solutions",
+            tags: [],
+            published_at: null,
+            last_reviewed_at: null,
+          },
+        ]}
+      />
+    );
+
+    expect(screen.getByRole("link", { name: "Insights" })).toHaveAttribute(
+      "href",
+      "/insights"
+    );
+
+    await user.click(screen.getByRole("button", { name: "Solutions" }));
+    expect(
+      screen.getByRole("link", { name: "ERP Modernization CMS" })
+    ).toBeInTheDocument();
   });
 });
 

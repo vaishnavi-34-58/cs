@@ -17,30 +17,38 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 60;
+
 const CATEGORIES: FormCategory[] = [
+  {
+    id: "general",
+    label: "General Enquiry",
+    subtitle: "Use this contact form",
+    value: "general_information",
+  },
   {
     id: "project",
     label: "Project",
     subtitle: "Scope a requirement",
-    value: "services",
+    href: "/project-opportunities",
   },
   {
-    id: "partner",
-    label: "Partner",
+    id: "partnership",
+    label: "Partnership",
     subtitle: "Apply to join",
-    value: "partnership",
+    href: "/partnerships/apply",
   },
   {
     id: "strategic",
-    label: "Strategic",
+    label: "Strategic Discussion",
     subtitle: "Confidential talks",
-    value: "other",
+    href: "/strategic-discussions",
   },
   {
     id: "meeting",
     label: "Meeting",
     subtitle: "Request a call",
-    value: "general_information",
+    href: "/meetings",
   },
 ];
 
@@ -54,10 +62,8 @@ const steps: Step[] = [
         type: "select",
         span: 1,
         options: [
-          { value: "services", label: "IT / Non-IT services enquiry" },
-          { value: "partnership", label: "Partnership question" },
-          { value: "other", label: "Other corporate enquiry" },
           { value: "general_information", label: "General information" },
+          { value: "other", label: "Other corporate enquiry" },
         ],
         required: true,
       },
@@ -149,7 +155,7 @@ export default async function ContactPage() {
       headerTitle="One conversation from demand to delivery"
       headerDescription="Pick the route that matches your goal."
       categories={CATEGORIES}
-      initialValues={{ enquiryType: "services" }}
+      initialValues={{ enquiryType: "general_information" }}
       submitLabel="Send enquiry"
       bottomSlot={<ContactBottomSlot siteContact={siteContactRes} />}
     />

@@ -4,7 +4,8 @@ export interface FormCategory {
   id: string;
   label: string;
   subtitle: string;
-  value: string;
+  value?: string;
+  href?: string;
 }
 
 export type FieldType =

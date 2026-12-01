@@ -4,6 +4,14 @@ import { AboutWalkerHero } from "@/components/about/AboutWalkerHero";
 import { AboutPrinciplesCards } from "@/components/about/AboutPrinciplesCards";
 import { FlipDimensionCards } from "@/components/about/FlipDimensionCards";
 import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBorderDeliveryCorridor";
+import {
+  getPublishedCmsItem,
+  parseCmsBodyToSections,
+  readCmsString,
+  resolveSafeUrl,
+} from "@/lib/cms";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "About",
@@ -17,11 +25,63 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const cmsAbout = await getPublishedCmsItem("about", "page");
+  const cmsData = cmsAbout?.data ?? undefined;
+  const visionCopy =
+    readCmsString(cmsData, "vision") ??
+    "A trusted international network for qualified delivery.";
+  const missionCopy =
+    readCmsString(cmsData, "mission") ??
+    "Careful execution, from initial review to delivery.";
+  const valuesCopy =
+    readCmsString(cmsData, "core_values", "values") ??
+    "Shared trust and accountability across borders.";
+  const cmsSections =
+    cmsAbout && cmsAbout.body.trim()
+      ? parseCmsBodyToSections(cmsAbout.body)
+      : [];
+
   return (
     <>
       {/* 1. Walker & Dunlop-Inspired Editorial Full-Bleed Hero */}
-      <AboutWalkerHero />
+      <AboutWalkerHero
+        cmsTitle={cmsAbout?.title?.trim() || undefined}
+        cmsLead={cmsAbout?.summary?.trim() || undefined}
+        cmsImageSrc={resolveSafeUrl(cmsAbout?.image_url)}
+        cmsImageAlt={cmsAbout?.image_alt?.trim() || undefined}
+      />
+
+      {cmsSections.length > 0 && (
+        <section className="bg-white border-t border-gray-100 py-10 sm:py-12">
+          <div className="shell max-w-4xl space-y-6">
+            {cmsSections.map((sec, idx) => (
+              <div key={sec.heading || idx} className="space-y-3">
+                {sec.heading && (
+                  <h2 className="font-heading text-2xl font-bold text-navy">
+                    {sec.heading}
+                  </h2>
+                )}
+                {sec.paragraphs?.map((p) => (
+                  <p key={p} className="text-sm sm:text-base leading-relaxed text-navy2">
+                    {p}
+                  </p>
+                ))}
+                {sec.bullets && sec.bullets.length > 0 && (
+                  <ul className="space-y-2">
+                    {sec.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2.5 text-sm leading-relaxed text-navy2">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 4. Vision, Mission & Core Values — Three-Column Reference Layout */}
       <section id="purpose" className="scroll-mt-32 bg-white py-14 sm:py-16 lg:py-20 border-t border-gray-100">
@@ -42,7 +102,7 @@ export default function AboutPage() {
                   Vision
                 </h3>
                 <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
-                  A trusted international network for qualified delivery.
+                  {visionCopy}
                 </p>
               </div>
 
@@ -64,7 +124,7 @@ export default function AboutPage() {
                   Mission
                 </h3>
                 <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
-                  Careful execution, from initial review to delivery.
+                  {missionCopy}
                 </p>
               </div>
 
@@ -86,7 +146,7 @@ export default function AboutPage() {
                   Core Values
                 </h3>
                 <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-navy2/90 min-h-[48px]">
-                  Shared trust and accountability across borders.
+                  {valuesCopy}
                 </p>
               </div>
 

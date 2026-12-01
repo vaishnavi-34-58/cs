@@ -55,15 +55,28 @@ export type ContentAttachment = {
   version_label: string | null;
 };
 
+export type PublicContentType =
+  | "article"
+  | "faq"
+  | "page"
+  | "resource"
+  | "hero"
+  | "service"
+  | "industry"
+  | "navigation";
+
 export type PublicContentItem = {
   slug: string;
-  content_type: "article" | "faq" | "page" | "resource";
+  content_type: PublicContentType;
   title: string;
   summary: string | null;
   category: string | null;
   tags: string[];
   published_at: string | null;
   last_reviewed_at: string | null;
+  body_format?: string;
+  data?: Record<string, unknown> | null;
+  attachment?: ContentAttachment | null;
   seo_title?: string | null;
   seo_description?: string | null;
   canonical_url?: string | null;
@@ -163,6 +176,7 @@ export async function fetchBackendGet<T>(
     revalidate?: number | false;
     headers?: Record<string, string>;
     baseUrl?: string;
+    timeoutMs?: number;
   }
 ): Promise<ApiResult<T>> {
   const isLocalhost =
@@ -173,6 +187,13 @@ export async function fetchBackendGet<T>(
     options?.baseUrl ?? (isLocalhost ? "" : API_BASE_URL)
   ).replace(/\/$/, "");
   const url = `${base}${path}`;
+  const controller =
+    typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timeoutId =
+    controller !== null
+      ? setTimeout(() => controller.abort(), options?.timeoutMs ?? 8000)
+      : null;
+
   try {
     const init: RequestInit & { next?: { revalidate: number } } = {
       method: "GET",
@@ -180,15 +201,17 @@ export async function fetchBackendGet<T>(
         Accept: "application/json",
         ...(options?.headers ?? {}),
       },
+      ...(controller ? { signal: controller.signal } : {}),
     };
 
     if (options?.revalidate === false) {
       init.cache = "no-store";
     } else {
-      init.next = { revalidate: options?.revalidate ?? 300 };
+      init.next = { revalidate: options?.revalidate ?? 60 };
     }
 
     const res = await fetch(url, init);
+    if (timeoutId) clearTimeout(timeoutId);
     const contentType = res.headers.get("content-type") ?? "";
     const parsed = contentType.includes("application/json")
       ? await res.json().catch(() => null)
@@ -235,30 +258,32 @@ export async function fetchBackendGet<T>(
       message: "Unable to reach the Coral Swift backend API.",
       code: "NETWORK_ERROR",
     };
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
 }
 
 export function getProjectCategories() {
   return fetchBackendGet<ProjectCategoryItem[]>(
     "/api/v1/catalog/project-categories",
-    { revalidate: 300 }
+    { revalidate: 60 }
   );
 }
 
 export function getPartnerCriteria() {
   return fetchBackendGet<PartnerCriteriaData>(
     "/api/v1/catalog/partner-criteria",
-    { revalidate: 300 }
+    { revalidate: 60 }
   );
 }
 
 export function getSiteContact() {
   return fetchBackendGet<SiteContactData>("/api/v1/site/contact", {
-    revalidate: 300,
+    revalidate: 60,
   });
 }
 
-export function getPublishedContent(type: "article" | "faq" | "page" | "resource") {
+export function getPublishedContent(type: PublicContentType) {
   return fetchBackendGet<PublicContentItem[]>(
     `/api/v1/content?type=${encodeURIComponent(type)}`,
     { revalidate: 60 }
@@ -278,7 +303,7 @@ export function getContentAttachmentUrl(slug: string): string {
 
 export function getContentSitemap() {
   return fetchBackendGet<ContentSitemapItem[]>("/api/v1/content/sitemap", {
-    revalidate: 300,
+    revalidate: 60,
   });
 }
 

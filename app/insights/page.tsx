@@ -7,6 +7,8 @@ import { getPublishedContent } from "@/lib/api";
 import { INSIGHTS_TOPICS } from "@/lib/content";
 import { IMAGES } from "@/lib/images";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: "Insights",
   description:

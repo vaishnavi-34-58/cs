@@ -3,31 +3,45 @@ import { notFound } from "next/navigation";
 import { SolutionDetailExperience } from "@/components/services/SolutionDetailExperience";
 import { SolutionClosingCta } from "@/components/services/SolutionClosingCta";
 import {
+  buildDynamicCmsService,
+  getPublishedCmsItem,
+  mergeCmsService,
+  readCmsString,
+} from "@/lib/cms";
+import {
   SERVICES,
   getServiceBySlug,
   getServiceImage,
 } from "@/lib/services-data";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
   params: { slug: string };
-}): Metadata {
-  const service = getServiceBySlug(params.slug);
+}): Promise<Metadata> {
+  const staticService = getServiceBySlug(params.slug);
+  const cmsService = await getPublishedCmsItem(params.slug, "service");
+  const service = cmsService
+    ? staticService
+      ? mergeCmsService(staticService, cmsService)
+      : buildDynamicCmsService(cmsService)
+    : staticService;
+
   if (!service) return { title: "Service Not Found" };
 
   return {
-    title: `${service.title} | ${service.categoryLabel}`,
-    description: service.shortSummary,
+    title: cmsService?.seo_title?.trim() || `${service.title} | ${service.categoryLabel}`,
+    description: cmsService?.seo_description?.trim() || service.shortSummary,
     openGraph: {
-      title: `${service.title} | Coral Swift`,
-      description: service.heroLead,
+      title: cmsService?.og_title?.trim() || `${service.title} | Coral Swift`,
+      description: cmsService?.og_description?.trim() || service.heroLead,
       type: "article",
     },
   };
@@ -78,12 +92,19 @@ const SERVICE_CLOSING_COPY: Record<string, string> = {
     "Handle daily office work, supplier bill checks, and database cleanup with organized back-office support.",
 };
 
-export default function ServiceDetailPage({
+export default async function ServiceDetailPage({
   params,
 }: {
   params: { slug: string };
 }) {
-  const service = getServiceBySlug(params.slug);
+  const staticService = getServiceBySlug(params.slug);
+  const cmsService = await getPublishedCmsItem(params.slug, "service");
+  const service = cmsService
+    ? staticService
+      ? mergeCmsService(staticService, cmsService)
+      : buildDynamicCmsService(cmsService)
+    : staticService;
+
   if (!service) notFound();
 
   const categoryKey = SERVICE_TO_PROJECT_CATEGORY[service.slug];
@@ -93,6 +114,7 @@ export default function ServiceDetailPage({
 
   const heroImage = getServiceImage(service.slug);
   const closingCopy =
+    readCmsString(cmsService?.data ?? undefined, "closing_copy", "closingCopy") ??
     SERVICE_CLOSING_COPY[service.slug] ??
     "Share your project requirements with us to find reviewed delivery partners, or apply to join our delivery network.";
 

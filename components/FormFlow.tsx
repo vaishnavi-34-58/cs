@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   AlertCircle,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -31,6 +32,7 @@ import {
   type ClientReferenceValue,
   type Field,
   type FieldValue,
+  type FormCategory,
   MAX_FILES_PER_SUBMISSION,
   type MeetingSlotValue,
   type PublicFormType,
@@ -141,12 +143,7 @@ function getStepGridColumns(totalSteps: number): string {
   return "grid-cols-2 sm:grid-cols-4 lg:grid-cols-8";
 }
 
-export type FormCategory = {
-  id: string;
-  label: string;
-  subtitle: string;
-  value: string;
-};
+export type { FormCategory };
 
 export default function FormFlow({
   formType,
@@ -214,7 +211,11 @@ export default function FormFlow({
   const [submittingPhase, setSubmittingPhase] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>(() => {
     if (initialValues?.enquiryType) return String(initialValues.enquiryType);
-    return categories?.[0]?.value ?? "services";
+    return (
+      categories?.find((cat) => !cat.href && cat.value)?.value ??
+      categories?.[0]?.value ??
+      "general_information"
+    );
   });
   const [uploadedDocs, setUploadedDocs] = useState<Record<string, UploadedDocCacheEntry>>({});
   const [submission, setSubmission] = useState<SubmissionOut | null>(null);
@@ -1355,26 +1356,68 @@ export default function FormFlow({
               noValidate
               className="rounded-3xl bg-white shadow-2xl p-6 sm:p-10 lg:p-12 border border-gray-100 relative z-10"
             >
-              {/* Four Selectable Enquiry Categories */}
+              {/* Route & Category Selection */}
               {categories && categories.length > 0 && (
                 <div className="mb-8">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div
+                    className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${
+                      categories.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
+                    }`}
+                  >
                     {categories.map((cat) => {
-                      const isSelected = (values.enquiryType ?? activeCategory) === cat.value;
+                      if (cat.href) {
+                        return (
+                          <Link
+                            key={cat.id}
+                            href={cat.href}
+                            className="group flex flex-col justify-between p-4 rounded-2xl text-left border-2 border-gray-200 bg-white hover:border-navy hover:bg-gray-50/70 transition-all"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <p className="font-heading text-sm font-bold text-navy group-hover:text-magenta transition-colors">
+                                {cat.label}
+                              </p>
+                              <ArrowUpRight
+                                className="h-4 w-4 shrink-0 text-gray-400 group-hover:text-magenta transition-colors"
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <p className="text-xs text-gray-500 mt-1">
+                              {cat.subtitle}
+                            </p>
+                          </Link>
+                        );
+                      }
+
+                      const categoryValue = cat.value ?? "general_information";
+                      const isSelected =
+                        (values.enquiryType ?? activeCategory) === categoryValue ||
+                        activeCategory === categoryValue;
                       return (
                         <button
                           key={cat.id}
                           type="button"
-                          onClick={() => handleSelectCategory(cat.value)}
-                          className={`p-4 rounded-2xl text-left border-2 transition-all ${
+                          aria-pressed={isSelected}
+                          onClick={() => handleSelectCategory(categoryValue)}
+                          className={`flex flex-col justify-between p-4 rounded-2xl text-left border-2 transition-all ${
                             isSelected
                               ? "border-magenta bg-magenta/[0.04] shadow-xs"
                               : "border-gray-200 bg-white hover:border-gray-300"
                           }`}
                         >
-                          <p className={`font-heading text-sm font-bold ${isSelected ? "text-magenta" : "text-navy"}`}>
-                            {cat.label}
-                          </p>
+                          <div className="flex items-start justify-between gap-2">
+                            <p
+                              className={`font-heading text-sm font-bold ${
+                                isSelected ? "text-magenta" : "text-navy"
+                              }`}
+                            >
+                              {cat.label}
+                            </p>
+                            {isSelected && (
+                              <span className="inline-flex shrink-0 rounded-full bg-magenta/10 px-2 py-0.5 text-[10px] font-semibold text-magenta">
+                                Active
+                              </span>
+                            )}
+                          </div>
                           <p className="text-xs text-gray-500 mt-1">
                             {cat.subtitle}
                           </p>

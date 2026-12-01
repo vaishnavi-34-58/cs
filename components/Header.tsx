@@ -5,18 +5,32 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import type { PublicContentItem } from "@/lib/api";
+import { parseCmsPrimaryNav } from "@/lib/cms";
 import { PARTNERSHIPS_MENU, SOLUTIONS_MENU } from "@/lib/content";
 
 type DropdownKey = "solutions" | "partnerships" | null;
 
-const PRIMARY_NAV = [
+type NavItem = {
+  href: string;
+  label: string;
+  dropdown?: DropdownKey;
+};
+
+const PRIMARY_NAV: NavItem[] = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Solutions", dropdown: "solutions" as const },
-  { href: "/partnerships", label: "Partnerships", dropdown: "partnerships" as const },
+  { href: "/services", label: "Solutions", dropdown: "solutions" },
+  { href: "/partnerships", label: "Partnerships", dropdown: "partnerships" },
   { href: "/about", label: "About" },
 ];
 
-export default function Header() {
+export default function Header({
+  cmsNav,
+  cmsServices,
+}: {
+  cmsNav?: PublicContentItem[];
+  cmsServices?: PublicContentItem[];
+} = {}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<DropdownKey>(null);
@@ -24,6 +38,59 @@ export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const solutionsBtnRef = useRef<HTMLButtonElement>(null);
   const partnershipsBtnRef = useRef<HTMLButtonElement>(null);
+
+  const parsedNav = cmsNav && cmsNav.length > 0 ? parseCmsPrimaryNav(cmsNav) : null;
+  const primaryNav: NavItem[] = parsedNav
+    ? parsedNav.map((item) => ({
+        href: item.href,
+        label: item.label,
+        dropdown:
+          item.href === "/services"
+            ? "solutions"
+            : item.href === "/partnerships"
+              ? "partnerships"
+              : undefined,
+      }))
+    : PRIMARY_NAV;
+
+  const cmsServiceBySlug = new Map(
+    (cmsServices ?? []).map((item) => [item.slug, item])
+  );
+  const knownSolutionHrefs = new Set<string>([
+    ...SOLUTIONS_MENU.it.map((i) => i.href),
+    ...SOLUTIONS_MENU.nonIt.map((i) => i.href),
+  ]);
+  const dynamicCmsIt = (cmsServices ?? [])
+    .filter(
+      (s) =>
+        !knownSolutionHrefs.has(`/services/${s.slug}`) &&
+        !(s.category ?? "").toLowerCase().includes("non-it")
+    )
+    .map((s) => ({ label: s.title, href: `/services/${s.slug}` }));
+  const dynamicCmsNonIt = (cmsServices ?? [])
+    .filter(
+      (s) =>
+        !knownSolutionHrefs.has(`/services/${s.slug}`) &&
+        (s.category ?? "").toLowerCase().includes("non-it")
+    )
+    .map((s) => ({ label: s.title, href: `/services/${s.slug}` }));
+
+  const itMenuItems = [
+    ...SOLUTIONS_MENU.it.map((item) => {
+      const slug = item.href.replace("/services/", "");
+      const cmsItem = cmsServiceBySlug.get(slug);
+      return cmsItem ? { ...item, label: cmsItem.title } : item;
+    }),
+    ...dynamicCmsIt,
+  ];
+  const nonItMenuItems = [
+    ...SOLUTIONS_MENU.nonIt.map((item) => {
+      const slug = item.href.replace("/services/", "");
+      const cmsItem = cmsServiceBySlug.get(slug);
+      return cmsItem ? { ...item, label: cmsItem.title } : item;
+    }),
+    ...dynamicCmsNonIt,
+  ];
 
   const isActive = (href: string) =>
     href === "/"
@@ -96,7 +163,7 @@ export default function Header() {
             aria-label="Main"
             className="hidden items-center gap-2 xl:gap-4 text-[14px] font-medium text-white lg:flex"
           >
-            {PRIMARY_NAV.map((item) => {
+            {primaryNav.map((item) => {
               if (item.dropdown === "solutions") {
                 return (
                   <div key={item.label} className="relative">
@@ -155,7 +222,7 @@ export default function Header() {
                                 IT Solutions
                               </p>
                               <ul className="space-y-0.5">
-                                {SOLUTIONS_MENU.it.map((item) => (
+                                {itMenuItems.map((item) => (
                                   <li key={item.href}>
                                     <Link
                                       href={item.href}
@@ -181,7 +248,7 @@ export default function Header() {
                                 Non-IT &amp; Business Operations
                               </p>
                               <ul className="space-y-0.5">
-                                {SOLUTIONS_MENU.nonIt.map((item) => (
+                                {nonItMenuItems.map((item) => (
                                   <li key={item.href}>
                                     <Link
                                       href={item.href}
@@ -380,7 +447,7 @@ export default function Header() {
                         IT Solutions
                       </p>
                       <ul className="grid gap-1 sm:grid-cols-2">
-                        {SOLUTIONS_MENU.it.map((item) => (
+                        {itMenuItems.map((item) => (
                           <li key={item.href}>
                             <Link
                               href={item.href}
@@ -398,7 +465,7 @@ export default function Header() {
                         Non-IT Operations
                       </p>
                       <ul className="grid gap-1 sm:grid-cols-2">
-                        {SOLUTIONS_MENU.nonIt.map((item) => (
+                        {nonItMenuItems.map((item) => (
                           <li key={item.href}>
                             <Link
                               href={item.href}

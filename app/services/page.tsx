@@ -8,10 +8,11 @@ import { HealthcareAngledPanels } from "@/components/services/HealthcareAngledPa
 import { DocumentProcessingTwoColumnCards } from "@/components/services/DocumentProcessingTwoColumnCards";
 import { Cta } from "@/components/ui";
 import { getProjectCategories } from "@/lib/api";
+import { getPublishedCmsList } from "@/lib/cms";
 import { PROJECT_CATEGORY_META } from "@/lib/content";
-import {
-  IT_SERVICES,
-} from "@/lib/services-data";
+import { IT_SERVICES, SERVICES } from "@/lib/services-data";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Solutions",
@@ -26,7 +27,25 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const categoriesRes = await getProjectCategories();
+  const [categoriesRes, publishedServices] = await Promise.all([
+    getProjectCategories(),
+    getPublishedCmsList("service"),
+  ]);
+  const cmsServiceBySlug = new Map(publishedServices.map((s) => [s.slug, s]));
+  const staticSlugs = new Set(SERVICES.map((s) => s.slug));
+  const mergedItServices = IT_SERVICES.map((svc) => {
+    const cms = cmsServiceBySlug.get(svc.slug);
+    return cms
+      ? {
+          ...svc,
+          title: cms.title || svc.title,
+          shortSummary: cms.summary?.trim() || svc.shortSummary,
+        }
+      : svc;
+  });
+  const extraCmsServices = publishedServices.filter(
+    (svc) => !staticSlugs.has(svc.slug)
+  );
   const sampleCategories =
     categoriesRes.ok && categoriesRes.data.length > 0
       ? categoriesRes.data.slice(0, 6)
@@ -68,7 +87,7 @@ export default async function ServicesPage() {
             </h2>
           </div>
 
-          <ItSolutionsAutoCarousel services={IT_SERVICES} />
+          <ItSolutionsAutoCarousel services={mergedItServices} />
         </div>
       </section>
 
@@ -115,6 +134,44 @@ export default async function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* Dynamically Published CMS Solutions (only rendered when new CMS services exist) */}
+      {extraCmsServices.length > 0 && (
+        <section id="published-solutions" className="scroll-mt-32 bg-white border-t border-line">
+          <div className="shell py-10 sm:py-12">
+            <h2 className="font-heading text-2xl font-bold text-navy sm:text-3xl">
+              Additional Published Solutions
+            </h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {extraCmsServices.map((svc) => (
+                <Link
+                  key={svc.slug}
+                  href={`/services/${svc.slug}`}
+                  className="group flex flex-col justify-between border border-line bg-soft/40 p-6 transition-colors hover:border-navy hover:bg-white"
+                >
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                      {svc.category || "Solution"}
+                    </p>
+                    <h3 className="mt-2 font-heading text-lg font-bold text-navy group-hover:text-magenta">
+                      {svc.title}
+                    </h3>
+                    {svc.summary && (
+                      <p className="mt-2 text-sm leading-relaxed text-navy2">
+                        {svc.summary}
+                      </p>
+                    )}
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-navy group-hover:text-magenta">
+                    View details
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Illustrative Project Opportunity Categories */}
       <section id="opportunities" className="scroll-mt-32 bg-white">

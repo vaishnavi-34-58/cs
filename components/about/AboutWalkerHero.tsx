@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { isExternalImageUrl } from "@/lib/cms";
 import { IMAGES } from "@/lib/images";
 
 const BOTTOM_NAV_CARDS = [
@@ -30,7 +31,20 @@ const BOTTOM_NAV_CARDS = [
   },
 ];
 
-export function AboutWalkerHero() {
+export function AboutWalkerHero({
+  cmsTitle,
+  cmsLead,
+  cmsImageSrc,
+  cmsImageAlt,
+}: {
+  cmsTitle?: string;
+  cmsLead?: string;
+  cmsImageSrc?: string;
+  cmsImageAlt?: string;
+} = {}) {
+  const heroSrc = cmsImageSrc || IMAGES.aboutHero.src;
+  const heroAlt = cmsImageAlt || IMAGES.aboutHero.alt;
+
   return (
     <section
       id="overview"
@@ -39,14 +53,23 @@ export function AboutWalkerHero() {
     >
       {/* Full-bleed background corporate team photograph */}
       <div className="absolute inset-0 z-0">
-        <Image
-          src={IMAGES.aboutHero.src}
-          alt={IMAGES.aboutHero.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+        {isExternalImageUrl(heroSrc) ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={heroSrc}
+            alt={heroAlt}
+            className="h-full w-full object-cover object-center"
+          />
+        ) : (
+          <Image
+            src={heroSrc}
+            alt={heroAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        )}
         {/* Dark Navy-Blue Overlay allowing the image to remain visible beneath */}
         <div
           aria-hidden="true"
@@ -65,15 +88,20 @@ export function AboutWalkerHero() {
           <div className="max-w-3xl">
             {/* Main Elegant Heading */}
             <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-bold leading-[1.12] tracking-tight text-white max-w-2xl">
-              A platform built on disciplined{" "}
-              <span className="text-orange">cross-border delivery</span>
+              {cmsTitle ? (
+                cmsTitle
+              ) : (
+                <>
+                  A platform built on disciplined{" "}
+                  <span className="text-orange">cross-border delivery</span>
+                </>
+              )}
             </h1>
 
             {/* Concise Supporting Description */}
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/80 max-w-xl">
-              Connecting international business projects with skilled delivery
-              teams through clear standards, practical checks, and step-by-step
-              progress tracking.
+              {cmsLead ||
+                "Connecting international business projects with skilled delivery teams through clear standards, practical checks, and step-by-step progress tracking."}
             </p>
 
             {/* Primary Action CTA Button */}

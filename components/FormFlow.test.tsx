@@ -564,4 +564,71 @@ describe("FormFlow", () => {
     await user.type(screen.getByLabelText(/Contact person/i), "Sarah Connor");
     expect(screen.getByText("100% complete")).toBeInTheDocument();
   });
+
+  it("renders dedicated route links on centered Contact layout and defaults to General Enquiry", () => {
+    render(
+      <FormFlow
+        formType="contact"
+        submitPath="/api/v1/enquiries/contact"
+        steps={singleSteps}
+        layoutVariant="centered-card"
+        initialValues={{ enquiryType: "general_information" }}
+        categories={[
+          {
+            id: "general",
+            label: "General Enquiry",
+            subtitle: "Use this contact form",
+            value: "general_information",
+          },
+          {
+            id: "project",
+            label: "Project",
+            subtitle: "Scope a requirement",
+            href: "/project-opportunities",
+          },
+          {
+            id: "partnership",
+            label: "Partnership",
+            subtitle: "Apply to join",
+            href: "/partnerships/apply",
+          },
+          {
+            id: "strategic",
+            label: "Strategic Discussion",
+            subtitle: "Confidential talks",
+            href: "/strategic-discussions",
+          },
+          {
+            id: "meeting",
+            label: "Meeting",
+            subtitle: "Request a call",
+            href: "/meetings",
+          },
+        ]}
+      />
+    );
+
+    const generalBtn = screen.getByRole("button", { name: /General Enquiry/i });
+    expect(generalBtn).toHaveAttribute("aria-pressed", "true");
+
+    expect(screen.getByRole("link", { name: /Project/i })).toHaveAttribute(
+      "href",
+      "/project-opportunities"
+    );
+    expect(screen.getByRole("link", { name: /Partnership/i })).toHaveAttribute(
+      "href",
+      "/partnerships/apply"
+    );
+    expect(
+      screen.getByRole("link", { name: /Strategic Discussion/i })
+    ).toHaveAttribute("href", "/strategic-discussions");
+    expect(screen.getByRole("link", { name: /Meeting/i })).toHaveAttribute(
+      "href",
+      "/meetings"
+    );
+
+    expect(screen.getByLabelText(/Enquiry type/i)).toHaveValue(
+      "general_information"
+    );
+  });
 });

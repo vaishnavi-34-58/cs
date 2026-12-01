@@ -14,6 +14,7 @@ import { OpportunityPanels } from "@/components/OpportunityPanels";
 import { HomeHero } from "@/components/HomeHero";
 import { Cta } from "@/components/ui";
 import { getProjectCategories } from "@/lib/api";
+import { getPublishedCmsItem, getPublishedCmsList, parseCmsHero } from "@/lib/cms";
 import {
   OPPS,
   PATHWAYS,
@@ -26,6 +27,8 @@ import {
   NON_IT_SERVICES,
   getServiceImage,
 } from "@/lib/services-data";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title:
@@ -126,7 +129,20 @@ const CLOSING_CARDS = [
 ] as const;
 
 export default async function HomePage() {
-  const categoriesRes = await getProjectCategories();
+  const [categoriesRes, heroList, publishedServices] = await Promise.all([
+    getProjectCategories(),
+    getPublishedCmsList("hero"),
+    getPublishedCmsList("service"),
+  ]);
+
+  const primaryHeroSlug =
+    heroList.find((i) => i.slug === "home" || i.slug === "homepage")?.slug ??
+    heroList[0]?.slug;
+  const heroDetail = primaryHeroSlug
+    ? await getPublishedCmsItem(primaryHeroSlug, "hero")
+    : null;
+  const cmsHero = parseCmsHero(heroList, heroDetail);
+  const serviceBySlug = new Map(publishedServices.map((s) => [s.slug, s]));
 
   const baseOpps =
     categoriesRes.ok && categoriesRes.data.length > 0
@@ -151,10 +167,15 @@ export default async function HomePage() {
         })
       : OPPS;
 
-  const liveOpps = baseOpps.map((item) => ({
-    ...item,
-    image: getServiceImage(item.serviceSlug),
-  }));
+  const liveOpps = baseOpps.map((item) => {
+    const cmsService = serviceBySlug.get(item.serviceSlug);
+    return {
+      ...item,
+      title: cmsService?.title || item.title,
+      scope: cmsService?.summary?.trim() || item.scope,
+      image: getServiceImage(item.serviceSlug),
+    };
+  });
 
   const accountabilityItems = PILLARS.map((pillar) => ({
     ...pillar,
@@ -163,7 +184,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HomeHero />
+      <HomeHero cmsHero={cmsHero} />
 
       {/* Structured Accountability: HPE-inspired expandable full-height triptych */}
       <section className="bg-white">

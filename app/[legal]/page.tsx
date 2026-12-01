@@ -3,30 +3,34 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import FormFlow from "@/components/FormFlow";
 import { Cta, Note, PageHero, Section } from "@/components/ui";
+import { buildCmsLegalDoc, getPublishedCmsItem } from "@/lib/cms";
 import { IMAGES } from "@/lib/images";
 import { LEGAL_DOCS, type LegalSlug } from "@/lib/content";
 import type { Step } from "@/lib/forms";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return Object.keys(LEGAL_DOCS).map((legal) => ({ legal }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
   params: { legal: string };
-}): Metadata {
-  const doc = LEGAL_DOCS[params.legal as LegalSlug];
+}): Promise<Metadata> {
+  const staticDoc = LEGAL_DOCS[params.legal as LegalSlug];
+  const cmsPage = await getPublishedCmsItem(params.legal, "page");
+  const doc = cmsPage ? buildCmsLegalDoc(cmsPage, staticDoc) : staticDoc;
   if (!doc) return { title: "Document Not Found" };
 
   return {
-    title: doc.title,
-    description: doc.lead,
+    title: cmsPage?.seo_title?.trim() || doc.title,
+    description: cmsPage?.seo_description?.trim() || doc.lead,
     openGraph: {
-      title: `${doc.title} | Coral Swift`,
-      description: doc.summary,
+      title: cmsPage?.og_title?.trim() || `${doc.title} | Coral Swift`,
+      description: cmsPage?.og_description?.trim() || doc.summary,
       type: "article",
     },
   };
@@ -71,12 +75,14 @@ const privacyRequestSteps: Step[] = [
   },
 ];
 
-export default function LegalDocumentPage({
+export default async function LegalDocumentPage({
   params,
 }: {
   params: { legal: string };
 }) {
-  const doc = LEGAL_DOCS[params.legal as LegalSlug];
+  const staticDoc = LEGAL_DOCS[params.legal as LegalSlug];
+  const cmsPage = await getPublishedCmsItem(params.legal, "page");
+  const doc = cmsPage ? buildCmsLegalDoc(cmsPage, staticDoc) : staticDoc;
   if (!doc) notFound();
 
   const allDocs = Object.entries(LEGAL_DOCS) as [LegalSlug, typeof doc][];
@@ -134,16 +140,18 @@ export default function LegalDocumentPage({
                   {doc.summary}
                 </p>
 
-                <ul className="mt-6 divide-y divide-line border-t border-line">
-                  {doc.points.map((point) => (
-                    <li
-                      key={point}
-                      className="py-3 text-sm leading-relaxed text-navy2"
-                    >
-                      {point}
-                    </li>
-                  ))}
-                </ul>
+                {doc.points.length > 0 && (
+                  <ul className="mt-6 divide-y divide-line border-t border-line">
+                    {doc.points.map((point) => (
+                      <li
+                        key={point}
+                        className="py-3 text-sm leading-relaxed text-navy2"
+                      >
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             )}
 

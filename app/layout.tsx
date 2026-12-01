@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
+import { getSiteContact } from "@/lib/api";
+import { getPublishedCmsList } from "@/lib/cms";
 
 const plusJakartaSans = localFont({
   src: [
@@ -89,11 +91,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [siteContactRes, cmsNav, cmsServices] = await Promise.all([
+    getSiteContact(),
+    getPublishedCmsList("navigation"),
+    getPublishedCmsList("service"),
+  ]);
+
   return (
     <html lang="en" className={plusJakartaSans.variable}>
       <body className="flex min-h-screen flex-col font-sans">
@@ -103,11 +111,11 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <Header />
+        <Header cmsNav={cmsNav} cmsServices={cmsServices} />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer siteContact={siteContactRes} />
         <CookieConsentBanner />
       </body>
     </html>

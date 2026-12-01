@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ApiResult, SiteContactData } from "@/lib/api";
 
 const FOOTER_LINK_CLASS =
   "inline-block py-1 sm:py-0.5 text-sm sm:text-[13.5px] leading-snug text-[#080D2E]/75 hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange";
@@ -56,7 +57,25 @@ const FOOTER_COLUMNS = [
   },
 ] as const;
 
-export default function Footer() {
+function formatContactLabel(key: string): string {
+  return key
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+export default function Footer({
+  siteContact,
+}: {
+  siteContact?: ApiResult<SiteContactData>;
+} = {}) {
+  const contactEntries =
+    siteContact && siteContact.ok
+      ? Object.entries(siteContact.data).filter(
+          (entry): entry is [string, string] =>
+            typeof entry[1] === "string" && entry[1].trim().length > 0
+        )
+      : [];
+
   return (
     <footer className="border-t border-gray-200 bg-white text-[#080D2E]">
       <div className="shell py-10 sm:py-12 lg:py-14">
@@ -85,6 +104,45 @@ export default function Footer() {
               Officially partnered with{" "}
               <span className="font-semibold text-[#080D2E]">VPD Technologies</span>.
             </p>
+
+            {/* Verified CMS Contact Information (rendered only when populated by /api/v1/site/contact) */}
+            {contactEntries.length > 0 && (
+              <dl
+                aria-label="Contact information"
+                className="mt-4 space-y-1.5 border-t border-gray-200 pt-3 text-xs text-[#080D2E]/80"
+              >
+                {contactEntries.map(([key, value]) => {
+                  const trimmed = value.trim();
+                  const lowerKey = key.toLowerCase();
+                  return (
+                    <div key={key} className="flex flex-wrap gap-x-1.5">
+                      <dt className="font-semibold text-[#080D2E]">
+                        {formatContactLabel(key)}:
+                      </dt>
+                      <dd className="break-words">
+                        {lowerKey.includes("email") ? (
+                          <a
+                            href={`mailto:${trimmed}`}
+                            className="text-[#080D2E]/85 underline underline-offset-2 hover:text-orange"
+                          >
+                            {trimmed}
+                          </a>
+                        ) : lowerKey.includes("phone") || lowerKey.includes("tel") ? (
+                          <a
+                            href={`tel:${trimmed.replace(/\s+/g, "")}`}
+                            className="text-[#080D2E]/85 underline underline-offset-2 hover:text-orange"
+                          >
+                            {trimmed}
+                          </a>
+                        ) : (
+                          <span>{trimmed}</span>
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            )}
           </div>
 
           {/* Columns 2–4: Solutions, Engagement, Company & Legal */}

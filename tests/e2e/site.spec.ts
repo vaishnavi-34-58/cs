@@ -645,6 +645,26 @@ test.describe("Coral Swift Public Website — Integration, Browser & Responsive 
 
     // 1. Live Enquiry Status Lookup round-trip on /contact hitting real Render backend without lookup token
     await page.goto("/contact", { waitUntil: "networkidle" });
+    const contactForm = page.locator("form").filter({ hasText: "Send enquiry" });
+    await expect(contactForm.getByRole("button", { name: /General Enquiry/i })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    await expect(contactForm.getByRole("link", { name: /Project/i })).toHaveAttribute(
+      "href",
+      "/project-opportunities"
+    );
+    await expect(contactForm.getByRole("link", { name: /Partnership/i })).toHaveAttribute(
+      "href",
+      "/partnerships/apply"
+    );
+    await expect(
+      contactForm.getByRole("link", { name: /Strategic Discussion/i })
+    ).toHaveAttribute("href", "/strategic-discussions");
+    await expect(contactForm.getByRole("link", { name: /Meeting/i })).toHaveAttribute(
+      "href",
+      "/meetings"
+    );
     await expect(page.getByLabel(/Lookup Token/i)).toHaveCount(0);
     await page.getByLabel(/Reference Number/i).fill("NONEXISTENT-REF-CHECK");
     await page.getByRole("button", { name: "Check status" }).click();
