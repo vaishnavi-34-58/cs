@@ -22,7 +22,7 @@ export function AboutWalkerHero({
     <section
       id="overview"
       aria-label="About Coral Swift overview"
-      className="relative overflow-hidden bg-[#061028] text-white min-h-[540px] sm:min-h-[600px] lg:min-h-[calc(100vh-80px)] flex items-center py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-[#061028] text-white min-h-[540px] sm:min-h-[600px] lg:min-h-[calc(100vh-80px)] flex items-center pt-28 pb-12 sm:pt-36 sm:pb-16 lg:pt-44 lg:pb-16"
     >
       {/* Full-bleed background corporate team photograph */}
       <div className="absolute inset-0 z-0">
@@ -72,7 +72,7 @@ export function AboutWalkerHero({
             {/* Concise Supporting Description */}
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-white/80 max-w-xl">
               {cmsLead ||
-                "Connecting international business projects with skilled delivery teams through clear standards, practical checks, and step-by-step progress tracking."}
+                "International business initiatives are linked with competent delivery teams by explicit standards, realistic checks, and step-by-step progress monitoring."}
             </p>
 
             {/* Primary Action CTA Button */}

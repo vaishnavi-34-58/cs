@@ -1,121 +1,151 @@
 import Link from "next/link";
-import { ArrowRight, Building2, Globe, ShieldCheck, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowRight, Globe, ShieldCheck, type LucideIcon } from "lucide-react";
 
-type CorridorCard = {
+type CorridorPanel = {
   id: string;
   title: string;
   description: string;
   href: string;
   ctaLabel: string;
   icon: LucideIcon;
+  tone: "navy" | "orange";
 };
 
-const CORRIDOR_CARDS: readonly CorridorCard[] = [
+const CORRIDOR_PANELS: readonly CorridorPanel[] = [
   {
     id: "international-demand",
     title: "International Demand",
     description:
-      "International client projects and business needs across the US, UK and Europe.",
-    href: "/partnerships",
-    ctaLabel: "Review our partnership standards",
+      "Coral Swift sources and scopes international client project requirements, allocating structured work packages to capable delivery teams.",
+    href: "/collaborate",
+    ctaLabel: "Review our collaboration model",
     icon: Globe,
-  },
-  {
-    id: "india-delivery-ecosystem",
-    title: "India Delivery Ecosystem",
-    description:
-      "Hyderabad brings together software development and business operations teams.",
-    href: "/partnerships/apply",
-    ctaLabel: "Apply as a partner",
-    icon: Building2,
+    tone: "navy",
   },
   {
     id: "entity-reference-disclosures",
     title: "Entity & Reference Disclosures",
     description:
-      "Company details and partner information are shared through official business documents when required.",
+      "Corporate credentials and project governance records are shared through official business documents when required.",
     href: "/contact",
     ctaLabel: "Contact our team",
     icon: ShieldCheck,
+    tone: "orange",
   },
 ];
 
 export function CrossBorderDeliveryCorridor() {
+  const [leftPanel, rightPanel] = CORRIDOR_PANELS;
+  const LeftIcon = leftPanel.icon;
+  const RightIcon = rightPanel.icon;
+
   return (
     <section
       id="corridor"
-      aria-label="Cross-border delivery corridor"
-      className="border-t border-navy/10 py-14 sm:py-16 lg:py-20 text-navy"
+      aria-label="Global delivery model"
+      className="border-t border-navy/10 bg-[#F4F5F7] py-14 text-navy sm:py-16 lg:py-20"
     >
-      <div className="shell max-w-7xl mx-auto">
+      <div className="shell mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-12">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-navy">
-            Cross-border delivery corridor
+        <div className="mb-10 max-w-3xl sm:mb-12">
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            Global delivery coordination
           </h2>
-          <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-navy2/85">
-            Coral Swift connects international client projects with experienced
-            delivery teams in India.
+          <p className="mt-3 text-[15px] leading-relaxed text-navy2/85 sm:text-base">
+            Coral Swift sources international client requirements and allocates
+            scoped project work to suitable delivery teams.
           </p>
         </div>
 
-        {/* Clean, balanced three-card row */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6 items-stretch">
-          {CORRIDOR_CARDS.map((card) => {
-            const IconComponent = card.icon;
+        {/* Connected Two-Panel Outlined Diagram */}
+        <div className="flex flex-col md:flex-row md:items-stretch">
+          {/* Panel 1 — International Demand (Navy Outline + Central Arrow into Panel 2) */}
+          <article
+            data-corridor-card={leftPanel.id}
+            className="relative flex flex-1 flex-col items-center justify-between rounded-[24px] border-2 border-[#080B2E] px-6 py-9 text-center sm:rounded-[28px] sm:px-9 sm:py-10 md:pr-12 lg:px-12 lg:pr-16"
+          >
+            {/* Background mask over the middle of the right border where the arrow protrudes */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute -right-[3px] top-1/2 h-[44px] w-[6px] -translate-y-1/2 bg-[#F4F5F7]"
+            />
 
-            return (
-              <article
-                key={card.id}
-                data-corridor-card={card.id}
-                className="group flex h-full flex-col justify-between rounded-xl border border-navy/12 bg-white p-6 sm:p-7 transition-colors duration-200 hover:border-navy/30"
+            {/* Prominent horizontal connector arrow spanning across into the open right panel */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 60 80"
+              fill="none"
+              className="pointer-events-none hidden md:block absolute -right-[41px] top-1/2 z-10 h-[80px] w-[60px] -translate-y-1/2"
+            >
+              <path
+                d="M 20 12 L 20 18 L 34 18 L 34 6 L 58 40 L 34 74 L 34 62 L 20 62 L 20 68"
+                stroke="#080B2E"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <div className="flex flex-col items-center">
+              <LeftIcon
+                className="h-9 w-9 text-[#080B2E]/85 stroke-[1.6]"
+                aria-hidden="true"
+              />
+              <h3 className="mt-5 font-heading text-xl font-bold tracking-tight text-navy sm:text-2xl">
+                {leftPanel.title}
+              </h3>
+              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-navy2/85">
+                {leftPanel.description}
+              </p>
+            </div>
+
+            <div className="mt-7 pt-2">
+              <Link
+                href={leftPanel.href}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-[#D8561A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange sm:text-sm"
               >
-                <div>
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-navy/10 bg-[#FAF7F2] text-orange">
-                    <IconComponent className="h-5 w-5" aria-hidden="true" />
-                  </div>
+                <span>{leftPanel.ctaLabel}</span>
+                <ArrowRight className="h-4 w-4 text-navy" aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
 
-                  <h3 className="mt-5 font-heading text-xl font-bold leading-snug tracking-tight text-navy sm:text-[21px]">
-                    {card.title}
-                  </h3>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-navy2/85">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="mt-7 border-t border-navy/10 pt-4">
-                  <Link
-                    href={card.href}
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy transition-colors hover:text-magenta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
-                  >
-                    <span>{card.ctaLabel}</span>
-                    <ArrowRight
-                      className="h-4 w-4 text-orange transition-transform duration-200 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Modernized Primary & Secondary CTA Buttons */}
-        <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-          <Link
-            href="/contact"
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-navy/20 bg-white px-7 py-2.5 text-sm font-semibold text-navy transition-colors duration-200 hover:border-navy hover:bg-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          {/* Mobile Vertical Connector */}
+          <div
+            aria-hidden="true"
+            className="flex justify-center py-2.5 text-[#080B2E] md:hidden"
           >
-            Contact our team
-          </Link>
-          <Link
-            href="/partnerships/apply"
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-navy px-7 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-magenta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+            <ArrowDown className="h-6 w-6" />
+          </div>
+
+          {/* Panel 2 — Entity & Reference Disclosures (Orange Outline, open left edge on desktop/tablet) */}
+          <article
+            data-corridor-card={rightPanel.id}
+            className="relative flex flex-1 flex-col items-center justify-between rounded-[24px] border-2 border-[#E8681C] px-6 py-9 text-center sm:rounded-[28px] sm:px-9 sm:py-10 md:ml-1 md:rounded-l-none md:border-l-0 md:pl-14 lg:px-12 lg:pl-16"
           >
-            <span>Apply as a partner</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+            <div className="flex flex-col items-center">
+              <RightIcon
+                className="h-9 w-9 text-[#080B2E]/85 stroke-[1.6]"
+                aria-hidden="true"
+              />
+              <h3 className="mt-5 font-heading text-xl font-bold tracking-tight text-[#D8561A] sm:text-2xl">
+                {rightPanel.title}
+              </h3>
+              <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-navy2/85">
+                {rightPanel.description}
+              </p>
+            </div>
+
+            <div className="mt-7 pt-2">
+              <Link
+                href={rightPanel.href}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-[#D8561A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange sm:text-sm"
+              >
+                <span>{rightPanel.ctaLabel}</span>
+                <ArrowRight className="h-4 w-4 text-[#D8561A]" aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
         </div>
       </div>
     </section>

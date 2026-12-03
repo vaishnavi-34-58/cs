@@ -21,7 +21,8 @@ describe("Header", () => {
     const linkLabels = Array.from(links).map((l) => l.textContent?.trim());
     expect(linkLabels[0]).toBe("Home");
     expect(linkLabels).toContain("Solutions");
-    expect(linkLabels).toContain("Partnerships");
+    expect(linkLabels).toContain("Collaborate");
+    expect(linkLabels).not.toContain("Partnerships");
     expect(linkLabels).not.toContain("Opportunities");
     expect(linkLabels).not.toContain("Strategic Discussions");
     expect(linkLabels[linkLabels.length - 2]).toBe("About");
@@ -44,11 +45,23 @@ describe("Header", () => {
     await user.keyboard("{Escape}");
     expect(solutionsBtn).toHaveAttribute("aria-expanded", "false");
 
-    const partnershipsBtn = screen.getByRole("button", { name: "Partnerships" });
-    await user.click(partnershipsBtn);
+    const collaborateBtn = screen.getByRole("button", { name: "Collaborate" });
+    await user.click(collaborateBtn);
     expect(
-      screen.getByRole("link", { name: /Partner Requirements/i })
-    ).toHaveAttribute("href", "/partnerships#criteria");
+      screen.getByRole("link", { name: /^Collaboration Overview\b/i })
+    ).toHaveAttribute("href", "/collaborate");
+    expect(
+      screen.getByRole("link", { name: /^Collaboration Models\b/i })
+    ).toHaveAttribute("href", "/collaborate#pathways");
+    expect(
+      screen.getByRole("link", { name: /^Global Delivery Model\b/i })
+    ).toHaveAttribute("href", "/collaborate#corridor");
+    expect(
+      screen.queryByRole("link", { name: /Partner Application/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /Strategic & Merger Talks/i })
+    ).not.toBeInTheDocument();
   });
 
   it("opens mobile drawer and expands nested service navigation", async () => {
@@ -83,17 +96,43 @@ describe("Footer", () => {
       "/logo.png"
     );
     expect(
-      screen.getByRole("heading", { name: "Solutions" })
+      screen.getByRole("heading", { name: "Contact" })
+    ).toBeInTheDocument();
+    const solutionsHeading = screen.getByRole("heading", { name: "Solutions" });
+    expect(solutionsHeading).toBeInTheDocument();
+    expect(solutionsHeading.className).toContain("text-center");
+    expect(
+      solutionsHeading.parentElement?.querySelector(".grid.grid-cols-2")
+    ).not.toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Collaborate" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Engagement" })
+      screen.getByRole("heading", { name: "Resources" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Company & Legal" })
+      screen.getByRole("heading", { name: "Company" })
     ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Contact Us" })).toHaveAttribute(
+      "href",
+      "/contact"
+    );
     expect(
       screen.getByRole("link", { name: "All IT & Non-IT solutions" })
     ).toHaveAttribute("href", "/services");
+    expect(
+      screen.getByRole("link", { name: "Data Entry and Document Processing" })
+    ).toHaveAttribute("href", "/services/data-entry-and-document-processing");
+    expect(
+      screen.getByRole("link", { name: "Collaboration overview" })
+    ).toHaveAttribute("href", "/collaborate");
+    expect(screen.getByRole("link", { name: "Insights" })).toHaveAttribute(
+      "href",
+      "/insights"
+    );
+    expect(
+      screen.getByRole("link", { name: "About Coral Swift" })
+    ).toHaveAttribute("href", "/about");
     // Quick actions strip above footer is completely removed
     expect(
       screen.queryByRole("navigation", { name: "Quick actions" })
@@ -112,8 +151,8 @@ describe("Footer", () => {
       screen.getByRole("link", { name: "Data Protection Notice" })
     ).toHaveAttribute("href", "/data-protection");
     expect(
-      screen.getByRole("link", { name: "Partner Guidelines" })
-    ).toHaveAttribute("href", "/partner-guidelines");
+      screen.getByRole("link", { name: "Collaboration Guidelines" })
+    ).toHaveAttribute("href", "/collaboration-guidelines");
 
     // Official partnership statement
     expect(

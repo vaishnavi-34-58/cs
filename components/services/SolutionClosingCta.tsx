@@ -54,10 +54,10 @@ export function SolutionClosingCta({
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/partnerships/apply"
+                  href="/collaborate"
                   className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:border-white/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  Deliver as a Partner
+                  Collaborate with us
                 </Link>
               </div>
             </div>

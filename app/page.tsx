@@ -2,11 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  EnquirySearchIcon,
-  MeetingCalendarIcon,
-  ScopeCollaborationIcon,
-} from "@/components/EngagementIcons";
 import { AccountabilityPanels } from "@/components/AccountabilityPanels";
 import { ItSolutionsCarousel } from "@/components/ItSolutionsCarousel";
 import { NonItServicesCarousel } from "@/components/NonItServicesCarousel";
@@ -34,7 +29,7 @@ export const metadata: Metadata = {
   title:
     "Coral Swift | Connecting Global Opportunities with Delivery Excellence",
   description:
-    "International IT and business operations services connecting company projects with experienced delivery teams in India and partner markets.",
+    "International IT and business operations services sourcing global project requirements and allocating scoped work to experienced delivery teams.",
   openGraph: {
     title:
       "Coral Swift | Connecting Global Opportunities with Delivery Excellence",
@@ -50,22 +45,22 @@ const CORRIDOR = [
     step: "01",
     region: "International markets",
     title: "Project needs & requirements",
-    href: "/project-opportunities",
-    cta: "Submit a requirement",
+    href: "/contact",
+    cta: "Discuss a requirement",
   },
   {
     step: "02",
     region: "Coral Swift operating core",
     title: "Review, matching & quality checks",
-    href: "/partnerships",
+    href: "/collaborate",
     cta: "How we work",
   },
   {
     step: "03",
-    region: "Hyderabad & partner markets",
+    region: "Global delivery teams",
     title: "Qualified delivery teams",
-    href: "/partnerships/apply",
-    cta: "Apply as a partner",
+    href: "/collaborate#pathways",
+    cta: "Explore collaboration",
   },
 ] as const;
 
@@ -74,13 +69,17 @@ const PILLAR_IMAGES: Record<string, { src: string; alt: string }> = {
     src: IMAGES.servicesHero.src,
     alt: "Delivery specialists aligning an enterprise project scope on a laptop",
   },
+  "Structured Collaboration": {
+    src: "/images/about-team.jpg",
+    alt: "Delivery teams and operations leads in a capability review meeting",
+  },
   "Delivery Partners": {
     src: "/images/about-team.jpg",
-    alt: "Delivery partners and operations leads in a capability review meeting",
+    alt: "Delivery teams and operations leads in a capability review meeting",
   },
   "Partner Ecosystem": {
     src: "/images/about-team.jpg",
-    alt: "Delivery partners and operations leads in a capability review meeting",
+    alt: "Delivery teams and operations leads in a capability review meeting",
   },
   "Open & Dependable Operations": {
     src: IMAGES.governance.src,
@@ -93,40 +92,15 @@ const PILLAR_IMAGES: Record<string, { src: string; alt: string }> = {
 };
 
 const PATHWAY_IMAGES: Record<string, { src: string; alt: string }> = {
-  strategic_merger_integration: {
-    src: "/images/executive-partnerships.jpg",
-    alt: "Senior executives reviewing a strategic integration proposal",
-  },
   direct_project_engagement: {
     src: IMAGES.partnershipDirect.src,
     alt: "Business leaders concluding a direct project engagement agreement",
   },
   vendor_subcontracting: {
     src: IMAGES.partnershipVendor.src,
-    alt: "Specialist vendor team presenting delivery capability",
+    alt: "Specialist delivery team presenting technical capability",
   },
 };
-
-const CLOSING_CARDS = [
-  {
-    href: "/contact",
-    icon: "search" as const,
-    title: "Contact & Enquiry Status",
-    description: "Get in touch with CoralSwift or check the status of an existing enquiry.",
-  },
-  {
-    href: "/meetings",
-    icon: "calendar" as const,
-    title: "Request a Meeting",
-    description: "Schedule a discussion to explore business requirements and potential engagement.",
-  },
-  {
-    href: "/project-opportunities",
-    icon: "handshake" as const,
-    title: "Submit a Project Requirement",
-    description: "Share your project goals, timelines, and technical requirements with our team.",
-  },
-] as const;
 
 export default async function HomePage() {
   const [categoriesRes, heroList, publishedServices] = await Promise.all([
@@ -134,6 +108,9 @@ export default async function HomePage() {
     getPublishedCmsList("hero"),
     getPublishedCmsList("service"),
   ]);
+  const ctaLeftImage = getServiceImage("custom-software-development");
+  const ctaTopRightImage = getServiceImage("erp-solutions");
+  const ctaBottomRightImage = getServiceImage("banking-kyc-operations");
 
   const primaryHeroSlug =
     heroList.find((i) => i.slug === "home" || i.slug === "homepage")?.slug ??
@@ -289,8 +266,8 @@ export default async function HomePage() {
             <h2 className="max-w-2xl text-balance text-section-title font-semibold text-navy">
               Sample project categories
             </h2>
-            <Cta href="/project-opportunities" variant="line" arrow>
-              Submit a requirement
+            <Cta href="/contact" variant="line" arrow>
+              Discuss a requirement
             </Cta>
           </div>
 
@@ -300,19 +277,19 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Partnership pathways: minimal 3-column horizontal elevated cards */}
+      {/* Collaboration models: minimal 2-column horizontal elevated cards */}
       <section className="bg-warm">
         <div className="shell section-space">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="max-w-2xl text-balance text-section-title font-semibold text-navy">
-              Three partnership paths based on proven experience
+              Collaboration models based on proven experience
             </h2>
-            <Cta href="/partnerships" variant="line" arrow>
-              Compare tracks
+            <Cta href="/collaborate" variant="line" arrow>
+              Explore collaboration
             </Cta>
           </div>
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {PATHWAYS.map((pathway) => {
               const img = PATHWAY_IMAGES[pathway.key];
               return (
@@ -321,12 +298,12 @@ export default async function HomePage() {
                   href={pathway.href}
                   className="group flex h-full flex-col overflow-hidden border border-line bg-white outline-none transition-all duration-300 hover:-translate-y-1.5 hover:border-navy/40 hover:shadow-elevated focus-visible:ring-2 focus-visible:ring-magenta focus-visible:ring-offset-2"
                 >
-                  <div className="relative h-52 w-full overflow-hidden bg-navy">
+                  <div className="relative h-56 w-full overflow-hidden bg-navy">
                     <Image
                       src={img.src}
                       alt={img.alt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
@@ -347,50 +324,78 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Closing enquiry section: clean 3-column reference layout on pure white */}
+      {/* Closing CTA band: balanced two-column dark panel with rounded upper corners */}
       <section
         id="strategic-routes"
-        aria-label="Contact and Engagement Options"
-        className="scroll-mt-24 border-t border-navy/10 bg-white text-navy"
+        aria-label="Build What's Next with Coral Swift"
+        className="scroll-mt-24 bg-warm"
       >
-        <div className="shell py-10 sm:py-12 lg:py-14">
-          <div className="mx-auto max-w-xl text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-navy sm:text-3xl lg:text-[34px]">
-              Connect with our team
-            </h2>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3 lg:gap-10">
-            {CLOSING_CARDS.map((card) => {
-              const Icon =
-                card.icon === "search"
-                  ? EnquirySearchIcon
-                  : card.icon === "calendar"
-                    ? MeetingCalendarIcon
-                    : ScopeCollaborationIcon;
-
-              return (
-                <Link
-                  key={card.href}
-                  href={card.href}
-                  className="group flex flex-col items-center px-4 py-5 text-center transition-all duration-200 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
-                >
-                  <div className="flex flex-col items-center">
-                    <div className="transition-transform duration-200 group-hover:scale-105">
-                      <Icon className="h-16 w-16 sm:h-[72px] sm:w-[72px]" />
-                    </div>
-
-                    <h3 className="mt-5 text-xl font-bold text-navy transition-colors duration-200 group-hover:text-magenta sm:text-2xl">
-                      {card.title}
-                    </h3>
-
-                    <p className="mx-auto mt-2.5 max-w-xs text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      {card.description}
-                    </p>
+        <div className="w-full rounded-t-[32px] bg-[#0B0E17] text-white sm:rounded-t-[48px]">
+          <div className="shell py-14 sm:py-16 lg:py-20">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              {/* Left Column (~42% width): asymmetrical 3-image collage of IT & Non-IT visuals */}
+              <div className="lg:col-span-5">
+                <div className="grid grid-cols-12 gap-3.5 sm:gap-4">
+                  <div className="relative col-span-7 aspect-[4/4.8] overflow-hidden rounded-xl border border-white/10 shadow-lg">
+                    <Image
+                      src={ctaLeftImage.src}
+                      alt={ctaLeftImage.alt}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 1024px) 55vw, 24vw"
+                      className="object-cover"
+                    />
                   </div>
-                </Link>
-              );
-            })}
+                  <div className="col-span-5 flex flex-col gap-3.5 sm:gap-4">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 shadow-lg">
+                      <Image
+                        src={ctaTopRightImage.src}
+                        alt={ctaTopRightImage.alt}
+                        fill
+                        loading="eager"
+                        sizes="(max-width: 1024px) 40vw, 18vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="relative min-h-[120px] flex-1 overflow-hidden rounded-xl border border-white/10 shadow-lg">
+                      <Image
+                        src={ctaBottomRightImage.src}
+                        alt={ctaBottomRightImage.alt}
+                        fill
+                        loading="eager"
+                        sizes="(max-width: 1024px) 40vw, 18vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column (~58% width): existing headline, description & CTAs */}
+              <div className="lg:col-span-7 lg:pl-4">
+                <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[44px] lg:leading-[1.12]">
+                  Build What&apos;s Next with Coral Swift.
+                </h2>
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Empower your business with integrated technology solutions and
+                  coordinated delivery capabilities.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0B0E17] transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E17]"
+                  >
+                    Contact Us
+                  </Link>
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/35 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E17]"
+                  >
+                    Explore Solutions
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

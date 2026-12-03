@@ -3,7 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { CrossBorderDeliveryCorridor } from "./CrossBorderDeliveryCorridor";
 
 describe("CrossBorderDeliveryCorridor", () => {
-  it("renders light, balanced corridor cards with simplified copy and modern CTAs", () => {
+  it("renders light, two-column global delivery cards without India Delivery Ecosystem or UK/Europe copy", () => {
     cleanup();
     const { container } = render(<CrossBorderDeliveryCorridor />);
 
@@ -12,7 +12,7 @@ describe("CrossBorderDeliveryCorridor", () => {
     expect(section?.className).not.toContain("bg-[#080B2E]");
 
     expect(
-      screen.getByRole("heading", { name: /Cross-border delivery corridor/i })
+      screen.getByRole("heading", { name: /Global delivery coordination/i })
     ).toBeInTheDocument();
 
     expect(
@@ -20,46 +20,35 @@ describe("CrossBorderDeliveryCorridor", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "International client projects and business needs across the US, UK and Europe."
+        "Coral Swift sources and scopes international client project requirements, allocating structured work packages to capable delivery teams."
       )
     ).toBeInTheDocument();
+    expect(screen.queryByText(/UK and Europe/i)).not.toBeInTheDocument();
 
     expect(
-      screen.getByRole("heading", { name: "India Delivery Ecosystem" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Hyderabad brings together software development and business operations teams."
-      )
-    ).toBeInTheDocument();
+      screen.queryByRole("heading", { name: "India Delivery Ecosystem" })
+    ).not.toBeInTheDocument();
 
     expect(
       screen.getByRole("heading", { name: "Entity & Reference Disclosures" })
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Company details and partner information are shared through official business documents when required."
-      )
-    ).toBeInTheDocument();
+
+    expect(container.querySelectorAll("[data-corridor-card]")).toHaveLength(2);
 
     expect(
-      screen.getByRole("link", { name: /Review our partnership standards/i })
-    ).toHaveAttribute("href", "/partnerships");
+      screen.getByRole("link", { name: /Review our collaboration model/i })
+    ).toHaveAttribute("href", "/collaborate");
     expect(
-      screen.getAllByRole("link", { name: /Apply as a partner/i })
-    ).toHaveLength(2);
+      screen.queryByRole("link", { name: /Explore collaboration/i })
+    ).not.toBeInTheDocument();
     expect(
       screen.getAllByRole("link", { name: /Contact our team/i })
-    ).toHaveLength(2);
-    for (const link of screen.getAllByRole("link", {
-      name: /Apply as a partner/i,
-    })) {
-      expect(link).toHaveAttribute("href", "/partnerships/apply");
-    }
-    for (const link of screen.getAllByRole("link", {
-      name: /Contact our team/i,
-    })) {
-      expect(link).toHaveAttribute("href", "/contact");
-    }
+    ).toHaveLength(1);
+    expect(
+      screen.getByRole("link", { name: /Contact our team/i })
+    ).toHaveAttribute("href", "/contact");
+    expect(
+      screen.queryByRole("link", { name: /Apply as a partner/i })
+    ).not.toBeInTheDocument();
   });
 });

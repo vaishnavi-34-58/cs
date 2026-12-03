@@ -24,32 +24,16 @@ export type QualificationTrack = {
 
 export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
   {
-    key: "strategic_merger_integration",
+    key: "direct_project_engagement",
     index: "01",
     tag: "",
-    title: "Strategic Merger / Integration",
-    shortSummary: "Confidential leadership discussions for long-term collaboration.",
-    detailsParagraph:
-      "Designed for established IT or operations firms exploring closer collaboration, international reach, or mergers. Proposals undergo a confidential leadership review supported by mutual NDA, legal review, and financial checks.",
-    supportingLabel: "CONFIDENTIAL EXECUTIVE REVIEW",
-    href: "/strategic-discussions",
-    cta: "Start a confidential discussion",
-    image: {
-      src: IMAGES.strategicHero.src,
-      alt: IMAGES.strategicHero.alt,
-    },
-  },
-  {
-    key: "direct_project_engagement",
-    index: "02",
-    tag: "",
     title: "Direct Project Delivery",
-    shortSummary: "Direct project delivery for established partner teams.",
+    shortSummary: "End-to-end delivery coordination for established teams.",
     detailsParagraph:
-      "Built for financially established delivery partners ready to manage full client projects from start to finish. Standard criteria apply: 3+ operating years, 50+ staff, and an INR 2 crore annual revenue benchmark.",
+      "Built for financially established delivery organizations ready to execute complete client engagements from scoping through handover. Standard criteria apply: 3+ operating years, 50+ staff, and an INR 2 crore annual revenue benchmark.",
     supportingLabel: "",
-    href: "/partnerships/apply",
-    cta: "Apply for direct delivery",
+    href: "/contact",
+    cta: "Collaborate on direct delivery",
     image: {
       src: IMAGES.partnershipDirect.src,
       alt: IMAGES.partnershipDirect.alt,
@@ -57,15 +41,15 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
   },
   {
     key: "vendor_subcontracting",
-    index: "03",
+    index: "02",
     tag: "",
-    title: "Vendor / Subcontracting",
-    shortSummary: "Focused project modules for specialized teams.",
+    title: "Vendor / Specialist Collaboration",
+    shortSummary: "Focused project modules for specialized delivery teams.",
     detailsParagraph:
-      "Suited to specialized technical teams and operational units seeking focused project modules with clear service standards. Engagements operate under subcontractor agreements based on technical skill review and agreed service levels.",
+      "Suited to specialized technical teams and operational units executing focused project modules with clear service standards. Engagements operate under structured service agreements based on technical capability review and agreed service levels.",
     supportingLabel: "",
-    href: "/partnerships/apply",
-    cta: "Apply as a vendor partner",
+    href: "/contact",
+    cta: "Collaborate with us",
     image: {
       src: IMAGES.partnershipVendor.src,
       alt: IMAGES.partnershipVendor.alt,
@@ -103,22 +87,15 @@ export function QualificationPostureVerticalTabs({
   return (
     <section
       id="criteria"
-      aria-label="Partner Requirements"
-      className="scroll-mt-24 border-y border-navy/10 bg-[#FAF9F6] py-14 sm:py-16 lg:py-20 text-navy"
+      aria-label="Collaboration models"
+      className="scroll-mt-24 border-y border-navy/10 bg-[#FAF9F6] pt-5 pb-12 sm:pt-7 sm:pb-14 lg:pt-8 lg:pb-16 text-navy"
     >
       <div className="shell max-w-7xl mx-auto">
-        {/* Section Eyebrow */}
-        <div className="max-w-3xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-orange">
-            PARTNER REQUIREMENTS
-          </p>
-        </div>
-
-        {/* Horizontal Three-Pathway Selector */}
+        {/* Horizontal Two-Model Selector */}
         <div
           role="tablist"
-          aria-label="Partner pathways"
-          className="mt-5 grid grid-cols-1 border-b border-navy/15 sm:mt-6 sm:grid-cols-3"
+          aria-label="Collaboration models"
+          className="grid grid-cols-1 border-b border-navy/15 sm:grid-cols-2"
         >
           {tracks.map((track, idx) => {
             const isSelected = idx === selectedIndex;
@@ -143,7 +120,7 @@ export function QualificationPostureVerticalTabs({
                 }`}
               >
                 <span
-                  className={`block font-heading text-base tracking-tight sm:text-[17px] ${
+                  className={`block font-heading text-[17px] tracking-tight sm:text-[18px] lg:text-[20px] ${
                     isSelected ? "font-bold text-navy" : "font-semibold text-navy/80"
                   }`}
                 >

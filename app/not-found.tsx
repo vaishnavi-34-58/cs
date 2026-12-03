@@ -5,8 +5,8 @@ import { ArrowRight } from "lucide-react";
 export default function NotFound() {
   const quickLinks = [
     { href: "/services", label: "Explore IT & Non-IT Solutions" },
-    { href: "/partnerships", label: "Partnership Ecosystem & Pathways" },
-    { href: "/project-opportunities", label: "Project Opportunities" },
+    { href: "/collaborate", label: "Collaboration Models & Standards" },
+    { href: "/about", label: "About Coral Swift" },
     { href: "/contact", label: "Contact Coral Swift" },
   ];
 

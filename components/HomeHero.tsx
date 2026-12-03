@@ -19,8 +19,7 @@ type ShowcaseColumn = {
 };
 
 /**
- * Exclusive image collection curated solely for the Home page hero showcase.
- * None of these assets are reused in other sections or pages.
+ * Curated Key Focus Area visuals drawn from both IT and Non-IT solution pages.
  */
 const HERO_SHOWCASE_COLUMNS: ShowcaseColumn[] = [
   {
@@ -29,23 +28,23 @@ const HERO_SHOWCASE_COLUMNS: ShowcaseColumn[] = [
     duration: "38s",
     tiles: [
       {
-        src: "/images/hero-showcase-01.jpg",
-        alt: "Modern enterprise data center corridor with brushed-aluminum and dark-slate server racks",
+        src: "/images/capabilities/erp-solutions-financial-operations-0.jpg",
+        alt: "Financial operations ledger alignment inside enterprise ERP systems",
         aspectClass: "aspect-[4/3]",
       },
       {
-        src: "/images/hero-showcase-02.jpg",
-        alt: "Dual-monitor software engineering workstation displaying dark-mode code architecture in daylight",
+        src: "/images/capabilities/custom-software-development-application-modernization-0.jpg",
+        alt: "Application modernization and custom software engineering workstation",
         aspectClass: "aspect-[4/5]",
       },
       {
-        src: "/images/hero-showcase-03.jpg",
-        alt: "Architectural 3D model of interconnected ceramic and smoked-glass distributed cloud nodes",
+        src: "/images/capabilities/web-applications-and-business-portals-customer-partner-portals-0.jpg",
+        alt: "Web application engineer building connected business portals",
         aspectClass: "aspect-[4/3]",
       },
       {
-        src: "/images/hero-showcase-04.jpg",
-        alt: "Curved ultrawide display in a network operations studio showing global telemetry charts",
+        src: "/images/capabilities/healthcare-support-patient-access-0.jpg",
+        alt: "Healthcare support team coordinating scheduling and eligibility operations",
         aspectClass: "aspect-[5/4]",
       },
     ],
@@ -56,23 +55,23 @@ const HERO_SHOWCASE_COLUMNS: ShowcaseColumn[] = [
     duration: "44s",
     tiles: [
       {
-        src: "/images/hero-showcase-05.jpg",
-        alt: "Structured white and navy fiber-optic patch cables connected to enterprise network switches",
+        src: "/images/capabilities/custom-software-development-workflow-automation-0.jpg",
+        alt: "Custom software engineering and automated system integration tools",
         aspectClass: "aspect-[4/5]",
       },
       {
-        src: "/images/hero-showcase-06.jpg",
-        alt: "Three systems engineers reviewing cloud architecture diagrams in a sunlit glass technology lab",
+        src: "/images/capabilities/data-entry-and-document-processing-document-ingestion-0.jpg",
+        alt: "Structured document digitization and quality-checked data processing",
         aspectClass: "aspect-[4/3]",
       },
       {
-        src: "/images/hero-showcase-07.jpg",
-        alt: "Layered frosted glass planes over deep-navy geometric routing traces and copper nodes",
+        src: "/images/capabilities/cloud-and-infrastructure-cloud-migration-0.jpg",
+        alt: "Cloud infrastructure engineering and data centre migration systems",
         aspectClass: "aspect-[5/4]",
       },
       {
-        src: "/images/hero-showcase-08.jpg",
-        alt: "Analyst reviewing enterprise business intelligence charts and operational metrics on a laptop",
+        src: "/images/capabilities/software-testing-and-maintenance-performance-security-testing-0.jpg",
+        alt: "Enterprise software quality assurance, security testing, and metrics dashboard",
         aspectClass: "aspect-[4/3]",
       },
     ],
@@ -84,23 +83,23 @@ const HERO_SHOWCASE_COLUMNS: ShowcaseColumn[] = [
     desktopOnly: true,
     tiles: [
       {
-        src: "/images/hero-showcase-09.jpg",
-        alt: "Isometric arrangement of modular brushed-aluminum compute blades and navy storage blocks",
+        src: "/images/capabilities/software-testing-and-maintenance-qa-automation-0.jpg",
+        alt: "Automated software quality assurance and test engineering workflow",
         aspectClass: "aspect-[4/3]",
       },
       {
-        src: "/images/hero-showcase-10.jpg",
-        alt: "Sunlit developer workstation with a vertical test-log display and build pipeline laptop",
+        src: "/images/capabilities/mortgage-operations-loan-setup-0.jpg",
+        alt: "Mortgage loan setup, file verification, and post-closing QA review",
         aspectClass: "aspect-[4/5]",
       },
       {
-        src: "/images/hero-showcase-11.jpg",
-        alt: "Minimalist technology operations corridor with acoustic glass and secure server suite entrance",
+        src: "/images/capabilities/digital-transformation-process-modernization-0.jpg",
+        alt: "Enterprise process modernization across connected digital tools",
         aspectClass: "aspect-[5/4]",
       },
       {
-        src: "/images/hero-showcase-12.jpg",
-        alt: "Two software systems architects collaborating on a system flow diagram at a wood studio bench",
+        src: "/images/capabilities/mutual-fund-operations-trade-processing-0.jpg",
+        alt: "Mutual fund trade processing and daily cash reconciliation operations",
         aspectClass: "aspect-[4/3]",
       },
     ],
@@ -157,11 +156,11 @@ export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
     "CoralSwift connects project requirements with delivery expertise through strategic collaboration.";
   const primaryCta = cmsHero?.primaryCta ?? {
     label: "Discuss a Project",
-    href: "/project-opportunities",
+    href: "/contact",
   };
   const secondaryCta = cmsHero?.secondaryCta ?? {
-    label: "Become a Partner",
-    href: "/partnerships/apply",
+    label: "Collaborate",
+    href: "/collaborate",
   };
 
   const columns: ShowcaseColumn[] = cmsHero?.imageSrc

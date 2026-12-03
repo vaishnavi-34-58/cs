@@ -14,21 +14,26 @@ describe("CookieConsentBanner", () => {
     window.localStorage.clear();
   });
 
-  it("shows popup when no decision exists and persists Accept choice", async () => {
+  it("shows banner when no decision exists, expands Cookie Settings, and persists Accept All choice", async () => {
     const user = userEvent.setup();
     render(<CookieConsentBanner />);
 
     const region = screen.getByRole("region", { name: "Cookie Preferences" });
     expect(region).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Read our Cookie Policy" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Cookie Policy" })).toHaveAttribute(
       "href",
       "/cookies"
     );
 
-    const acceptBtn = screen.getByRole("button", { name: "Accept" });
-    const rejectBtn = screen.getByRole("button", { name: "Reject" });
+    const settingsBtn = screen.getByRole("button", { name: "Cookie Settings" });
+    const acceptBtn = screen.getByRole("button", { name: "Accept All" });
+    const rejectBtn = screen.getByRole("button", { name: "Reject All" });
+    expect(settingsBtn).toBeInTheDocument();
     expect(acceptBtn).toBeInTheDocument();
     expect(rejectBtn).toBeInTheDocument();
+
+    await user.click(settingsBtn);
+    expect(screen.getByText(/Cookie Preference Summary/i)).toBeInTheDocument();
 
     await user.click(acceptBtn);
     expect(screen.queryByRole("region", { name: "Cookie Preferences" })).not.toBeInTheDocument();
@@ -44,11 +49,11 @@ describe("CookieConsentBanner", () => {
     expect(screen.queryByRole("region", { name: "Cookie Preferences" })).not.toBeInTheDocument();
   });
 
-  it("persists Reject choice without treating it as Accept and stays hidden across remounts", async () => {
+  it("persists Reject All choice without treating it as Accept All and stays hidden across remounts", async () => {
     const user = userEvent.setup();
     render(<CookieConsentBanner />);
 
-    await user.click(screen.getByRole("button", { name: "Reject" }));
+    await user.click(screen.getByRole("button", { name: "Reject All" }));
     expect(screen.queryByRole("region", { name: "Cookie Preferences" })).not.toBeInTheDocument();
 
     const stored = getStoredCookieConsent();

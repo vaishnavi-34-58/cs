@@ -33,7 +33,7 @@ const BENEFITS = [
 
 export function WhyPartnerTwoColumnGrid() {
   return (
-    <section id="why-partner" className="bg-[#FAFBFD] py-10 sm:py-12 lg:py-14">
+    <section id="why-collaborate" className="bg-[#FAFBFD] py-10 sm:py-12 lg:py-14">
       <div className="shell">
         <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#080B2E] p-8 sm:p-10 lg:p-12 shadow-2xl">
           {/* Subtle atmospheric ambient glow */}
@@ -46,17 +46,17 @@ export function WhyPartnerTwoColumnGrid() {
             {/* Left Column: Heading, Supporting text & CTA (~35% width) */}
             <div className="lg:col-span-5 lg:pr-6">
               <h2 className="font-heading text-2xl font-bold leading-tight !text-white sm:text-3xl lg:text-[32px]">
-                Why delivery organizations work with Coral Swift
+                Why delivery organizations collaborate with Coral Swift
               </h2>
               <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-white/80">
-                Reviewed partner teams gain direct access to international client projects without wasted sales pitches.
+                Qualified delivery teams gain direct access to clearly scoped international client projects without wasted sales cycles.
               </p>
               <div className="mt-7">
                 <Link
-                  href="/partnerships/apply"
+                  href="/contact"
                   className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-navy transition-colors hover:bg-orange"
                 >
-                  <span>Start application</span>
+                  <span>Collaborate with us</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>

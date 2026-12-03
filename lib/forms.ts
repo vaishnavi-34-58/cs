@@ -1,3 +1,9 @@
+import {
+  DEFAULT_PHONE_COUNTRY_ISO,
+  formatPhoneToE164,
+  validatePhoneForCountry,
+} from "./phone";
+
 export type SelectOption = string | { value: string; label: string };
 
 export interface FormCategory {
@@ -16,37 +22,8 @@ export type FieldType =
   | "number"
   | "textarea"
   | "select"
-  | "file"
   | "checkbox"
-  | "checkbox-group"
-  | "references"
-  | "slot";
-
-export type EvidenceCategory =
-  | "registration_proof"
-  | "operating_history"
-  | "employee_strength"
-  | "financial_statements"
-  | "service_portfolio"
-  | "infrastructure_summary"
-  | "client_references";
-
-export type UploadPurpose =
-  | "project_attachment"
-  | "partner_evidence"
-  | "strategic_attachment";
-
-export type ClientReferenceValue = {
-  name: string;
-  organization: string;
-  contact: string;
-};
-
-export type MeetingSlotValue = {
-  date: string;
-  startTime: string;
-  endTime: string;
-};
+  | "checkbox-group";
 
 export type Field = {
   name: string;
@@ -56,20 +33,14 @@ export type Field = {
   options?: readonly SelectOption[];
   help?: string;
   placeholder?: string;
-  accept?: string[];
-  multiple?: boolean;
-  maxFiles?: number;
   min?: number;
   max?: number;
   minLength?: number;
   maxLength?: number;
   allowFreeEmail?: boolean;
-  evidenceCategory?: EvidenceCategory;
   span?: 1 | 2;
   section?: string;
   sectionDescription?: string;
-  layout?: "default" | "compact";
-  collapsibleLabel?: string;
   reviewLabel?: string;
 };
 
@@ -80,62 +51,12 @@ export type Step = {
   fields: Field[];
 };
 
-export const MAX_FILE = 5 * 1024 * 1024;
-export const MAX_FILES_PER_SUBMISSION = 20;
-export const FILE_TYPES = [
-  "application/pdf",
-  "image/png",
-  "image/jpeg",
-  "image/jpg",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-];
-export const FILE_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".docx", ".xlsx"];
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_CHARS_RE = /^\+?[0-9][0-9\s\-().]{5,29}$/;
 const URL_RE = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/[^\s]*)?$/;
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const TIME_RE = /^\d{2}:\d{2}$/;
 
-export type FieldValue =
-  | string
-  | boolean
-  | File
-  | File[]
-  | string[]
-  | ClientReferenceValue[]
-  | MeetingSlotValue
-  | null;
+export type FieldValue = string | boolean | string[] | null;
 
 export type Values = Record<string, FieldValue>;
-
-function isAcceptedFile(file: File): boolean {
-  if (file.type && FILE_TYPES.includes(file.type.toLowerCase())) {
-    return true;
-  }
-  const lowerName = file.name.toLowerCase();
-  return FILE_EXTENSIONS.some((ext) => lowerName.endsWith(ext));
-}
-
-export function extractFilesFromValue(val: FieldValue | undefined): File[] {
-  if (!val) return [];
-  if (val instanceof File) return [val];
-  if (Array.isArray(val)) {
-    return val.filter((item): item is File => item instanceof File);
-  }
-  return [];
-}
-
-export function getFileFingerprint(file: File): string {
-  return `${file.name}:${file.size}:${file.lastModified}`;
-}
-
-export function countAttachedFiles(fields: Field[], values: Values): number {
-  return fields
-    .filter((f) => f.type === "file")
-    .reduce((sum, f) => sum + extractFilesFromValue(values[f.name]).length, 0);
-}
 
 export function getOptionValue(opt: SelectOption): string {
   return typeof opt === "string" ? opt : opt.value;
@@ -154,39 +75,8 @@ export function resolveOptionLabel(
   return match ? getOptionLabel(match) : value;
 }
 
-function validateFileList(
-  field: Field,
-  files: File[],
-  totalFilesInForm: number
-): string | null {
-  if (files.length === 0) return null;
-
-  const fieldCap = field.maxFiles ?? (field.multiple ? MAX_FILES_PER_SUBMISSION : 1);
-  if (files.length > fieldCap) {
-    return `Attach up to ${fieldCap} file${fieldCap === 1 ? "" : "s"} in ${field.label.toLowerCase()}.`;
-  }
-  if (totalFilesInForm > MAX_FILES_PER_SUBMISSION) {
-    return `Up to ${MAX_FILES_PER_SUBMISSION} files total can be attached per submission (currently ${totalFilesInForm}).`;
-  }
-
-  for (const file of files) {
-    if (file.size === 0) {
-      return `"${file.name}" is empty (0 bytes). Choose a non-empty file.`;
-    }
-    if (!isAcceptedFile(file)) {
-      return "Upload a PDF, PNG, JPG, DOCX, or XLSX file.";
-    }
-    if (file.size > MAX_FILE) {
-      return "File is larger than 5 MB. Upload a smaller file.";
-    }
-  }
-  return null;
-}
-
 export function validate(fields: Field[], values: Values): Record<string, string> {
   const errors: Record<string, string> = {};
-  const seenSlots = new Set<string>();
-  const totalFiles = countAttachedFiles(fields, values);
 
   for (const field of fields) {
     const raw = values[field.name];
@@ -197,94 +87,6 @@ export function validate(fields: Field[], values: Values): Record<string, string
         errors[field.name] = `Select at least one ${field.label.toLowerCase()}.`;
       } else if (field.max !== undefined && selected.length > field.max) {
         errors[field.name] = `Select up to ${field.max} items.`;
-      }
-      continue;
-    }
-
-    if (field.type === "references") {
-      const refs = Array.isArray(raw) ? (raw as ClientReferenceValue[]) : [];
-      const firstTwoValid =
-        refs.length >= 2 &&
-        refs
-          .slice(0, 2)
-          .every(
-            (r) =>
-              r &&
-              r.name.trim().length > 0 &&
-              r.organization.trim().length > 0 &&
-              r.contact.trim().length > 0
-          );
-      if (field.required && !firstTwoValid) {
-        errors[field.name] =
-          "Provide name, organization, and contact details for two client references.";
-        continue;
-      }
-
-      const maxRefs = field.max ?? 5;
-      if (refs.length > maxRefs) {
-        errors[field.name] = `Provide up to ${maxRefs} client references.`;
-        continue;
-      }
-
-      let refDetailError = "";
-      refs.forEach((r, idx) => {
-        if (!r || refDetailError) return;
-        const nameLen = r.name.trim().length;
-        const orgLen = r.organization.trim().length;
-        const contactLen = r.contact.trim().length;
-        const hasAny = nameLen > 0 || orgLen > 0 || contactLen > 0;
-        const hasAll = nameLen > 0 && orgLen > 0 && contactLen > 0;
-
-        if (idx >= 2 && hasAny && !hasAll) {
-          refDetailError = `Complete all fields for Client Reference ${idx + 1} or remove it.`;
-        } else if (nameLen > 150) {
-          refDetailError = `Reference ${idx + 1} contact name must be 150 characters or fewer.`;
-        } else if (orgLen > 200) {
-          refDetailError = `Reference ${idx + 1} organization must be 200 characters or fewer.`;
-        } else if (contactLen > 200) {
-          refDetailError = `Reference ${idx + 1} email or phone must be 200 characters or fewer.`;
-        }
-      });
-      if (refDetailError) {
-        errors[field.name] = refDetailError;
-      }
-      continue;
-    }
-
-    if (field.type === "slot") {
-      const slot = raw as MeetingSlotValue | null | undefined;
-      const hasAny =
-        Boolean(slot?.date) || Boolean(slot?.startTime) || Boolean(slot?.endTime);
-      const hasAll =
-        Boolean(slot?.date) && Boolean(slot?.startTime) && Boolean(slot?.endTime);
-      if ((field.required && !hasAll) || (hasAny && !hasAll)) {
-        errors[field.name] = "Select date, start time, and end time.";
-      } else if (hasAll && slot) {
-        if (!DATE_RE.test(slot.date) || !TIME_RE.test(slot.startTime) || !TIME_RE.test(slot.endTime)) {
-          errors[field.name] = "Use a valid date and 24-hour UTC time.";
-        } else if (slot.startTime >= slot.endTime) {
-          errors[field.name] = "End time must be after start time.";
-        } else {
-          const slotKey = `${slot.date}|${slot.startTime}|${slot.endTime}`;
-          if (seenSlots.has(slotKey)) {
-            errors[field.name] = "Choose a distinct time window different from your other slot.";
-          } else {
-            seenSlots.add(slotKey);
-          }
-        }
-      }
-      continue;
-    }
-
-    if (field.type === "file") {
-      const files = extractFilesFromValue(raw);
-      if (field.required && files.length === 0) {
-        errors[field.name] = `Attach ${field.label.toLowerCase()}.`;
-        continue;
-      }
-      const fileError = validateFileList(field, files, totalFiles);
-      if (fileError) {
-        errors[field.name] = fileError;
       }
       continue;
     }
@@ -343,16 +145,13 @@ export function validate(fields: Field[], values: Values): Record<string, string
     }
 
     if (field.type === "tel") {
-      const phone = String(raw).trim();
-      const digitsOnly = phone.replace(/\D/g, "");
-      if (
-        phone.length > 30 ||
-        !PHONE_CHARS_RE.test(phone) ||
-        digitsOnly.length < 7 ||
-        digitsOnly.length > 15
-      ) {
-        errors[field.name] =
-          "Enter a valid phone number, with country code if outside your own country.";
+      const countryIso =
+        (values[`${field.name}_country`] as string | undefined) ||
+        (values.country as string | undefined) ||
+        DEFAULT_PHONE_COUNTRY_ISO;
+      const phoneErr = validatePhoneForCountry(String(raw), countryIso);
+      if (phoneErr) {
+        errors[field.name] = phoneErr;
       }
     }
 
@@ -367,19 +166,6 @@ export function validate(fields: Field[], values: Values): Record<string, string
   return errors;
 }
 
-export function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-/**
- * Checks whether a single required form field is currently valid and satisfied.
- * Rules:
- * - Empty strings, whitespace-only, null, undefined, false -> false
- * - Evaluates full type-specific validation (email, tel, url, number, date/time slot, files, checkbox-group, references)
- * - Returns true only when the field has actual valid data with no validation errors
- */
 export function isFieldValidAndCompleted(
   field: Field,
   values: Values
@@ -387,30 +173,14 @@ export function isFieldValidAndCompleted(
   if (!field.required) return false;
 
   const raw = values[field.name];
-
-  // 1. Untouched / empty checks
   if (raw === undefined || raw === null || raw === false) return false;
   if (typeof raw === "string" && raw.trim() === "") return false;
   if (Array.isArray(raw) && raw.length === 0) return false;
 
-  // 2. Validate this single field using the validation engine
   const fieldErrors = validate([field], values);
   return !fieldErrors[field.name];
 }
 
-/**
- * Calculates the exact data-driven completion percentage for any form.
- *
- * Rules:
- * - Completely empty form = 0%.
- * - Uses valid completed required fields divided by total required fields.
- * - Formula: (Valid Completed Required Fields / Total Required Fields) * 100
- * - Rounded to an integer.
- * - Optional fields do not affect completion.
- * - Navigating between steps does NOT change completion percentage.
- * - Clearing a field reduces percentage.
- * - All required fields valid = 100%.
- */
 export function calculateFormProgress(
   fields: Field[],
   values: Values
@@ -437,9 +207,6 @@ export function calculateFormProgress(
   return { percentage, completedRequired, totalRequired };
 }
 
-/**
- * Client-side validation helper for newsletter subscription.
- */
 export function validateNewsletterSubscription(
   email: string,
   consent: boolean
@@ -457,9 +224,6 @@ export function validateNewsletterSubscription(
   return errors;
 }
 
-/**
- * Client-side validation helper for newsletter unsubscribe.
- */
 export function validateNewsletterUnsubscribe(
   email: string,
   token: string
@@ -478,19 +242,13 @@ export function validateNewsletterUnsubscribe(
   return errors;
 }
 
-export type PublicFormType =
-  | "contact"
-  | "project-enquiry"
-  | "partner-application"
-  | "strategic-discussion"
-  | "meeting-request"
-  | "privacy-request";
+export type PublicFormType = "contact" | "privacy-request";
 
 /**
  * Normalizes user-submitted or pre-selected country inputs to an official 2-letter ISO 3166-1 alpha-2 code.
  */
 export function normalizeCountryCode(country: unknown): string {
-  if (typeof country !== "string") return "US";
+  if (typeof country !== "string") return DEFAULT_PHONE_COUNTRY_ISO;
   const trimmed = country.trim();
   if (trimmed.length === 2 && /^[a-zA-Z]{2}$/.test(trimmed)) {
     return trimmed.toUpperCase();
@@ -524,6 +282,7 @@ export function normalizeCountryCode(country: unknown): string {
     spain: "ES",
     finland: "FI",
     "hong kong": "HK",
+    "hong kong sar": "HK",
     israel: "IL",
     italy: "IT",
     malaysia: "MY",
@@ -540,76 +299,17 @@ export function normalizeCountryCode(country: unknown): string {
   };
   if (map[lower]) return map[lower];
 
-  return "US";
+  return DEFAULT_PHONE_COUNTRY_ISO;
 }
 
 /**
  * Normalizes phone numbers to standard international E.164 format (+<calling_code><subscriber_digits>).
  */
 export function normalizePhoneToE164(phone: unknown, countryIso?: unknown): string {
-  const trimmed = typeof phone === "string" ? phone.trim() : "";
-  if (!trimmed) return "";
-
-  if (trimmed.startsWith("+")) {
-    return `+${trimmed.slice(1).replace(/\D/g, "")}`;
-  }
-
-  if (trimmed.startsWith("00")) {
-    return `+${trimmed.slice(2).replace(/\D/g, "")}`;
-  }
-
-  const digits = trimmed.replace(/\D/g, "");
-  if (!digits) return trimmed;
-
-  const callingCodes: Record<string, string> = {
-    US: "1",
-    CA: "1",
-    IN: "91",
-    GB: "44",
-    AU: "61",
-    SG: "65",
-    AE: "971",
-    DE: "49",
-    FR: "33",
-    NL: "31",
-    IE: "353",
-    CH: "41",
-    JP: "81",
-    AT: "43",
-    BH: "973",
-    BE: "32",
-    BR: "55",
-    DK: "45",
-    ES: "34",
-    FI: "358",
-    HK: "852",
-    IL: "972",
-    IT: "39",
-    MY: "60",
-    MX: "52",
-    NZ: "64",
-    NO: "47",
-    PH: "63",
-    PL: "48",
-    QA: "974",
-    SA: "966",
-    ZA: "27",
-    KR: "82",
-    SE: "46",
-  };
-
-  const iso = normalizeCountryCode(countryIso);
-  const callingCode = callingCodes[iso];
-
-  if (callingCode) {
-    if (digits.startsWith(callingCode) && digits.length > callingCode.length + 6) {
-      return `+${digits}`;
-    }
-    const subscriber = digits.startsWith("0") ? digits.slice(1) : digits;
-    return `+${callingCode}${subscriber}`;
-  }
-
-  return `+${digits}`;
+  return formatPhoneToE164(
+    phone,
+    typeof countryIso === "string" ? normalizeCountryCode(countryIso) : DEFAULT_PHONE_COUNTRY_ISO
+  );
 }
 
 function cleanOptString(val: FieldValue | undefined): string | null {
@@ -618,142 +318,38 @@ function cleanOptString(val: FieldValue | undefined): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
-function toIsoSlot(slot: MeetingSlotValue | undefined | null): {
-  start: string;
-  end: string;
-} | null {
-  if (!slot?.date || !slot?.startTime || !slot?.endTime) return null;
-  return {
-    start: `${slot.date}T${slot.startTime}:00Z`,
-    end: `${slot.date}T${slot.endTime}:00Z`,
-  };
-}
-
 /**
  * Maps validated UI form state into the exact strict JSON schema (`additionalProperties: false`)
- * expected by each live FastAPI endpoint on `https://coralswift-backend.onrender.com`.
+ * expected by each remaining live FastAPI endpoint.
  */
 export function buildSubmissionPayload(
   formType: PublicFormType,
-  values: Values,
-  documentIds: string[] = []
+  values: Values
 ): Record<string, unknown> {
   switch (formType) {
-    case "contact":
+    case "contact": {
+      const dialCountry = values.phone_country ?? values.country ?? DEFAULT_PHONE_COUNTRY_ISO;
+      const combinedName = [values.firstName, values.lastName]
+        .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+        .map((v) => v.trim())
+        .join(" ");
+      const fullName = combinedName || String(values.contact ?? "").trim();
+      const rawMessage = String(values.message ?? "").trim();
+      const solutionInterest = cleanOptString(values.solutionInterest);
+      const enrichedMessage = solutionInterest
+        ? `Solution area: ${solutionInterest}\n\n${rawMessage}`
+        : rawMessage;
       return {
-        full_name: String(values.contact ?? "").trim(),
+        full_name: fullName,
         designation: cleanOptString(values.designation),
         business_email: String(values.email ?? "").trim(),
-        phone: normalizePhoneToE164(values.phone, values.country),
-        country: normalizeCountryCode(values.country),
+        phone: normalizePhoneToE164(values.phone, dialCountry),
+        country: normalizeCountryCode(values.country ?? dialCountry),
         company_name: cleanOptString(values.company),
         lead_source: "public_website",
         privacy_consent: values.consent === true,
         enquiry_type: String(values.enquiryType ?? "general_information"),
-        message: String(values.message ?? "").trim(),
-      };
-
-    case "project-enquiry":
-      return {
-        full_name: String(values.contact ?? "").trim(),
-        designation: cleanOptString(values.designation),
-        business_email: String(values.email ?? "").trim(),
-        phone: normalizePhoneToE164(values.phone, values.country),
-        country: normalizeCountryCode(values.country),
-        company_name: String(values.company ?? "").trim(),
-        lead_source: "public_website",
-        privacy_consent: values.consent === true,
-        project_category: String(values.project_category ?? "").trim(),
-        requirement_summary: String(values.requirements ?? "").trim(),
-        scope: String(values.scope ?? "").trim(),
-        expected_timeline: String(values.expected_timeline ?? "").trim(),
-        estimated_volume: cleanOptString(values.estimated_volume),
-        geography: String(values.geography ?? "").trim(),
-        security_constraints: cleanOptString(values.security_constraints),
-        document_ids: documentIds,
-      };
-
-    case "partner-application": {
-      const refs = Array.isArray(values.client_references)
-        ? (values.client_references as ClientReferenceValue[]).filter(
-            (r) =>
-              r &&
-              r.name.trim() !== "" &&
-              r.organization.trim() !== "" &&
-              r.contact.trim() !== ""
-          )
-        : [];
-      const serviceCategories = Array.isArray(values.service_categories)
-        ? (values.service_categories as string[])
-        : [];
-
-      return {
-        full_name: String(values.contact ?? "").trim(),
-        designation: String(values.designation ?? "").trim(),
-        business_email: String(values.email ?? "").trim(),
-        phone: normalizePhoneToE164(
-          values.phone,
-          values.contact_country ?? values.country
-        ),
-        country: normalizeCountryCode(values.contact_country ?? values.country),
-        company_name: String(values.legalName ?? "").trim(),
-        lead_source: "public_website",
-        privacy_consent: values.consent === true,
-        website: cleanOptString(values.website),
-        year_established: Number(values.year),
-        registered_address: String(values.address ?? "").trim(),
-        company_country: normalizeCountryCode(values.country),
-        preferred_engagement_pathway: String(values.model ?? "").trim(),
-        workforce_range: String(values.workforce ?? "").trim(),
-        turnover_range: String(values.turnover ?? "").trim(),
-        service_categories: serviceCategories,
-        infrastructure_summary: String(values.infra ?? "").trim(),
-        client_experience: String(values.clients ?? "").trim(),
-        client_references: refs.slice(0, 5).map((r) => ({
-          name: r.name.trim(),
-          organization: r.organization.trim(),
-          contact: r.contact.trim(),
-        })),
-        document_ids: documentIds,
-      };
-    }
-
-    case "strategic-discussion":
-      return {
-        full_name: String(values.contact ?? "").trim(),
-        designation: String(values.designation ?? "").trim(),
-        business_email: String(values.email ?? "").trim(),
-        phone: normalizePhoneToE164(values.phone, values.country),
-        country: normalizeCountryCode(values.country),
-        company_name: String(values.company ?? "").trim(),
-        lead_source: "public_website",
-        privacy_consent: values.consent === true,
-        discussion_type: String(values.category ?? "").trim(),
-        business_overview: String(values.overview ?? "").trim(),
-        confidential_summary: String(values.confidential_summary ?? "").trim(),
-        authorized_representative: values.authorized_representative === true,
-        document_ids: documentIds,
-      };
-
-    case "meeting-request": {
-      const slots = [
-        toIsoSlot(values.slot1 as MeetingSlotValue | undefined),
-        toIsoSlot(values.slot2 as MeetingSlotValue | undefined),
-        toIsoSlot(values.slot3 as MeetingSlotValue | undefined),
-      ].filter((s): s is { start: string; end: string } => s !== null);
-
-      return {
-        full_name: String(values.contact ?? "").trim(),
-        designation: cleanOptString(values.designation),
-        business_email: String(values.email ?? "").trim(),
-        phone: normalizePhoneToE164(values.phone, values.country),
-        country: normalizeCountryCode(values.country),
-        company_name: cleanOptString(values.company),
-        lead_source: "public_website",
-        privacy_consent: values.consent === true,
-        purpose: String(values.purpose ?? "").trim(),
-        preferred_slots: slots,
-        timezone: String(values.timezone ?? "America/New_York").trim(),
+        message: enrichedMessage,
       };
     }
 
@@ -786,62 +382,21 @@ export type ParsedBackendError = {
 
 function mapBackendFieldToUi(
   formType: PublicFormType,
-  backendKey: string,
-  loc: Array<string | number>,
-  fallbackFileField?: string
+  backendKey: string
 ): string | null {
-  if (backendKey === "file" || backendKey === "document_ids") {
-    return fallbackFileField ?? (formType === "partner-application" ? "reg" : "brief");
-  }
-  if (backendKey === "preferred_slots") {
-    const slotIdx = typeof loc.find((part) => typeof part === "number") === "number"
-      ? (loc.find((part) => typeof part === "number") as number)
-      : 0;
-    return slotIdx === 2 ? "slot3" : slotIdx === 1 ? "slot2" : "slot1";
-  }
-
   const shared: Record<string, string> = {
     full_name: "contact",
     designation: "designation",
     business_email: "email",
     phone: "phone",
     privacy_consent: "consent",
-    company_name: formType === "partner-application" ? "legalName" : "company",
-    country: formType === "partner-application" ? "contact_country" : "country",
+    company_name: "company",
+    country: "country",
   };
   if (shared[backendKey]) return shared[backendKey];
 
   const byForm: Record<PublicFormType, Record<string, string>> = {
     contact: { enquiry_type: "enquiryType", message: "message" },
-    "project-enquiry": {
-      project_category: "project_category",
-      requirement_summary: "requirements",
-      scope: "scope",
-      expected_timeline: "expected_timeline",
-      estimated_volume: "estimated_volume",
-      geography: "geography",
-      security_constraints: "security_constraints",
-    },
-    "partner-application": {
-      website: "website",
-      year_established: "year",
-      registered_address: "address",
-      company_country: "country",
-      preferred_engagement_pathway: "model",
-      workforce_range: "workforce",
-      turnover_range: "turnover",
-      service_categories: "service_categories",
-      infrastructure_summary: "infra",
-      client_experience: "clients",
-      client_references: "client_references",
-    },
-    "strategic-discussion": {
-      discussion_type: "category",
-      business_overview: "overview",
-      confidential_summary: "confidential_summary",
-      authorized_representative: "authorized_representative",
-    },
-    "meeting-request": { purpose: "purpose", timezone: "timezone" },
     "privacy-request": { email: "email", kind: "kind", details: "details" },
   };
 
@@ -855,8 +410,7 @@ function mapBackendFieldToUi(
 export function parseBackendFormError(
   formType: PublicFormType,
   payload: unknown,
-  httpStatus: number,
-  fallbackFileField?: string
+  httpStatus: number
 ): ParsedBackendError {
   const fieldErrors: Record<string, string> = {};
   let summaryMessage = "";
@@ -908,12 +462,7 @@ export function parseBackendFormError(
         typeof entry.field === "string" ? entry.field : locKey ?? "";
 
       if (candidateKey) {
-        const uiKey = mapBackendFieldToUi(
-          formType,
-          candidateKey,
-          locArr,
-          fallbackFileField
-        );
+        const uiKey = mapBackendFieldToUi(formType, candidateKey);
         if (uiKey && !fieldErrors[uiKey]) {
           fieldErrors[uiKey] = msg;
         }
@@ -944,14 +493,10 @@ export function parseBackendFormError(
       summaryMessage = code ? `Access forbidden (${code}).` : "Access forbidden (HTTP 403).";
     } else if (httpStatus === 409) {
       summaryMessage = "A conflicting or duplicate submission was detected. Review your details or wait briefly before retrying.";
-    } else if (httpStatus === 413) {
-      summaryMessage = "The selected attachment exceeds the server size limit (max 5 MB per file).";
-    } else if (httpStatus === 415) {
-      summaryMessage = "Unsupported file type rejected by server. Upload a PDF, PNG, JPG, DOCX, or XLSX document.";
     } else if (httpStatus === 429) {
       summaryMessage = "Too many requests were received from your connection. Please wait a moment and try again.";
     } else if (httpStatus === 503) {
-      summaryMessage = "Submission storage or verification service is temporarily unavailable. Your answers remain preserved.";
+      summaryMessage = "Submission service is temporarily unavailable. Your answers remain preserved.";
     } else {
       summaryMessage = `Request failed with HTTP ${httpStatus}.`;
     }
@@ -960,49 +505,4 @@ export function parseBackendFormError(
   }
 
   return { summaryMessage, code, fieldErrors };
-}
-
-/**
- * Formats a UTC meeting window into a human-readable local equivalent in any IANA timezone
- * so international callers can verify cross-border timing without mental UTC conversion.
- */
-export function formatSlotInTimezone(
-  slot: MeetingSlotValue | null | undefined,
-  timeZone: string
-): string | null {
-  if (!slot?.date || !slot?.startTime || !slot?.endTime) return null;
-  if (!DATE_RE.test(slot.date) || !TIME_RE.test(slot.startTime) || !TIME_RE.test(slot.endTime)) {
-    return null;
-  }
-  const startDt = new Date(`${slot.date}T${slot.startTime}:00Z`);
-  const endDt = new Date(`${slot.date}T${slot.endTime}:00Z`);
-  if (Number.isNaN(startDt.getTime()) || Number.isNaN(endDt.getTime())) return null;
-
-  try {
-    const dayFmt = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-    });
-    const timeFmt = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true,
-    });
-    return `${dayFmt.format(startDt)} · ${timeFmt.format(startDt)} – ${timeFmt.format(endDt)}`;
-  } catch {
-    return null;
-  }
-}
-
-export function addMinutesToUtcTime(startTime: string, minutesToAdd: number): string | null {
-  if (!TIME_RE.test(startTime)) return null;
-  const [hh, mm] = startTime.split(":").map(Number);
-  const total = hh * 60 + mm + minutesToAdd;
-  if (total <= 0 || total >= 24 * 60) return null;
-  const nextH = String(Math.floor(total / 60)).padStart(2, "0");
-  const nextM = String(total % 60).padStart(2, "0");
-  return `${nextH}:${nextM}`;
 }

@@ -4,8 +4,14 @@ import { notFound } from "next/navigation";
 import { AlertCircle, ArrowLeft, ArrowRight, FileDown } from "lucide-react";
 import { Cta, PageHero, Section } from "@/components/ui";
 import { API_BASE_URL, getPublishedContentBySlug } from "@/lib/api";
-import { formatFileSize } from "@/lib/forms";
 import { IMAGES } from "@/lib/images";
+
+function formatFileSize(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes < 1024) return `${bytes} B`;
+  const kb = bytes / 1024;
+  if (kb < 1024) return `${kb.toFixed(1)} KB`;
+  return `${(kb / 1024).toFixed(1)} MB`;
+}
 
 export const dynamic = "force-dynamic";
 

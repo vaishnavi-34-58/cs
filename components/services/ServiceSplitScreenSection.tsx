@@ -445,10 +445,10 @@ export function ServiceSplitScreenSection({
                 </Link>
 
                 <Link
-                  href="/partnerships/apply"
+                  href="/collaborate"
                   className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-navy/20 bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
                 >
-                  <span>Deliver as a partner</span>
+                  <span>Collaborate with us</span>
                 </Link>
               </div>
             </div>

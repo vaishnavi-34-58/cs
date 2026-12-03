@@ -45,8 +45,10 @@ function getServiceIcon(slug: string) {
 
 export function ItSolutionsAutoCarousel({
   services,
+  heading,
 }: {
   services: readonly ServiceDetail[];
+  heading?: string;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const isPausedRef = useRef(false);
@@ -179,9 +181,20 @@ export function ItSolutionsAutoCarousel({
 
   return (
     <div className="relative w-full min-w-0 overflow-hidden">
-      {/* Top Controls: Circular Prev/Next Arrow Buttons */}
-      <div className="mb-4 flex items-center justify-end">
-        <div className="flex items-center gap-2">
+      {/* Top Header / Controls: Heading left, Circular Prev/Next Arrow Buttons right */}
+      <div
+        className={
+          heading
+            ? "mb-6 flex items-center justify-between gap-4 border-b border-line pb-5 sm:mb-8"
+            : "mb-4 flex items-center justify-end"
+        }
+      >
+        {heading && (
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+            {heading}
+          </h2>
+        )}
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => handleManualScroll(-1)}

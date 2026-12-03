@@ -14,13 +14,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/about",
     "/services",
-    "/partnerships",
-    "/partnerships/apply",
-    "/project-opportunities",
-    "/strategic-discussions",
+    "/collaborate",
     "/insights",
     "/contact",
-    "/meetings",
   ].map((route) => ({
     url: `${SITE_URL}${route || "/"}`,
     lastModified: now,
@@ -28,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority:
       route === ""
         ? 1.0
-        : route === "/services" || route === "/partnerships"
+        : route === "/services" || route === "/collaborate"
           ? 0.9
           : 0.8,
   }));

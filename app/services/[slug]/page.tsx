@@ -109,14 +109,14 @@ export default async function ServiceDetailPage({
 
   const categoryKey = SERVICE_TO_PROJECT_CATEGORY[service.slug];
   const enquiryHref = categoryKey
-    ? `/project-opportunities?category=${encodeURIComponent(categoryKey)}`
-    : "/project-opportunities";
+    ? `/contact?topic=${encodeURIComponent(categoryKey)}`
+    : "/contact";
 
   const heroImage = getServiceImage(service.slug);
   const closingCopy =
     readCmsString(cmsService?.data ?? undefined, "closing_copy", "closingCopy") ??
     SERVICE_CLOSING_COPY[service.slug] ??
-    "Share your project requirements with us to find reviewed delivery partners, or apply to join our delivery network.";
+    "Share your project requirements with us to collaborate with reviewed delivery teams.";
 
   return (
     <>

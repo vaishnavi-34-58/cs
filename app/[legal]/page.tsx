@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import FormFlow from "@/components/FormFlow";
 import { Cta, Note, PageHero, Section } from "@/components/ui";
 import { buildCmsLegalDoc, getPublishedCmsItem } from "@/lib/cms";
@@ -8,11 +8,14 @@ import { IMAGES } from "@/lib/images";
 import { LEGAL_DOCS, type LegalSlug } from "@/lib/content";
 import type { Step } from "@/lib/forms";
 
-export const dynamicParams = true;
+export const dynamicParams = false;
 export const revalidate = 60;
 
 export function generateStaticParams() {
-  return Object.keys(LEGAL_DOCS).map((legal) => ({ legal }));
+  return [
+    ...Object.keys(LEGAL_DOCS).map((legal) => ({ legal })),
+    { legal: "partner-guidelines" },
+  ];
 }
 
 export async function generateMetadata({
@@ -80,6 +83,9 @@ export default async function LegalDocumentPage({
 }: {
   params: { legal: string };
 }) {
+  if (params.legal === "partner-guidelines") {
+    redirect("/collaboration-guidelines");
+  }
   const staticDoc = LEGAL_DOCS[params.legal as LegalSlug];
   const cmsPage = await getPublishedCmsItem(params.legal, "page");
   const doc = cmsPage ? buildCmsLegalDoc(cmsPage, staticDoc) : staticDoc;
@@ -257,11 +263,10 @@ export default async function LegalDocumentPage({
                       <Link
                         href={`/${slug}`}
                         aria-current={active ? "page" : undefined}
-                        className={`block px-3 py-2.5 text-sm font-medium ${
-                          active
-                            ? "bg-navy font-semibold text-white"
-                            : "text-navy2 hover:bg-white hover:text-navy"
-                        }`}
+                        className={`block px-3 py-2.5 text-sm font-medium ${active
+                          ? "bg-navy font-semibold text-white"
+                          : "text-navy2 hover:bg-white hover:text-navy"
+                          }`}
                       >
                         {item.title}
                       </Link>

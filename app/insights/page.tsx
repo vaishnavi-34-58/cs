@@ -12,7 +12,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Insights",
   description:
-    "Coral Swift resource center and planned briefs on cross-border project delivery governance, partner qualification, and operational controls.",
+    "Coral Swift resource center and planned briefs on cross-border project delivery governance, team qualification, and operational controls.",
   openGraph: {
     title: "Insights | Coral Swift",
     description:

@@ -31,16 +31,16 @@ describe("Coral Swift service portfolio & content integrity", () => {
     }
   });
 
-  it("includes all 6 delivery stages, 3 pathways, and 5 legal documents", () => {
+  it("includes all 6 delivery stages, 2 collaboration models, and 5 legal documents", () => {
     expect(STAGES).toHaveLength(6);
-    expect(PATHWAYS).toHaveLength(3);
+    expect(PATHWAYS).toHaveLength(2);
     expect(OPPS).toHaveLength(5);
     expect(Object.keys(LEGAL_DOCS)).toEqual([
       "privacy",
       "terms",
       "cookies",
       "data-protection",
-      "partner-guidelines",
+      "collaboration-guidelines",
     ]);
 
     expect(LEGAL_DOCS.cookies.isFinalized).toBe(true);

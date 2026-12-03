@@ -20,7 +20,7 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
         <SolutionClosingCta
           service={service}
           image={heroImage}
-          enquiryHref="/project-opportunities?category=custom_software"
+          enquiryHref="/contact?topic=custom_software"
           closingCopy="Build custom automation tools, database links, and web services designed around your exact business processes."
         />
       </>
@@ -46,7 +46,7 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
 
     // 4 connected delivery stages (single list, no numbered 01-04 labels)
     expect(screen.getByRole("heading", { level: 3, name: "Clarify Requirements" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "Partner Alignment" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Team Alignment" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Milestone Execution" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Quality & Handover" })).toBeInTheDocument();
     expect(screen.queryByText(/^01$/)).not.toBeInTheDocument();
@@ -62,15 +62,15 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
     // Closing CTA links
     expect(screen.getByRole("link", { name: /Discuss This Service/i })).toHaveAttribute(
       "href",
-      "/project-opportunities?category=custom_software"
+      "/contact?topic=custom_software"
     );
-    expect(screen.getByRole("link", { name: /Deliver as a Partner/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Collaborate with us/i })).toHaveAttribute(
       "href",
-      "/partnerships/apply"
+      "/collaborate"
     );
   });
 
-  it("renders compact identity section with unique images, clean capabilities, delivery descriptions, and timeline across all 13 IT & Non-IT services", () => {
+  it("renders split-screen hero with unique images, breadcrumb, CTAs, 3 solution highlight cards, and timeline across all 13 IT & Non-IT services", () => {
     expect(SERVICES).toHaveLength(13);
     const seenImages = new Set<string>();
 
@@ -85,7 +85,7 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
           <SolutionClosingCta
             service={service}
             image={image}
-            enquiryHref="/project-opportunities"
+            enquiryHref="/contact"
             closingCopy="Discuss next steps for this solution."
           />
         </>
@@ -93,8 +93,19 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
 
       expect(container.querySelector("section#overview")).toBeNull();
       expect(container.querySelector("section#applications")).toBeNull();
-      expect(container.querySelector("section#solution-identity")).not.toBeNull();
-      expect(container.querySelector("section#solution-identity .bg-\\[\\#080B2E\\]")).not.toBeNull();
+      const heroSection = container.querySelector("section#solution-identity");
+      expect(heroSection).not.toBeNull();
+      expect(heroSection?.querySelector("nav[aria-label='Breadcrumb']")).toBeNull();
+      expect(heroSection?.querySelectorAll("a.rounded-full")).toHaveLength(2);
+      expect(heroSection?.querySelectorAll(".rounded-xl")).toHaveLength(0);
+      expect(screen.getByRole("link", { name: /Contact Us/i })).toHaveAttribute(
+        "href",
+        "/contact"
+      );
+      expect(screen.getByRole("link", { name: /Explore capabilities/i })).toHaveAttribute(
+        "href",
+        "#capabilities"
+      );
       expect(screen.getByRole("heading", { level: 1, name: service.title })).toBeInTheDocument();
       expect(screen.getByText(detailCopy.identitySummary)).toBeInTheDocument();
       expect(screen.getByRole("heading", { level: 2, name: "What This Service Covers" })).toBeInTheDocument();

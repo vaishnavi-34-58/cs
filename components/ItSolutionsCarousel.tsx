@@ -55,7 +55,7 @@ export function ItSolutionsCarousel({
     <div id={showHeader ? "it-solutions-section" : undefined} className="relative">
       {showHeader && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy/15 pt-5">
-          <h3 className="font-heading text-2xl font-bold text-navy">
+          <h3 className="font-heading text-2xl font-bold text-navy sm:text-3xl">
             IT Solutions
           </h3>
 

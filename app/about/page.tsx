@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Coral Swift | Cross-Border Delivery Platform",
     description:
-      "A platform built on dependable delivery: connecting international clients with qualified delivery partners.",
+      "A platform built on dependable delivery: connecting international clients with capable delivery teams.",
     type: "website",
   },
 };
@@ -47,7 +47,6 @@ export default async function AboutPage() {
       {/* 1. Walker & Dunlop-Inspired Editorial Full-Bleed Hero */}
       <AboutWalkerHero
         cmsTitle={cmsAbout?.title?.trim() || undefined}
-        cmsLead={cmsAbout?.summary?.trim() || undefined}
         cmsImageSrc={resolveSafeUrl(cmsAbout?.image_url)}
         cmsImageAlt={cmsAbout?.image_alt?.trim() || undefined}
       />

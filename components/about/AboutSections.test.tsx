@@ -15,6 +15,11 @@ describe("AboutWalkerHero", () => {
         name: /A platform built on disciplined cross-border delivery/i,
       })
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "International business initiatives are linked with competent delivery teams by explicit standards, realistic checks, and step-by-step progress monitoring."
+      )
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Explore Our Story/i })).toHaveAttribute(
       "href",
       "#purpose"

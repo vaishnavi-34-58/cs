@@ -24,7 +24,7 @@ const DELIVERY_STAGES: ReadonlyArray<{
   icon: LucideIcon;
 }> = [
   { title: "Clarify Requirements", icon: ClipboardList },
-  { title: "Partner Alignment", icon: Users },
+  { title: "Team Alignment", icon: Users },
   { title: "Milestone Execution", icon: GitBranch },
   { title: "Quality & Handover", icon: ShieldCheck },
 ];

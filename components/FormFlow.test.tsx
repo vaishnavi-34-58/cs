@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import FormFlow from "./FormFlow";
 import type { Step } from "@/lib/forms";
@@ -17,7 +17,10 @@ const singleSteps: Step[] = [
         name: "enquiryType",
         label: "Enquiry type",
         type: "select",
-        options: [{ value: "general_information", label: "General information" }],
+        options: [
+          { value: "general_information", label: "General information" },
+          { value: "other", label: "Collaboration & project enquiry" },
+        ],
         required: true,
       },
       { name: "company", label: "Company name", maxLength: 200 },
@@ -28,7 +31,11 @@ const singleSteps: Step[] = [
         name: "country",
         label: "Country",
         type: "select",
-        options: [{ value: "US", label: "United States" }],
+        options: [
+          { value: "US", label: "United States" },
+          { value: "IN", label: "India" },
+          { value: "SG", label: "Singapore" },
+        ],
         required: true,
       },
       {
@@ -44,61 +51,13 @@ const singleSteps: Step[] = [
   },
 ];
 
-const multiSteps: Step[] = [
-  {
-    title: "Company",
-    fields: [{ name: "legalName", label: "Legal company name", required: true }],
-  },
-  {
-    title: "Capabilities",
-    fields: [
-      {
-        name: "service_categories",
-        label: "Service categories",
-        type: "checkbox-group",
-        options: [{ value: "erp", label: "ERP Solutions" }],
-        required: true,
-      },
-    ],
-  },
-  {
-    title: "Operations",
-    fields: [
-      {
-        name: "client_references",
-        label: "Client references",
-        type: "references",
-        max: 5,
-        required: true,
-      },
-    ],
-  },
-  {
-    title: "Documents",
-    fields: [
-      {
-        name: "reg",
-        label: "Registration proof",
-        type: "file",
-        multiple: true,
-        maxFiles: 3,
-        evidenceCategory: "registration_proof",
-      },
-    ],
-  },
-  {
-    title: "Declaration",
-    fields: [{ name: "consent", label: "Confirm accuracy", type: "checkbox", required: true }],
-  },
-];
-
 async function fillValidContact(user: ReturnType<typeof userEvent.setup>) {
   await user.selectOptions(screen.getByLabelText(/Enquiry type/i), "general_information");
   await user.type(screen.getByLabelText(/Company name/i), "Northwind Systems");
   await user.type(screen.getByLabelText(/Contact person/i), "Alice Rivera");
   await user.type(screen.getByLabelText(/Business email|Email/i), "alice@northwind.io");
-  await user.type(screen.getByLabelText(/Phone number/i), "+1 555 234 5678");
-  await user.selectOptions(screen.getByLabelText(/Country/i), "US");
+  await user.selectOptions(screen.getByLabelText(/^Country/i), "US");
+  await user.type(screen.getByLabelText(/Phone number/i), "5552345678");
   await user.type(screen.getByLabelText(/Message/i), "Interested in ERP services.");
   await user.click(screen.getByLabelText(/Consent to contact/i));
 }
@@ -120,12 +79,90 @@ describe("FormFlow", () => {
 
     await user.type(screen.getByLabelText(/Business email|Email/i), "invalid-email");
     await user.click(screen.getByRole("button", { name: "Send enquiry" }));
-    expect(screen.getByText("Enter a valid email address, like name@example.com.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Enter a valid email address, like name@example.com.")
+    ).toBeInTheDocument();
 
     await user.clear(screen.getByLabelText(/Business email|Email/i));
     await user.type(screen.getByLabelText(/Business email|Email/i), "alice@gmail.com");
     await user.click(screen.getByRole("button", { name: "Send enquiry" }));
     expect(screen.queryByText("Use a business email address.")).not.toBeInTheDocument();
+  });
+
+  it("allows searching and selecting any country dialing code, dynamically adjusts validation & formatting, and submits E.164 phone", async () => {
+    const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          success: true,
+          message: "Created",
+          data: {
+            reference_number: "CS-CON-2026-0091",
+            lookup_token: "tok-sg-91",
+            enquiry_type: "contact",
+            status: "submitted",
+            submitted_at: "2026-11-10T17:00:00Z",
+            documents_attached: 0,
+          },
+          meta: null,
+        }),
+        { status: 201, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    render(
+      <FormFlow
+        formType="contact"
+        submitPath="/api/v1/enquiries/contact"
+        steps={singleSteps}
+        endpointOverride="https://api.example.test/api/v1/enquiries/contact"
+        botTokenOverride="test-bot-token"
+      />
+    );
+
+    await user.selectOptions(screen.getByLabelText(/Enquiry type/i), "other");
+    await user.type(screen.getByLabelText(/Company name/i), "Meridian Systems");
+    await user.type(screen.getByLabelText(/Contact person/i), "Mei Lin");
+    await user.type(screen.getByLabelText(/Email/i), "mei@meridian.sg");
+    await user.selectOptions(screen.getByLabelText(/^Country/i), "IN");
+    await user.type(screen.getByLabelText(/Message/i), "Collaboration discussion.");
+    await user.click(screen.getByLabelText(/Consent to contact/i));
+
+    // Open searchable country code combobox and switch from synced IN (+91) to Singapore (+65)
+    const codeTrigger = screen.getByRole("combobox", {
+      name: /Select country dialing code/i,
+    });
+    expect(codeTrigger).toHaveTextContent("+91");
+    await user.click(codeTrigger);
+
+    const searchInput = screen.getByLabelText(/Search country or dialing code/i);
+    await user.type(searchInput, "Singapore");
+    const listbox = screen.getByRole("listbox", { name: /Country dialing codes/i });
+    await user.click(within(listbox).getByRole("option", { name: /Singapore/i }));
+
+    expect(codeTrigger).toHaveTextContent("+65");
+    const phoneInput = screen.getByLabelText(/Phone number/i);
+    expect(phoneInput).toHaveAttribute("placeholder", "6123 4567");
+
+    // Enter invalid 5-digit SG phone -> should trigger dynamic SG 8-digit message
+    await user.type(phoneInput, "61234");
+    await user.click(screen.getByRole("button", { name: "Send enquiry" }));
+    expect(
+      screen.getByText(/Enter a valid 8-digit phone number for Singapore \(\+65\)/i)
+    ).toBeInTheDocument();
+
+    // Complete 8 digits -> formats to "6123 4567" and submits "+6561234567"
+    await user.type(phoneInput, "567");
+    expect(phoneInput).toHaveValue("6123 4567");
+    await user.click(screen.getByRole("button", { name: "Send enquiry" }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("CS-CON-2026-0091");
+    });
+
+    const submittedBody = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body));
+    expect(submittedBody.phone).toBe("+6561234567");
+    expect(submittedBody.country).toBe("IN");
   });
 
   it("shows honest blocked state and preserves answers when bot verification is unconfigured", async () => {
@@ -258,152 +295,8 @@ describe("FormFlow", () => {
     });
     expect(screen.getByRole("status")).not.toHaveTextContent("tok-lookup-99");
 
-    const [, reqInit] = fetchSpy.mock.calls[0];
-    const headers = reqInit?.headers as Record<string, string>;
-    expect(headers["X-Bot-Token"]).toBe("test-bot-token");
-    expect(headers["Idempotency-Key"]).toBeTruthy();
-    expect(JSON.parse(String(reqInit?.body))).toMatchObject({
-      full_name: "Alice Rivera",
-      country: "US",
-      enquiry_type: "general_information",
-      privacy_consent: true,
-    });
-  });
-
-  it("uploads multiple documents first, caches uploaded ID on partial retry, and submits Partnership payload", async () => {
-    const user = userEvent.setup();
-    const file1 = new File(["pdf1"], "registration.pdf", { type: "application/pdf" });
-    const file2 = new File(["pdf2"], "certificate.pdf", { type: "application/pdf" });
-
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            success: true,
-            message: "Uploaded",
-            data: {
-              document_id: "doc-uuid-1111",
-              original_filename: "registration.pdf",
-              content_type: "application/pdf",
-              file_size: 4,
-              checksum_sha256: "abc",
-              upload_status: "quarantined",
-            },
-            meta: null,
-          }),
-          { status: 201, headers: { "content-type": "application/json" } }
-        )
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            success: false,
-            message: "File quota temporarily exceeded",
-            error: { code: "STORAGE_UNAVAILABLE", details: [] },
-          }),
-          { status: 503, headers: { "content-type": "application/json" } }
-        )
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            success: true,
-            message: "Uploaded",
-            data: {
-              document_id: "doc-uuid-2222",
-              original_filename: "certificate.pdf",
-              content_type: "application/pdf",
-              file_size: 4,
-              checksum_sha256: "def",
-              upload_status: "quarantined",
-            },
-            meta: null,
-          }),
-          { status: 201, headers: { "content-type": "application/json" } }
-        )
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            success: true,
-            message: "Submitted",
-            data: {
-              reference_number: "CS-PTR-2026-0007",
-              lookup_token: "ptr-tok-77",
-              enquiry_type: "partner",
-              status: "received",
-              submitted_at: "2026-11-11T04:00:00Z",
-              documents_attached: 2,
-            },
-            meta: null,
-          }),
-          { status: 201, headers: { "content-type": "application/json" } }
-        )
-      );
-
-    render(
-      <FormFlow
-        formType="partner-application"
-        submitPath="/api/v1/enquiries/partner"
-        uploadPurpose="partner_evidence"
-        steps={multiSteps}
-        endpointOverride="https://api.example.test/api/v1/enquiries/partner"
-        botTokenOverride="bot-tok"
-      />
-    );
-
-    await user.type(screen.getByLabelText(/Legal company name/i), "Apex Delivery Pvt Ltd");
-    await user.click(screen.getByRole("button", { name: "Next step" }));
-
-    await user.click(screen.getByLabelText(/ERP Solutions/i));
-    await user.click(screen.getByRole("button", { name: "Next step" }));
-
-    await user.type(screen.getByLabelText(/Contact Name/i, { selector: "#f-client_references-0-name" }), "Ref One");
-    await user.type(screen.getByLabelText(/Organization/i, { selector: "#f-client_references-0-org" }), "Org A");
-    await user.type(screen.getByLabelText(/Email or Phone/i, { selector: "#f-client_references-0-contact" }), "a@org.com");
-    await user.type(screen.getByLabelText(/Contact Name/i, { selector: "#f-client_references-1-name" }), "Ref Two");
-    await user.type(screen.getByLabelText(/Organization/i, { selector: "#f-client_references-1-org" }), "Org B");
-    await user.type(screen.getByLabelText(/Email or Phone/i, { selector: "#f-client_references-1-contact" }), "b@org.com");
-    await user.click(screen.getByRole("button", { name: /Add optional client reference/i }));
-    await user.type(screen.getByLabelText(/Contact Name/i, { selector: "#f-client_references-2-name" }), "Ref Three");
-    await user.type(screen.getByLabelText(/Organization/i, { selector: "#f-client_references-2-org" }), "Org C");
-    await user.type(screen.getByLabelText(/Email or Phone/i, { selector: "#f-client_references-2-contact" }), "c@org.com");
-    await user.click(screen.getByRole("button", { name: "Next step" }));
-
-    const fileInput = document.querySelector("#f-reg") as HTMLInputElement;
-    await user.upload(fileInput, [file1, file2]);
-    expect(screen.getByText("registration.pdf")).toBeInTheDocument();
-    expect(screen.getByText("certificate.pdf")).toBeInTheDocument();
-    expect(screen.getAllByText(/Selected locally/i)).toHaveLength(2);
-    await user.click(screen.getByRole("button", { name: "Next step" }));
-
-    await user.click(screen.getByLabelText(/Confirm accuracy/i));
-    await user.click(screen.getByRole("button", { name: "Review application" }));
-
-    expect(screen.getByText("Apex Delivery Pvt Ltd")).toBeInTheDocument();
-    expect(screen.getByText(/Ref Three \(Org C\)/)).toBeInTheDocument();
-
-    // First submit: file1 succeeds, file2 fails 503
-    await user.click(screen.getByRole("button", { name: "Submit application" }));
-    await waitFor(() => {
-      expect(screen.getByRole("alert")).toHaveTextContent(
-        "File quota temporarily exceeded"
-      );
-    });
-
-    // Retry directly from Review step -> reuses doc-uuid-1111 and uploads only file2
-    await user.click(screen.getByRole("button", { name: "Submit application" }));
-
-    await waitFor(() => {
-      expect(screen.getByRole("status")).toHaveTextContent("CS-PTR-2026-0007");
-    });
-
-    // Should have called upload for file1, failed file2, retried ONLY file2, then submitted form (4 calls total)
-    expect(fetchSpy).toHaveBeenCalledTimes(4);
-    const finalBody = JSON.parse(String(fetchSpy.mock.calls[3]?.[1]?.body));
-    expect(finalBody.document_ids).toEqual(["doc-uuid-1111", "doc-uuid-2222"]);
-    expect(finalBody.client_references).toHaveLength(3);
+    const postBody = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body));
+    expect(postBody.phone).toBe("+15552345678");
   });
 
   it("renders dedicated privacy-request receipt without fake reference lookup instructions", async () => {
@@ -464,31 +357,62 @@ describe("FormFlow", () => {
     expect(screen.queryByText(/Enquiry Status Lookup/i)).not.toBeInTheDocument();
   });
 
-  it("supports meeting slot duration presets, timezone preview, collapsible optional slots, and compact file inputs", async () => {
+  it("renders centered-card Contact Us layout with split names, curated country codes with flags, solution dropdown, and Privacy Policy notice", async () => {
     const user = userEvent.setup();
-    const meetingSteps: Step[] = [
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          success: true,
+          message: "Created",
+          data: {
+            reference_number: "CS-CON-2026-0199",
+            lookup_token: "tok-contact-199",
+            enquiry_type: "contact",
+            status: "submitted",
+            submitted_at: "2026-11-10T17:00:00Z",
+            documents_attached: 0,
+          },
+          meta: null,
+        }),
+        { status: 201, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    const contactSteps: Step[] = [
       {
-        title: "Meetings",
+        title: "Contact",
         fields: [
+          { name: "firstName", label: "First Name", required: true, maxLength: 75 },
+          { name: "lastName", label: "Last Name", required: true, maxLength: 75 },
+          { name: "email", label: "Email Address", type: "email", required: true },
+          { name: "company", label: "Company Name", required: true, maxLength: 200 },
+          { name: "phone", label: "Phone Number", type: "tel", required: true },
           {
-            name: "timezone",
-            label: "Preferred time zone",
+            name: "enquiryType",
+            label: "Relevant enquiry",
             type: "select",
-            options: [{ value: "America/New_York", label: "US Eastern" }],
+            required: true,
+            options: [{ value: "services", label: "Solutions & Delivery Services" }],
+          },
+          {
+            name: "solutionInterest",
+            label: "Which solution is this regarding?",
+            type: "select",
+            options: [{ value: "erp-solutions", label: "ERP Solutions" }],
+          },
+          {
+            name: "message",
+            label: "Project or enquiry description",
+            type: "textarea",
+            minLength: 5,
+            maxLength: 5000,
             required: true,
           },
-          { name: "slot1", label: "Preferred slot 1", type: "slot", required: true },
           {
-            name: "slot3",
-            label: "Alternative slot 3",
-            type: "slot",
-            collapsibleLabel: "Add a 3rd alternative window (optional)",
-          },
-          {
-            name: "supporting_doc",
-            label: "Supporting document",
-            type: "file",
-            layout: "compact",
+            name: "consent",
+            label: "I consent to Coral Swift reviewing this information.",
+            type: "checkbox",
+            required: true,
           },
         ],
       },
@@ -496,139 +420,54 @@ describe("FormFlow", () => {
 
     render(
       <FormFlow
-        formType="meeting-request"
-        submitPath="/api/v1/meetings"
-        steps={meetingSteps}
-        submitLabel="Submit meeting request"
-      />
-    );
-
-    expect(document.querySelector("#f-slot3-date")).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Add a 3rd alternative window/i }));
-    expect(document.querySelector("#f-slot3-date")).toBeInTheDocument();
-
-    await user.selectOptions(screen.getByLabelText(/Preferred time zone/i), "America/New_York");
-    await user.type(document.querySelector("#f-slot1-date") as HTMLElement, "2026-12-01");
-    await user.type(document.querySelector("#f-slot1-start") as HTMLElement, "14:00");
-    await user.click(screen.getAllByRole("button", { name: "+30m" })[0]);
-
-    expect(document.querySelector("#f-slot1-end")).toHaveValue("14:30");
-    expect(screen.getByText(/Local Conversion Check \(America\/New_York\)/)).toBeInTheDocument();
-    expect(screen.getByText(/09:00 AM/)).toBeInTheDocument();
-
-    const compactFile = new File(["ok"], "agenda.pdf", { type: "application/pdf" });
-    await user.upload(document.querySelector("#f-supporting_doc") as HTMLInputElement, compactFile);
-    expect(screen.getByText(/agenda\.pdf/)).toBeInTheDocument();
-  });
-
-  it("calculates progress percentage from valid completed data (0% initially, increasing as valid data is entered)", async () => {
-    const user = userEvent.setup();
-    const testMultiSteps: Step[] = [
-      {
-        title: "Company",
-        fields: [{ name: "legalName", label: "Legal company name", required: true }],
-      },
-      {
-        title: "Contact",
-        fields: [{ name: "contact", label: "Contact person", required: true }],
-      },
-    ];
-
-    render(
-      <FormFlow
-        formType="partner-application"
-        submitPath="/api/v1/enquiries/partner"
-        steps={testMultiSteps}
-      />
-    );
-
-    // Initial empty state = 0% complete, NOT 33% or 50%
-    expect(screen.getByText("Step 1 of 3")).toBeInTheDocument();
-    expect(screen.getByText("0% complete")).toBeInTheDocument();
-
-    // Whitespace does not increase progress
-    await user.type(screen.getByLabelText(/Legal company name/i), "   ");
-    expect(screen.getByText("0% complete")).toBeInTheDocument();
-
-    // Valid data increases progress to 50% (1 of 2 required fields)
-    await user.clear(screen.getByLabelText(/Legal company name/i));
-    await user.type(screen.getByLabelText(/Legal company name/i), "Global Tech Corp");
-    expect(screen.getByText("50% complete")).toBeInTheDocument();
-
-    // Advance to step 2 without filling contact: progress remains 50%
-    await user.click(screen.getByRole("button", { name: "Next step" }));
-    expect(screen.getByText("Step 2 of 3")).toBeInTheDocument();
-    expect(screen.getByText("50% complete")).toBeInTheDocument();
-
-    // Fill contact: reaches 100% complete
-    await user.type(screen.getByLabelText(/Contact person/i), "Sarah Connor");
-    expect(screen.getByText("100% complete")).toBeInTheDocument();
-  });
-
-  it("renders dedicated route links on centered Contact layout and defaults to General Enquiry", () => {
-    render(
-      <FormFlow
         formType="contact"
         submitPath="/api/v1/enquiries/contact"
-        steps={singleSteps}
+        steps={contactSteps}
         layoutVariant="centered-card"
-        initialValues={{ enquiryType: "general_information" }}
-        categories={[
-          {
-            id: "general",
-            label: "General Enquiry",
-            subtitle: "Use this contact form",
-            value: "general_information",
-          },
-          {
-            id: "project",
-            label: "Project",
-            subtitle: "Scope a requirement",
-            href: "/project-opportunities",
-          },
-          {
-            id: "partnership",
-            label: "Partnership",
-            subtitle: "Apply to join",
-            href: "/partnerships/apply",
-          },
-          {
-            id: "strategic",
-            label: "Strategic Discussion",
-            subtitle: "Confidential talks",
-            href: "/strategic-discussions",
-          },
-          {
-            id: "meeting",
-            label: "Meeting",
-            subtitle: "Request a call",
-            href: "/meetings",
-          },
-        ]}
+        headerTitle="How can we help?"
+        headerDescription="Share your details and project requirements with us."
+        submitLabel="Submit"
+        endpointOverride="https://api.example.test/api/v1/enquiries/contact"
+        botTokenOverride="bot-tok"
       />
     );
 
-    const generalBtn = screen.getByRole("button", { name: /General Enquiry/i });
-    expect(generalBtn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { level: 1, name: "How can we help?" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/privacy");
 
-    expect(screen.getByRole("link", { name: /Project/i })).toHaveAttribute(
-      "href",
-      "/project-opportunities"
-    );
-    expect(screen.getByRole("link", { name: /Partnership/i })).toHaveAttribute(
-      "href",
-      "/partnerships/apply"
-    );
-    expect(
-      screen.getByRole("link", { name: /Strategic Discussion/i })
-    ).toHaveAttribute("href", "/strategic-discussions");
-    expect(screen.getByRole("link", { name: /Meeting/i })).toHaveAttribute(
-      "href",
-      "/meetings"
-    );
+    const codeTrigger = screen.getByRole("combobox", {
+      name: /Select country dialing code/i,
+    });
+    expect(codeTrigger).toHaveTextContent("+1");
+    await user.click(codeTrigger);
+    const options = within(
+      screen.getByRole("listbox", { name: /Country dialing codes/i })
+    ).getAllByRole("option");
+    expect(options).toHaveLength(9);
+    expect(options[0]).toHaveTextContent("India");
+    expect(options[0]).toHaveTextContent("+91");
+    await user.click(options[0]); // Select India (+91)
+    expect(codeTrigger).toHaveTextContent("+91");
 
-    expect(screen.getByLabelText(/Enquiry type/i)).toHaveValue(
-      "general_information"
-    );
+    await user.type(screen.getByLabelText(/First Name/i), "Priya");
+    await user.type(screen.getByLabelText(/Last Name/i), "Nair");
+    await user.type(screen.getByLabelText(/Email Address/i), "priya@corp.com");
+    await user.type(screen.getByLabelText(/Company Name/i), "Corp Global");
+    await user.type(screen.getByLabelText(/Phone Number/i), "9876543210");
+    await user.selectOptions(screen.getByLabelText(/Relevant enquiry/i), "services");
+    await user.selectOptions(screen.getByLabelText(/Which solution is this regarding\?/i), "erp-solutions");
+    await user.type(screen.getByLabelText(/Project or enquiry description/i), "Need SAP S/4HANA delivery partner.");
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("CS-CON-2026-0199");
+    });
+
+    const submitted = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body));
+    expect(submitted.full_name).toBe("Priya Nair");
+    expect(submitted.phone).toBe("+919876543210");
+    expect(submitted.country).toBe("IN");
+    expect(submitted.message).toContain("Solution area: erp-solutions");
   });
 });

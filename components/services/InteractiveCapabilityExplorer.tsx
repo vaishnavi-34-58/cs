@@ -169,10 +169,10 @@ export function InteractiveCapabilityExplorer({
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
-                href="/project-opportunities"
+                href="/contact"
                 className="inline-flex min-h-[42px] items-center gap-1.5 text-xs font-semibold text-orange hover:text-white"
               >
-                <span>Scope a requirement</span>
+                <span>Discuss a requirement</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>

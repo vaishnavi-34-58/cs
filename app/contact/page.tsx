@@ -2,124 +2,103 @@ import type { Metadata } from "next";
 import FormFlow from "@/components/FormFlow";
 import ContactBottomSlot from "@/components/ContactBottomSlot";
 import { getSiteContact } from "@/lib/api";
-import { COUNTRY_OPTIONS } from "@/lib/content";
-import type { FormCategory, Step } from "@/lib/forms";
+import { SERVICES } from "@/lib/services-data";
+import type { Step } from "@/lib/forms";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Send a general corporate enquiry to Coral Swift, check submitted reference status, or route to project scoping, partner applications, or meeting requests.",
+    "Send a corporate enquiry to Coral Swift, discuss collaboration or project needs, or check submitted reference status.",
   openGraph: {
     title: "Contact Us | Coral Swift",
     description:
-      "Connect with Coral Swift for general enquiries, status lookup, IT and Non-IT project scoping, or partnership discussions.",
+      "Connect with Coral Swift for general enquiries, IT and Non-IT collaboration questions, or reference status lookup.",
     type: "website",
   },
 };
 
 export const revalidate = 60;
 
-const CATEGORIES: FormCategory[] = [
-  {
-    id: "general",
-    label: "General Enquiry",
-    subtitle: "Ask a question",
-    value: "general_information",
-  },
-  {
-    id: "project",
-    label: "Project",
-    subtitle: "Scope work",
-    href: "/project-opportunities",
-  },
-  {
-    id: "partnership",
-    label: "Partnership",
-    subtitle: "Apply to partner",
-    href: "/partnerships/apply",
-  },
-  {
-    id: "strategic",
-    label: "Strategic Discussion",
-    subtitle: "Executive talks",
-    href: "/strategic-discussions",
-  },
-  {
-    id: "meeting",
-    label: "Meeting",
-    subtitle: "Schedule a call",
-    href: "/meetings",
-  },
-];
+const SOLUTION_OPTIONS = [
+  ...SERVICES.map((svc) => ({ value: svc.title, label: svc.title })),
+  { value: "General / Multiple Solutions", label: "General / Multiple Solutions" },
+] as const;
 
 const steps: Step[] = [
   {
     title: "Enquiry Details",
     fields: [
       {
-        name: "enquiryType",
-        label: "Enquiry type",
-        type: "select",
-        span: 1,
-        options: [
-          { value: "general_information", label: "General information" },
-          { value: "other", label: "Other corporate enquiry" },
-        ],
+        name: "firstName",
+        label: "First Name",
         required: true,
+        maxLength: 75,
+        span: 2,
+        placeholder: "First Name",
       },
       {
-        name: "country",
-        label: "Country",
-        type: "select",
-        options: COUNTRY_OPTIONS,
+        name: "lastName",
+        label: "Last Name",
         required: true,
-        span: 1,
-      },
-      {
-        name: "contact",
-        label: "Full name",
-        reviewLabel: "Contact person",
-        required: true,
-        maxLength: 150,
-        span: 1,
-        placeholder: "Your full name",
+        maxLength: 75,
+        span: 2,
+        placeholder: "Last Name",
       },
       {
         name: "email",
-        label: "Email",
+        label: "Email Address",
         type: "email",
         required: true,
         maxLength: 254,
-        span: 1,
-        placeholder: "name@example.com",
+        span: 2,
+        placeholder: "Email Address",
+      },
+      {
+        name: "company",
+        label: "Company Name",
+        reviewLabel: "Company name",
+        maxLength: 200,
+        span: 2,
+        placeholder: "Company Name",
       },
       {
         name: "phone",
-        label: "Phone",
+        label: "Phone Number",
         reviewLabel: "Phone number",
         type: "tel",
         required: true,
         maxLength: 30,
-        span: 1,
-        placeholder: "+1 555 234 5678",
+        span: 2,
+        placeholder: "(555) 234-5678",
       },
       {
-        name: "company",
-        label: "Company",
-        reviewLabel: "Company name",
-        maxLength: 200,
-        span: 1,
-        placeholder: "Company or organization",
+        name: "enquiryType",
+        label: "Relevant enquiry",
+        type: "select",
+        span: 2,
+        options: [
+          { value: "general_information", label: "General enquiry" },
+          { value: "services", label: "IT & business operations solution" },
+          { value: "other", label: "Collaboration & delivery discussion" },
+        ],
+        required: true,
+      },
+      {
+        name: "solutionInterest",
+        label: "Which solution is this regarding?",
+        type: "select",
+        span: 2,
+        options: SOLUTION_OPTIONS,
       },
       {
         name: "message",
-        label: "How can we help you?",
+        label: "Project or enquiry description",
         type: "textarea",
         minLength: 5,
         maxLength: 5000,
         required: true,
         span: 2,
-        placeholder: "Share your requirement or question (minimum 5 characters)",
+        placeholder: "Please provide a description of your request",
       },
       {
         name: "consent",
@@ -134,6 +113,12 @@ const steps: Step[] = [
 
 export default async function ContactPage() {
   const siteContactRes = await getSiteContact();
+  const hasVerifiedContactDetails =
+    siteContactRes.ok &&
+    Boolean(siteContactRes.data) &&
+    Object.values(siteContactRes.data).some(
+      (value) => typeof value === "string" && value.trim().length > 0
+    );
 
   return (
     <FormFlow
@@ -141,12 +126,15 @@ export default async function ContactPage() {
       submitPath="/api/v1/enquiries/contact"
       steps={steps}
       layoutVariant="centered-card"
-      headerTitle="Contact Us"
-      headerDescription="Tell us what you are looking for and our team will connect you with the right people."
-      categories={CATEGORIES}
+      headerTitle="How can we help?"
+      headerDescription="Share your details and project requirements with us. Our team will review your enquiry and get in touch with you."
       initialValues={{ enquiryType: "general_information" }}
-      submitLabel="Submit enquiry"
-      bottomSlot={<ContactBottomSlot siteContact={siteContactRes} />}
+      submitLabel="Submit"
+      bottomSlot={
+        hasVerifiedContactDetails ? (
+          <ContactBottomSlot siteContact={siteContactRes} />
+        ) : undefined
+      }
     />
   );
 }

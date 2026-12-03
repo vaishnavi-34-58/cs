@@ -12,9 +12,10 @@ describe("ItSolutionsCarousel with header arrows", () => {
     const user = userEvent.setup();
     render(<ItSolutionsCarousel services={IT_SERVICES} showHeader />);
 
-    expect(
-      screen.getByRole("heading", { name: "IT Solutions" })
-    ).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { name: "IT Solutions" });
+    expect(heading).toBeInTheDocument();
+    expect(heading.className).toContain("text-2xl");
+    expect(heading.className).toContain("sm:text-3xl");
     expect(
       screen.queryByRole("link", { name: /Six engineering disciplines/i })
     ).not.toBeInTheDocument();
@@ -101,10 +102,10 @@ describe("HomeHero split-screen showcase", () => {
 
     expect(
       screen.getByRole("link", { name: /Discuss a Project/i })
-    ).toHaveAttribute("href", "/project-opportunities");
+    ).toHaveAttribute("href", "/contact");
     expect(
-      screen.getByRole("link", { name: /Become a Partner/i })
-    ).toHaveAttribute("href", "/partnerships/apply");
+      screen.getByRole("link", { name: /Collaborate/i })
+    ).toHaveAttribute("href", "/collaborate");
 
     const tracks = container.querySelectorAll(".hero-marquee-track");
     expect(tracks).toHaveLength(3);
@@ -117,7 +118,7 @@ describe("HomeHero split-screen showcase", () => {
     const heroSrcs = accessibleImages.map((img) => img.getAttribute("src"));
     expect(new Set(heroSrcs).size).toBe(12);
     for (const src of heroSrcs) {
-      expect(src).toMatch(/^\/images\/hero-showcase-\d{2}\.jpg$/);
+      expect(src).toMatch(/^\/images\/capabilities\/.+\.jpg$/);
     }
 
     const showcaseRegion = screen.getByRole("region", {

@@ -14,7 +14,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "Explore Coral Swift's IT solutions, Non-IT business operations, and delivery management services provided through qualified partner teams.",
+    "Explore Coral Swift's IT solutions, Non-IT business operations, and delivery management services provided through qualified collaboration teams.",
   openGraph: {
     title: "IT & Non-IT Solutions | Coral Swift",
     description:
@@ -49,13 +49,10 @@ export default async function ServicesPage() {
       {/* IT & Technology Solutions: Clean horizontal card-carousel with slow automatic scrolling */}
       <section id="it-solutions" className="scroll-mt-32 overflow-hidden bg-white">
         <div className="shell py-10 sm:py-12 lg:py-14">
-          <div className="mb-6 sm:mb-8 border-b border-line pb-5">
-            <h2 className="font-heading text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-              IT &amp; Technology Solutions
-            </h2>
-          </div>
-
-          <ItSolutionsAutoCarousel services={mergedItServices} />
+          <ItSolutionsAutoCarousel
+            services={mergedItServices}
+            heading="IT & Technology Solutions"
+          />
         </div>
       </section>
 
@@ -132,6 +129,31 @@ export default async function ServicesPage() {
           </div>
         </section>
       )}
+
+      {/* Bottom Consultative CTA Banner */}
+      <section aria-label="Consultative guidance" className="bg-white py-12 sm:py-16 lg:py-20">
+        <div className="shell">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-[24px] bg-[#080B2E] px-7 py-10 text-white sm:px-12 sm:py-14 lg:flex-row lg:items-center lg:gap-12 lg:px-16 lg:py-16">
+            <div className="max-w-xl">
+              <h2 className="font-bodoni text-3xl font-bold leading-[1.15] tracking-tight !text-white sm:text-4xl sm:leading-[1.15] lg:text-[42px] lg:leading-[1.15]">
+                Have a requirement in mind?
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
+                Share your project needs with Coral Swift. We&apos;ll review the requirements and identify an appropriate solution and delivery approach.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#080B2E] shadow-sm transition-colors duration-200 hover:bg-orange hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B2E]"
+              >
+                <span>Contact Us</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     template: "%s | Coral Swift",
   },
   description:
-    "International IT and Non-IT project solutions and a structured delivery partnership platform connecting enterprise requirements with qualified delivery organizations.",
+    "International IT and Non-IT project solutions and a structured delivery collaboration platform connecting enterprise requirements with qualified delivery organizations.",
   icons: {
     icon: [{ url: "/logo.png", type: "image/png" }],
     apple: [{ url: "/logo.png", type: "image/png" }],
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Coral Swift | Connecting Global Opportunities with Delivery Excellence",
     description:
-      "International IT and Non-IT project solutions and a structured delivery partnership platform connecting enterprise requirements with qualified delivery organizations.",
+      "International IT and Non-IT project solutions and a structured delivery collaboration platform connecting enterprise requirements with qualified delivery organizations.",
     type: "website",
     siteName: "Coral Swift",
     locale: "en_US",
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Coral Swift | Connecting Global Opportunities with Delivery Excellence",
     description:
-      "International IT and Non-IT project solutions and a structured delivery partnership platform.",
+      "International IT and Non-IT project solutions and a structured delivery collaboration platform.",
     images: ["/logo.png"],
   },
 };

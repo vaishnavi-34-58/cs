@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import { PartnershipsReinhartHero } from "@/components/partnerships/PartnershipsReinhartHero";
+import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBorderDeliveryCorridor";
+import { QualificationPostureVerticalTabs } from "@/components/partnerships/QualificationPostureVerticalTabs";
+import { WhyPartnerTwoColumnGrid } from "@/components/partnerships/WhyPartnerTwoColumnGrid";
+import { MediaTile } from "@/components/media";
+import { PATHWAYS } from "@/lib/content";
+import { IMAGES } from "@/lib/images";
+
+export const metadata: Metadata = {
+  title: "Collaboration",
+  description:
+    "Explore Coral Swift's collaboration models, project allocation standards, and global delivery coordination.",
+  openGraph: {
+    title: "Collaboration | Coral Swift",
+    description:
+      "Structured collaboration tracks connecting international client initiatives with capable delivery teams.",
+    type: "website",
+  },
+};
+
+const PATHWAY_IMAGES: Record<string, { src: string; alt: string }> = {
+  direct_project_engagement: IMAGES.partnershipDirect,
+  vendor_subcontracting: IMAGES.partnershipVendor,
+};
+
+export default function CollaboratePage() {
+  return (
+    <>
+      <PartnershipsReinhartHero />
+
+      <section id="pathways" className="bg-white">
+        <div className="shell pt-4 sm:pt-6 lg:pt-8 pb-10 sm:pb-12 lg:pb-14">
+          <div>
+            <h2 className="max-w-3xl text-balance text-section-title font-semibold text-navy">
+              Two structured collaboration models
+            </h2>
+          </div>
+
+          <div
+            className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 pt-1 touch-pan-x md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {PATHWAYS.map((pathway) => (
+              <div
+                key={pathway.key}
+                className="w-[82vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none md:shrink"
+              >
+                <MediaTile
+                  href={pathway.href}
+                  image={PATHWAY_IMAGES[pathway.key]}
+                  title={pathway.title}
+                  support={pathway.criteriaNote}
+                  aspect="photo"
+                  className="aspect-[0.85] rounded-xl md:aspect-auto md:min-h-[240px] md:h-[320px] md:rounded-none"
+                  sizes="(max-width: 768px) 85vw, 50vw"
+                  supportClassName="text-white/80"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <QualificationPostureVerticalTabs />
+
+      <WhyPartnerTwoColumnGrid />
+
+      <CrossBorderDeliveryCorridor />
+    </>
+  );
+}

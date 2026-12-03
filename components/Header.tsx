@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { PublicContentItem } from "@/lib/api";
 import { parseCmsPrimaryNav } from "@/lib/cms";
-import { PARTNERSHIPS_MENU, SOLUTIONS_MENU } from "@/lib/content";
+import { COLLABORATE_MENU, SOLUTIONS_MENU } from "@/lib/content";
 
-type DropdownKey = "solutions" | "partnerships" | null;
+type DropdownKey = "solutions" | "collaborate" | null;
 
 type NavItem = {
   href: string;
@@ -20,7 +20,7 @@ type NavItem = {
 const PRIMARY_NAV: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Solutions", dropdown: "solutions" },
-  { href: "/partnerships", label: "Partnerships", dropdown: "partnerships" },
+  { href: "/collaborate", label: "Collaborate", dropdown: "collaborate" },
   { href: "/about", label: "About" },
 ];
 
@@ -37,7 +37,7 @@ export default function Header({
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const headerRef = useRef<HTMLElement>(null);
   const solutionsBtnRef = useRef<HTMLButtonElement>(null);
-  const partnershipsBtnRef = useRef<HTMLButtonElement>(null);
+  const collaborateBtnRef = useRef<HTMLButtonElement>(null);
 
   const parsedNav = cmsNav && cmsNav.length > 0 ? parseCmsPrimaryNav(cmsNav) : null;
   const primaryNav: NavItem[] = parsedNav
@@ -47,8 +47,8 @@ export default function Header({
         dropdown:
           item.href === "/services"
             ? "solutions"
-            : item.href === "/partnerships"
-              ? "partnerships"
+            : item.href === "/collaborate" || item.href === "/partnerships"
+              ? "collaborate"
               : undefined,
       }))
     : PRIMARY_NAV;
@@ -116,7 +116,7 @@ export default function Header({
       if (event.key === "Escape") {
         setOpenDropdown((prev) => {
           if (prev === "solutions") solutionsBtnRef.current?.focus();
-          if (prev === "partnerships") partnershipsBtnRef.current?.focus();
+          if (prev === "collaborate") collaborateBtnRef.current?.focus();
           return null;
         });
         setMobileOpen(false);
@@ -156,7 +156,7 @@ export default function Header({
     >
       {/* Main header */}
       <div className="border-b border-white/10">
-        <div className="shell flex h-[76px] items-center justify-between gap-4">
+        <div className="shell flex h-[76px] items-center justify-between gap-6">
           <Link
             href="/"
             aria-label="Coral Swift home"
@@ -167,43 +167,44 @@ export default function Header({
               alt="Coral Swift Technologies"
               width={150}
               height={111}
-              className="h-[42px] w-auto sm:h-12 drop-shadow-sm"
+              className="h-[36px] w-auto sm:h-[42px]"
               priority
             />
           </Link>
 
-          {/* Desktop navigation */}
+          {/* Desktop navigation: evenly centered links + right-aligned Contact CTA */}
           <nav
             aria-label="Main"
-            className="hidden items-center gap-2 xl:gap-4 text-[14px] font-medium text-white lg:flex"
+            className="hidden flex-1 items-center justify-between lg:flex"
           >
-            {primaryNav.map((item) => {
-              if (item.dropdown === "solutions") {
-                return (
-                  <div key={item.label} className="relative">
-                    <button
-                      ref={solutionsBtnRef}
-                      type="button"
-                      aria-expanded={openDropdown === "solutions"}
-                      aria-controls="desktop-solutions-menu"
-                      aria-haspopup="true"
-                      onClick={() => toggleDropdown("solutions")}
-                      className={`inline-flex items-center gap-1.5 px-3 py-6 xl:px-4 text-white transition-colors duration-150 ${
-                        isActive("/services")
-                          ? "font-bold text-white"
-                          : "text-white/90 hover:text-white"
-                      }`}
-                    >
-                      <span>Solutions</span>
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-150 ${
-                          openDropdown === "solutions"
-                            ? "rotate-180 text-white"
-                            : "text-white/70"
+            <div className="mx-auto flex items-center justify-center gap-8 xl:gap-12 text-[14px] font-medium text-white">
+              {primaryNav.map((item) => {
+                if (item.dropdown === "solutions") {
+                  return (
+                    <div key={item.label} className="relative flex items-center">
+                      <button
+                        ref={solutionsBtnRef}
+                        type="button"
+                        aria-expanded={openDropdown === "solutions"}
+                        aria-controls="desktop-solutions-menu"
+                        aria-haspopup="true"
+                        onClick={() => toggleDropdown("solutions")}
+                        className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-5 text-white transition-colors duration-150 ${
+                          isActive("/services")
+                            ? "font-bold text-white"
+                            : "text-white/90 hover:text-white"
                         }`}
-                        aria-hidden="true"
-                      />
-                    </button>
+                      >
+                        <span>Solutions</span>
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-150 ${
+                            openDropdown === "solutions"
+                              ? "rotate-180 text-white"
+                              : "text-white/70"
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
 
                     {openDropdown === "solutions" && (
                       <div
@@ -286,14 +287,14 @@ export default function Header({
 
                           <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs">
                             <span className="text-muted">
-                              Partner coordination, quality assurance &amp; governance
+                              Team coordination, quality assurance &amp; governance
                             </span>
                             <Link
-                              href="/services#partnership-services"
+                              href="/collaborate"
                               onClick={() => setOpenDropdown(null)}
                               className="font-semibold text-navy hover:text-magenta"
                             >
-                              Partnership services →
+                              Collaboration model →
                             </Link>
                           </div>
                         </div>
@@ -303,26 +304,26 @@ export default function Header({
                 );
               }
 
-              if (item.dropdown === "partnerships") {
+              if (item.dropdown === "collaborate") {
                 return (
-                  <div key={item.label} className="relative">
+                  <div key={item.label} className="relative flex items-center">
                     <button
-                      ref={partnershipsBtnRef}
+                      ref={collaborateBtnRef}
                       type="button"
-                      aria-expanded={openDropdown === "partnerships"}
-                      aria-controls="desktop-partnerships-menu"
+                      aria-expanded={openDropdown === "collaborate"}
+                      aria-controls="desktop-collaborate-menu"
                       aria-haspopup="true"
-                      onClick={() => toggleDropdown("partnerships")}
-                      className={`inline-flex items-center gap-1.5 px-3 py-6 xl:px-4 text-white transition-colors duration-150 ${
-                        isActive("/partnerships")
+                      onClick={() => toggleDropdown("collaborate")}
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-5 text-white transition-colors duration-150 ${
+                        isActive("/collaborate") || isActive("/partnerships")
                           ? "font-bold text-white"
                           : "text-white/90 hover:text-white"
                       }`}
                     >
-                      <span>Partnerships</span>
+                      <span>{item.label}</span>
                       <ChevronDown
                         className={`h-4 w-4 transition-transform duration-150 ${
-                          openDropdown === "partnerships"
+                          openDropdown === "collaborate"
                             ? "rotate-180 text-white"
                             : "text-white/70"
                         }`}
@@ -330,14 +331,14 @@ export default function Header({
                       />
                     </button>
 
-                    {openDropdown === "partnerships" && (
+                    {openDropdown === "collaborate" && (
                       <div
-                        id="desktop-partnerships-menu"
+                        id="desktop-collaborate-menu"
                         className="absolute left-0 top-full w-[380px] pt-1"
                       >
                         <div className="border border-line bg-white p-2 shadow-elevated text-navy">
                           <ul className="divide-y divide-line">
-                            {PARTNERSHIPS_MENU.map((menuItem) => (
+                            {COLLABORATE_MENU.map((menuItem) => (
                               <li key={menuItem.href}>
                                 <Link
                                   href={menuItem.href}
@@ -370,7 +371,7 @@ export default function Header({
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`whitespace-nowrap px-3 py-6 xl:px-4 text-white transition-colors duration-150 ${
+                  className={`inline-flex items-center whitespace-nowrap px-2 py-5 text-white transition-colors duration-150 ${
                     isActive(item.href)
                       ? "font-bold text-white"
                       : "text-white/90 hover:text-white"
@@ -380,10 +381,11 @@ export default function Header({
                 </Link>
               );
             })}
+            </div>
 
             <Link
               href="/contact"
-              className="ml-4 hidden items-center justify-center rounded-sm border border-white/40 bg-transparent px-4 py-2 text-[13.5px] font-medium text-white transition-colors duration-200 hover:border-white hover:bg-white/10 lg:inline-flex xl:ml-6"
+              className="shrink-0 inline-flex h-10 items-center justify-center whitespace-nowrap rounded-sm border border-white/40 bg-transparent px-4 text-[13.5px] font-medium text-white transition-colors duration-200 hover:border-white hover:bg-white/10"
             >
               <span>Contact Us</span>
             </Link>
@@ -499,30 +501,32 @@ export default function Header({
               <li>
                 <button
                   type="button"
-                  aria-expanded={mobileSection === "partnerships"}
-                  aria-controls="mobile-partnerships"
+                  aria-expanded={mobileSection === "collaborate"}
+                  aria-controls="mobile-collaborate"
                   onClick={() =>
                     setMobileSection((prev) =>
-                      prev === "partnerships" ? null : "partnerships"
+                      prev === "collaborate" ? null : "collaborate"
                     )
                   }
                   className={`flex min-h-[52px] w-full items-center justify-between py-3 text-left text-base font-semibold ${
-                    isActive("/partnerships") ? "text-magenta" : "text-navy"
+                    isActive("/collaborate") || isActive("/partnerships")
+                      ? "text-magenta"
+                      : "text-navy"
                   }`}
                 >
-                  <span>Partnerships</span>
+                  <span>Collaborate</span>
                   <ChevronDown
                     className={`h-4 w-4 ${
-                      mobileSection === "partnerships"
+                      mobileSection === "collaborate"
                         ? "rotate-180 text-magenta"
                         : ""
                     }`}
                     aria-hidden="true"
                   />
                 </button>
-                {mobileSection === "partnerships" && (
-                  <ul id="mobile-partnerships" className="space-y-1 pb-5">
-                    {PARTNERSHIPS_MENU.map((menuItem) => (
+                {mobileSection === "collaborate" && (
+                  <ul id="mobile-collaborate" className="space-y-1 pb-5">
+                    {COLLABORATE_MENU.map((menuItem) => (
                       <li key={menuItem.href}>
                         <Link
                           href={menuItem.href}

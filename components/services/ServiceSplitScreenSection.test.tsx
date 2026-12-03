@@ -13,7 +13,7 @@ describe("ServiceSplitScreenSection", () => {
       <ServiceSplitScreenSection
         service={service}
         heroImage={heroImage}
-        enquiryHref="/project-opportunities?category=web_app_development"
+        enquiryHref="/contact?topic=web_app_development"
       />
     );
 
@@ -32,11 +32,11 @@ describe("ServiceSplitScreenSection", () => {
       screen.getByRole("link", { name: /Discuss This Service/i })
     ).toHaveAttribute(
       "href",
-      "/project-opportunities?category=web_app_development"
+      "/contact?topic=web_app_development"
     );
     expect(
-      screen.getByRole("link", { name: /Deliver as a partner/i })
-    ).toHaveAttribute("href", "/partnerships/apply");
+      screen.getByRole("link", { name: /Collaborate with us/i })
+    ).toHaveAttribute("href", "/collaborate");
 
     // 4. Right side heading
     expect(
