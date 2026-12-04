@@ -32,7 +32,7 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
     detailsParagraph:
       "Built for financially established delivery organizations ready to execute complete client engagements from scoping through handover. Standard criteria apply: 3+ operating years, 50+ staff, and an INR 2 crore annual revenue benchmark.",
     supportingLabel: "",
-    href: "/contact?enquiry=other",
+    href: "/collaborate/apply?pathway=direct_project_engagement",
     cta: "Collaborate on direct delivery",
     image: {
       src: IMAGES.partnershipDirect.src,
@@ -48,7 +48,7 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
     detailsParagraph:
       "Suited to specialized technical teams and operational units executing focused project modules with clear service standards. Engagements operate under structured service agreements based on technical capability review and agreed service levels.",
     supportingLabel: "",
-    href: "/contact?enquiry=other",
+    href: "/collaborate/apply?pathway=vendor_subcontracting",
     cta: "Collaborate with us",
     image: {
       src: IMAGES.partnershipVendor.src,

@@ -42,11 +42,11 @@ describe("CrossBorderDeliveryCorridor", () => {
       screen.queryByRole("link", { name: /Explore collaboration/i })
     ).not.toBeInTheDocument();
     expect(
-      screen.getAllByRole("link", { name: /Contact our team/i })
+      screen.getAllByRole("link", { name: /Collaboration Application/i })
     ).toHaveLength(1);
     expect(
-      screen.getByRole("link", { name: /Contact our team/i })
-    ).toHaveAttribute("href", "/contact?enquiry=other");
+      screen.getByRole("link", { name: /Collaboration Application/i })
+    ).toHaveAttribute("href", "/collaborate/apply");
     expect(
       screen.queryByRole("link", { name: /Apply as a partner/i })
     ).not.toBeInTheDocument();

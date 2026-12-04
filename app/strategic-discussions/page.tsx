@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import StrategicDiscussionClient from "@/components/StrategicDiscussionClient";
+
+export const metadata: Metadata = {
+  title: "Strategic Discussions",
+  description:
+    "Initiate confidential executive enquiries with Coral Swift covering strategic partnerships, business integration, or merger discussions.",
+  openGraph: {
+    title: "Strategic Discussions | Coral Swift",
+    description:
+      "Dedicated confidential intake flow for strategic partnerships, integration, and merger discussions.",
+    type: "website",
+  },
+};
+
+export default function StrategicDiscussionsPage() {
+  return <StrategicDiscussionClient />;
+}

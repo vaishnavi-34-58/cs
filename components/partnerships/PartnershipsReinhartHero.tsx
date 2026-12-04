@@ -42,13 +42,19 @@ export function PartnershipsReinhartHero() {
             operations capabilities through structured collaboration.
           </p>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Link
-              href="#pathways"
+              href="/collaborate/apply"
               className="inline-flex min-h-[46px] items-center gap-2.5 rounded-md bg-orange px-6 py-3 text-xs font-semibold text-[#080B2E] shadow-md transition-colors duration-200 hover:bg-white hover:text-[#080B2E] sm:text-sm"
             >
-              <span>Explore Collaboration</span>
+              <span>Collaboration Application</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="#pathways"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-md border border-white/30 bg-white/5 px-6 py-3 text-xs font-semibold text-white transition-colors duration-200 hover:border-white/70 hover:bg-white/15 sm:text-sm"
+            >
+              <span>Explore Collaboration</span>
             </Link>
           </div>
         </div>

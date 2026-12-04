@@ -81,7 +81,6 @@ const steps: Step[] = [
         options: [
           { value: "general_information", label: "General enquiry" },
           { value: "services", label: "IT & business operations solution" },
-          { value: "other", label: "Collaboration & delivery discussion" },
         ],
         required: true,
       },

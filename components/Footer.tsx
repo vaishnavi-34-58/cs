@@ -38,6 +38,7 @@ const COLLABORATE_LINKS = [
   { label: "Collaboration overview", href: "/collaborate" },
   { label: "Collaboration models", href: "/collaborate#pathways" },
   { label: "Global delivery model", href: "/collaborate#corridor" },
+  { label: "Collaboration Application", href: "/collaborate/apply" },
 ] as const;
 
 const COMPANY_LINKS = [

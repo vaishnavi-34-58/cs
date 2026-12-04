@@ -18,7 +18,7 @@ const REFERENCE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{1,119}$/;
 const ENQUIRY_TYPE_LABELS: Record<string, string> = {
   general: "General Enquiry",
   project: "Project Enquiry",
-  partner: "Partner Application",
+  partner: "Collaboration Application",
   strategic: "Strategic Discussion",
   meeting: "Meeting Request",
 };

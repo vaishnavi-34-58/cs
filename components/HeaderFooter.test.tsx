@@ -57,6 +57,9 @@ describe("Header", () => {
       screen.getByRole("link", { name: /^Global Delivery Model\b/i })
     ).toHaveAttribute("href", "/collaborate#corridor");
     expect(
+      screen.getByRole("link", { name: /^Collaboration Application\b/i })
+    ).toHaveAttribute("href", "/collaborate/apply");
+    expect(
       screen.queryByRole("link", { name: /Partner Application/i })
     ).not.toBeInTheDocument();
     expect(
@@ -126,6 +129,9 @@ describe("Footer", () => {
     expect(
       screen.getByRole("link", { name: "Collaboration overview" })
     ).toHaveAttribute("href", "/collaborate");
+    expect(
+      screen.getByRole("link", { name: "Collaboration Application" })
+    ).toHaveAttribute("href", "/collaborate/apply");
     expect(
       screen.queryByRole("link", { name: "Insights" })
     ).not.toBeInTheDocument();

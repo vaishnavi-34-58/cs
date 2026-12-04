@@ -45,6 +45,11 @@ export const COLLABORATE_MENU = [
     label: "Global Delivery Model",
     description: "How international demand is scoped and allocated to capable teams.",
   },
+  {
+    href: "/collaborate/apply",
+    label: "Collaboration Application",
+    description: "Submit your company profile, capabilities, and supporting documents.",
+  },
 ];
 
 export const PILLARS = [
@@ -172,6 +177,21 @@ export const PROJECT_CATEGORY_META: Record<
   },
 };
 
+export const SERVICE_CATEGORY_OPTIONS = [
+  { value: "erp", label: "ERP Solutions" },
+  { value: "web_applications", label: "Web Applications & Business Portals" },
+  { value: "custom_software", label: "Custom Software Development" },
+  { value: "cloud_infrastructure", label: "Cloud & Infrastructure" },
+  { value: "testing_maintenance", label: "Software Testing & Maintenance" },
+  { value: "digital_transformation", label: "Digital Transformation" },
+  { value: "medical_coding_billing", label: "Medical Coding & Billing" },
+  { value: "healthcare_support", label: "Healthcare Support" },
+  { value: "data_entry_document_processing", label: "Data Entry & Document Processing" },
+  { value: "banking_kyc_mortgage", label: "Banking KYC & Mortgage Operations" },
+  { value: "mutual_fund_operations", label: "Mutual Fund Operations" },
+  { value: "back_office", label: "Back-Office Support" },
+] as const;
+
 export const PATHWAYS = [
   {
     key: "direct_project_engagement",
@@ -179,7 +199,7 @@ export const PATHWAYS = [
     title: "Direct project delivery",
     description:
       "For financially sound delivery organizations meeting our baseline revenue and team size criteria, ready to manage and deliver full client projects.",
-    href: "/contact",
+    href: "/collaborate/apply?pathway=direct_project_engagement",
     cta: "Collaborate on direct delivery",
     criteriaNote: "Baseline criteria apply",
   },
@@ -189,7 +209,7 @@ export const PATHWAYS = [
     title: "Vendor & specialist collaboration",
     description:
       "For specialized technology or operations teams delivering focused project modules with dependable quality and clear service standards.",
-    href: "/contact",
+    href: "/collaborate/apply?pathway=vendor_subcontracting",
     cta: "Collaborate with us",
     criteriaNote: "Domain & SLA approval",
   },

@@ -8,7 +8,6 @@ import { SERVICES } from "./services-data";
 export const CONTACT_ENQUIRY_VALUES = [
   "general_information",
   "services",
-  "other",
 ] as const;
 
 export type ContactEnquiryValue = (typeof CONTACT_ENQUIRY_VALUES)[number];
@@ -23,12 +22,38 @@ const ENQUIRY_ALIASES: Record<string, ContactEnquiryValue> = {
   service: "services",
   solution: "services",
   solutions: "services",
-  other: "other",
-  collaborate: "other",
-  collaboration: "other",
-  partner: "other",
-  partnerships: "other",
 };
+
+export const PARTNER_PATHWAY_VALUES = [
+  "direct_project_engagement",
+  "vendor_subcontracting",
+  "strategic_merger_integration",
+] as const;
+
+export type EngagementPathway = (typeof PARTNER_PATHWAY_VALUES)[number];
+
+const PATHWAY_ALIASES: Record<string, EngagementPathway> = {
+  direct_project_engagement: "direct_project_engagement",
+  direct: "direct_project_engagement",
+  vendor_subcontracting: "vendor_subcontracting",
+  vendor: "vendor_subcontracting",
+  strategic_merger_integration: "strategic_merger_integration",
+  strategic: "strategic_merger_integration",
+};
+
+export function resolvePartnerInitialValues(params: {
+  get?: (name: string) => string | null;
+  pathway?: string | string[];
+  model?: string | string[];
+} | null | undefined): Values {
+  if (!params) return {};
+  const raw =
+    typeof params.get === "function"
+      ? (params.get("pathway") ?? params.get("model") ?? "").trim()
+      : (readQueryParam(params.pathway) || readQueryParam(params.model));
+  const matched = PATHWAY_ALIASES[raw.toLowerCase()];
+  return matched ? { model: matched } : {};
+}
 
 const TOPIC_TO_SOLUTION: Record<string, string> = {
   erp_implementation: "ERP Solutions",
@@ -131,7 +156,9 @@ export function buildContactHref({
   return qs ? `/contact?${qs}` : "/contact";
 }
 
-export type SelectOption = string | { value: string; label: string };
+export type SelectOption =
+  | string
+  | { value: string; label: string; description?: string; badge?: string };
 
 export interface FormCategory {
   id: string;
@@ -149,8 +176,31 @@ export type FieldType =
   | "number"
   | "textarea"
   | "select"
+  | "file"
   | "checkbox"
-  | "checkbox-group";
+  | "checkbox-group"
+  | "references"
+  | "radio-cards";
+
+export type EvidenceCategory =
+  | "registration_proof"
+  | "operating_history"
+  | "employee_strength"
+  | "financial_statements"
+  | "service_portfolio"
+  | "infrastructure_summary"
+  | "client_references";
+
+export type UploadPurpose =
+  | "project_attachment"
+  | "partner_evidence"
+  | "strategic_attachment";
+
+export type ClientReferenceValue = {
+  name: string;
+  organization: string;
+  contact: string;
+};
 
 export type Field = {
   name: string;
@@ -160,15 +210,21 @@ export type Field = {
   options?: readonly SelectOption[];
   help?: string;
   placeholder?: string;
+  accept?: string[];
+  multiple?: boolean;
+  maxFiles?: number;
   min?: number;
   max?: number;
   minLength?: number;
   maxLength?: number;
   allowFreeEmail?: boolean;
+  evidenceCategory?: EvidenceCategory;
   span?: 1 | 2;
   section?: string;
   sectionDescription?: string;
+  layout?: "default" | "compact";
   reviewLabel?: string;
+  visibleWhen?: (values: Values) => boolean;
 };
 
 export type Step = {
@@ -178,10 +234,29 @@ export type Step = {
   fields: Field[];
 };
 
+export const MAX_FILE = 5 * 1024 * 1024;
+export const MAX_FILES_PER_SUBMISSION = 20;
+export const FILE_TYPES = [
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+];
+export const FILE_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".docx", ".xlsx"];
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const URL_RE = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/[^\s]*)?$/;
 
-export type FieldValue = string | boolean | string[] | null;
+export type FieldValue =
+  | string
+  | boolean
+  | string[]
+  | File
+  | File[]
+  | ClientReferenceValue[]
+  | null;
 
 export type Values = Record<string, FieldValue>;
 
@@ -191,6 +266,72 @@ export function getOptionValue(opt: SelectOption): string {
 
 export function getOptionLabel(opt: SelectOption): string {
   return typeof opt === "string" ? opt : opt.label;
+}
+
+export function getVisibleFields(fields: Field[], values: Values): Field[] {
+  return fields.filter((field) => !field.visibleWhen || field.visibleWhen(values));
+}
+
+export function extractFilesFromValue(val: FieldValue | undefined): File[] {
+  if (!val) return [];
+  if (typeof File !== "undefined" && val instanceof File) return [val];
+  if (Array.isArray(val)) {
+    return val.filter((item): item is File =>
+      typeof File !== "undefined"
+        ? item instanceof File
+        : Boolean(item && typeof item === "object" && "name" in item && "size" in item)
+    );
+  }
+  return [];
+}
+
+export function getFileFingerprint(file: File): string {
+  return `${file.name}::${file.size}::${file.lastModified}`;
+}
+
+export function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function isAllowedFile(file: File, allowedTypes?: string[]): boolean {
+  const nameLower = file.name.toLowerCase();
+  const hasAllowedExt = FILE_EXTENSIONS.some((ext) => nameLower.endsWith(ext));
+  const accepted = allowedTypes ?? FILE_TYPES;
+  if (file.type) {
+    if (accepted.includes(file.type)) return true;
+    return file.type === "application/octet-stream" && hasAllowedExt;
+  }
+  return hasAllowedExt;
+}
+
+function validateFileList(
+  field: Field,
+  files: File[],
+  cumulativeCount: { total: number }
+): string | null {
+  if (files.length === 0) return null;
+  const maxForField = field.maxFiles ?? (field.multiple ? MAX_FILES_PER_SUBMISSION : 1);
+  if (files.length > maxForField) {
+    return `Attach up to ${maxForField} file${maxForField === 1 ? "" : "s"} here.`;
+  }
+  for (const file of files) {
+    if (file.size === 0) {
+      return `File "${file.name}" is empty.`;
+    }
+    if (file.size > MAX_FILE) {
+      return `Keep "${file.name}" under 5 MB (currently ${formatFileSize(file.size)}).`;
+    }
+    if (!isAllowedFile(file, field.accept)) {
+      return `"${file.name}" must be PDF, PNG, JPG, DOCX, or XLSX.`;
+    }
+  }
+  cumulativeCount.total += files.length;
+  if (cumulativeCount.total > MAX_FILES_PER_SUBMISSION) {
+    return `Keep total attached documents within ${MAX_FILES_PER_SUBMISSION} per submission.`;
+  }
+  return null;
 }
 
 export function resolveOptionLabel(
@@ -204,8 +345,13 @@ export function resolveOptionLabel(
 
 export function validate(fields: Field[], values: Values): Record<string, string> {
   const errors: Record<string, string> = {};
+  const cumulativeFiles = { total: 0 };
 
   for (const field of fields) {
+    if (field.visibleWhen && !field.visibleWhen(values)) {
+      continue;
+    }
+
     const raw = values[field.name];
 
     if (field.type === "checkbox-group") {
@@ -214,6 +360,69 @@ export function validate(fields: Field[], values: Values): Record<string, string
         errors[field.name] = `Select at least one ${field.label.toLowerCase()}.`;
       } else if (field.max !== undefined && selected.length > field.max) {
         errors[field.name] = `Select up to ${field.max} items.`;
+      }
+      continue;
+    }
+
+    if (field.type === "references") {
+      const refs = Array.isArray(raw) ? (raw as ClientReferenceValue[]) : [];
+      const firstTwoValid =
+        refs.length >= 2 &&
+        refs
+          .slice(0, 2)
+          .every(
+            (r) =>
+              r &&
+              r.name.trim().length > 0 &&
+              r.organization.trim().length > 0 &&
+              r.contact.trim().length > 0
+          );
+      if (field.required && !firstTwoValid) {
+        errors[field.name] =
+          "Provide name, organization, and contact details for two client references.";
+        continue;
+      }
+
+      const maxRefs = field.max ?? 5;
+      if (refs.length > maxRefs) {
+        errors[field.name] = `Provide up to ${maxRefs} client references.`;
+        continue;
+      }
+
+      let refDetailError = "";
+      refs.forEach((r, idx) => {
+        if (!r || refDetailError) return;
+        const nameLen = r.name.trim().length;
+        const orgLen = r.organization.trim().length;
+        const contactLen = r.contact.trim().length;
+        const hasAny = nameLen > 0 || orgLen > 0 || contactLen > 0;
+        const hasAll = nameLen > 0 && orgLen > 0 && contactLen > 0;
+
+        if (idx >= 2 && hasAny && !hasAll) {
+          refDetailError = `Complete all fields for Client Reference ${idx + 1} or remove it.`;
+        } else if (nameLen > 150) {
+          refDetailError = `Reference ${idx + 1} contact name must be 150 characters or fewer.`;
+        } else if (orgLen > 200) {
+          refDetailError = `Reference ${idx + 1} organization must be 200 characters or fewer.`;
+        } else if (contactLen > 200) {
+          refDetailError = `Reference ${idx + 1} email or phone must be 200 characters or fewer.`;
+        }
+      });
+      if (refDetailError) {
+        errors[field.name] = refDetailError;
+      }
+      continue;
+    }
+
+    if (field.type === "file") {
+      const files = extractFilesFromValue(raw);
+      if (field.required && files.length === 0) {
+        errors[field.name] = `Attach ${field.label.toLowerCase()}.`;
+        continue;
+      }
+      const fileError = validateFileList(field, files, cumulativeFiles);
+      if (fileError) {
+        errors[field.name] = fileError;
       }
       continue;
     }
@@ -298,6 +507,7 @@ export function isFieldValidAndCompleted(
   values: Values
 ): boolean {
   if (!field.required) return false;
+  if (field.visibleWhen && !field.visibleWhen(values)) return false;
 
   const raw = values[field.name];
   if (raw === undefined || raw === null || raw === false) return false;
@@ -316,7 +526,9 @@ export function calculateFormProgress(
   completedRequired: number;
   totalRequired: number;
 } {
-  const requiredFields = fields.filter((f) => Boolean(f.required));
+  const requiredFields = fields.filter(
+    (f) => Boolean(f.required) && (!f.visibleWhen || f.visibleWhen(values))
+  );
   const totalRequired = requiredFields.length;
 
   if (totalRequired === 0) {
@@ -369,7 +581,11 @@ export function validateNewsletterUnsubscribe(
   return errors;
 }
 
-export type PublicFormType = "contact" | "privacy-request";
+export type PublicFormType =
+  | "contact"
+  | "partner-application"
+  | "strategic-discussion"
+  | "privacy-request";
 
 /**
  * Normalizes user-submitted or pre-selected country inputs to an official 2-letter ISO 3166-1 alpha-2 code.
@@ -445,13 +661,34 @@ function cleanOptString(val: FieldValue | undefined): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
+function cleanWebsiteUrl(val: FieldValue | undefined): string | null {
+  const raw = cleanOptString(val);
+  if (!raw) return null;
+  return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+}
+
+function composeBoundedText(
+  primary: string,
+  sections: Array<{ label: string; value: string | null }>,
+  maxLength = 4000
+): string {
+  const base = primary.trim();
+  const extras = sections
+    .filter((s): s is { label: string; value: string } => Boolean(s.value))
+    .map((s) => `[${s.label}]\n${s.value}`);
+  if (extras.length === 0) return base.slice(0, maxLength);
+  const combined = base ? `${base}\n\n${extras.join("\n\n")}` : extras.join("\n\n");
+  return combined.slice(0, maxLength);
+}
+
 /**
  * Maps validated UI form state into the exact strict JSON schema (`additionalProperties: false`)
- * expected by each remaining live FastAPI endpoint.
+ * expected by each live FastAPI endpoint.
  */
 export function buildSubmissionPayload(
   formType: PublicFormType,
-  values: Values
+  values: Values,
+  documentIds: string[] = []
 ): Record<string, unknown> {
   switch (formType) {
     case "contact": {
@@ -477,6 +714,109 @@ export function buildSubmissionPayload(
         privacy_consent: values.consent === true,
         enquiry_type: String(values.enquiryType ?? "general_information"),
         message: enrichedMessage,
+      };
+    }
+
+    case "partner-application": {
+      const refs = Array.isArray(values.client_references)
+        ? (values.client_references as ClientReferenceValue[]).filter(
+            (r) =>
+              r &&
+              r.name.trim() !== "" &&
+              r.organization.trim() !== "" &&
+              r.contact.trim() !== ""
+          )
+        : [];
+      const serviceCategories = Array.isArray(values.service_categories)
+        ? (values.service_categories as string[])
+        : [];
+      const companyCountry = normalizeCountryCode(values.country);
+      const contactCountry = normalizeCountryCode(
+        values.contact_country ?? values.country
+      );
+      const phoneCountry =
+        values.phone_country ?? values.contact_country ?? values.country ?? DEFAULT_PHONE_COUNTRY_ISO;
+
+      const selectedPathway = String(values.model ?? "").trim();
+      const pathwayNoteField =
+        selectedPathway === "direct_project_engagement"
+          ? values.direct_delivery_notes
+          : selectedPathway === "vendor_subcontracting"
+            ? values.vendor_scope_notes
+            : selectedPathway === "strategic_merger_integration"
+              ? values.strategic_alignment_notes
+              : undefined;
+
+      const clientExperience = composeBoundedText(
+        String(values.clients ?? ""),
+        [
+          {
+            label: "Service Portfolio",
+            value: cleanOptString(values.servicePortfolio),
+          },
+          {
+            label: "Engagement Model Details",
+            value: cleanOptString(pathwayNoteField),
+          },
+        ],
+        4000
+      );
+
+      const infrastructureSummary = composeBoundedText(
+        String(values.infra ?? ""),
+        [
+          {
+            label: "Technical & Operational Capabilities",
+            value: cleanOptString(values.technicalCapabilities),
+          },
+        ],
+        4000
+      );
+
+      return {
+        full_name: String(values.contact ?? "").trim(),
+        designation: String(values.designation ?? "").trim(),
+        business_email: String(values.email ?? "").trim(),
+        phone: normalizePhoneToE164(values.phone, phoneCountry),
+        country: contactCountry,
+        company_name: String(values.legalName ?? "").trim(),
+        lead_source: "public_website",
+        privacy_consent: values.consent === true,
+        website: cleanWebsiteUrl(values.website),
+        year_established: Number(values.year),
+        registered_address: String(values.address ?? "").trim(),
+        company_country: companyCountry,
+        preferred_engagement_pathway: selectedPathway,
+        workforce_range: String(values.workforce ?? "").trim(),
+        turnover_range: String(values.turnover ?? "").trim(),
+        service_categories: serviceCategories,
+        infrastructure_summary: infrastructureSummary,
+        client_experience: clientExperience,
+        client_references: refs.slice(0, 5).map((r) => ({
+          name: r.name.trim(),
+          organization: r.organization.trim(),
+          contact: r.contact.trim(),
+        })),
+        document_ids: documentIds,
+      };
+    }
+
+    case "strategic-discussion": {
+      const dialCountry = values.phone_country ?? values.country ?? DEFAULT_PHONE_COUNTRY_ISO;
+      return {
+        full_name: String(values.contact ?? "").trim(),
+        designation: String(values.designation ?? "").trim(),
+        business_email: String(values.email ?? "").trim(),
+        phone: normalizePhoneToE164(values.phone, dialCountry),
+        country: normalizeCountryCode(values.country ?? dialCountry),
+        company_name: String(values.company ?? "").trim(),
+        lead_source: "public_website",
+        privacy_consent: values.consent === true,
+        discussion_type: String(values.category ?? "").trim(),
+        business_overview: String(values.overview ?? "").trim(),
+        confidential_summary: String(values.confidential_summary ?? "").trim(),
+        authorized_representative: values.authorized_representative === true,
+        document_ids: documentIds,
       };
     }
 
@@ -509,21 +849,48 @@ export type ParsedBackendError = {
 
 function mapBackendFieldToUi(
   formType: PublicFormType,
-  backendKey: string
+  backendKey: string,
+  fallbackFileField?: string
 ): string | null {
+  if (backendKey === "file" || backendKey === "document_ids") {
+    return (
+      fallbackFileField ??
+      (formType === "partner-application" ? "reg" : "brief")
+    );
+  }
+
   const shared: Record<string, string> = {
     full_name: "contact",
     designation: "designation",
     business_email: "email",
     phone: "phone",
     privacy_consent: "consent",
-    company_name: "company",
+    company_name: formType === "partner-application" ? "legalName" : "company",
     country: "country",
   };
   if (shared[backendKey]) return shared[backendKey];
 
   const byForm: Record<PublicFormType, Record<string, string>> = {
     contact: { enquiry_type: "enquiryType", message: "message" },
+    "partner-application": {
+      website: "website",
+      year_established: "year",
+      registered_address: "address",
+      company_country: "country",
+      preferred_engagement_pathway: "model",
+      workforce_range: "workforce",
+      turnover_range: "turnover",
+      service_categories: "service_categories",
+      infrastructure_summary: "infra",
+      client_experience: "clients",
+      client_references: "client_references",
+    },
+    "strategic-discussion": {
+      discussion_type: "category",
+      business_overview: "overview",
+      confidential_summary: "confidential_summary",
+      authorized_representative: "authorized_representative",
+    },
     "privacy-request": { email: "email", kind: "kind", details: "details" },
   };
 
@@ -537,7 +904,8 @@ function mapBackendFieldToUi(
 export function parseBackendFormError(
   formType: PublicFormType,
   payload: unknown,
-  httpStatus: number
+  httpStatus: number,
+  fallbackFileField?: string
 ): ParsedBackendError {
   const fieldErrors: Record<string, string> = {};
   let summaryMessage = "";
@@ -589,7 +957,7 @@ export function parseBackendFormError(
         typeof entry.field === "string" ? entry.field : locKey ?? "";
 
       if (candidateKey) {
-        const uiKey = mapBackendFieldToUi(formType, candidateKey);
+        const uiKey = mapBackendFieldToUi(formType, candidateKey, fallbackFileField);
         if (uiKey && !fieldErrors[uiKey]) {
           fieldErrors[uiKey] = msg;
         }

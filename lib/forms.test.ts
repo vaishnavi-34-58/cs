@@ -9,6 +9,7 @@ import {
   normalizePhoneToE164,
   parseBackendFormError,
   resolveContactInitialValues,
+  resolvePartnerInitialValues,
   validate,
   validateNewsletterSubscription,
   validateNewsletterUnsubscribe,
@@ -362,13 +363,23 @@ describe("buildSubmissionPayload() & PrivacyVerify helpers", () => {
       });
     });
 
-    it("maps Collaborate CTAs to Collaboration & delivery discussion ('other')", () => {
+    it("keeps Contact form focused strictly on general enquiries and solutions, ignoring legacy partner/collaborate params", () => {
       expect(resolveContactInitialValues({ enquiry: "other" })).toEqual({
-        enquiryType: "other",
+        enquiryType: "general_information",
       });
       expect(resolveContactInitialValues({ enquiry: "collaborate" })).toEqual({
-        enquiryType: "other",
+        enquiryType: "general_information",
       });
+    });
+
+    it("resolves Partner Application pathway query parameter cleanly", () => {
+      expect(
+        resolvePartnerInitialValues({ pathway: "direct_project_engagement" })
+      ).toEqual({ model: "direct_project_engagement" });
+      expect(
+        resolvePartnerInitialValues(new URLSearchParams("pathway=vendor_subcontracting"))
+      ).toEqual({ model: "vendor_subcontracting" });
+      expect(resolvePartnerInitialValues({ pathway: "unknown" })).toEqual({});
     });
 
     it("maps Discuss This Service, Solution Contact Us, and topic query params to 'services' and exact solution title", () => {
