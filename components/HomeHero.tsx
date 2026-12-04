@@ -25,7 +25,7 @@ const HERO_SHOWCASE_COLUMNS: ShowcaseColumn[] = [
   {
     id: "col-left",
     directionClass: "animate-hero-marquee-up",
-    duration: "38s",
+    duration: "44s",
     tiles: [
       {
         src: "/images/capabilities/erp-solutions-financial-operations-0.jpg",
@@ -47,12 +47,22 @@ const HERO_SHOWCASE_COLUMNS: ShowcaseColumn[] = [
         alt: "Healthcare support team coordinating scheduling and eligibility operations",
         aspectClass: "aspect-[5/4]",
       },
+      {
+        src: "/images/capabilities/software-testing-and-maintenance-qa-automation-0.jpg",
+        alt: "Automated software quality assurance and test engineering workflow",
+        aspectClass: "aspect-[4/3]",
+      },
+      {
+        src: "/images/capabilities/digital-transformation-process-modernization-0.jpg",
+        alt: "Enterprise process modernization across connected digital tools",
+        aspectClass: "aspect-[5/4]",
+      },
     ],
   },
   {
-    id: "col-middle",
+    id: "col-right",
     directionClass: "animate-hero-marquee-down",
-    duration: "44s",
+    duration: "50s",
     tiles: [
       {
         src: "/images/capabilities/custom-software-development-workflow-automation-0.jpg",
@@ -74,28 +84,10 @@ const HERO_SHOWCASE_COLUMNS: ShowcaseColumn[] = [
         alt: "Enterprise software quality assurance, security testing, and metrics dashboard",
         aspectClass: "aspect-[4/3]",
       },
-    ],
-  },
-  {
-    id: "col-right",
-    directionClass: "animate-hero-marquee-up",
-    duration: "50s",
-    desktopOnly: true,
-    tiles: [
-      {
-        src: "/images/capabilities/software-testing-and-maintenance-qa-automation-0.jpg",
-        alt: "Automated software quality assurance and test engineering workflow",
-        aspectClass: "aspect-[4/3]",
-      },
       {
         src: "/images/capabilities/mortgage-operations-loan-setup-0.jpg",
         alt: "Mortgage loan setup, file verification, and post-closing QA review",
         aspectClass: "aspect-[4/5]",
-      },
-      {
-        src: "/images/capabilities/digital-transformation-process-modernization-0.jpg",
-        alt: "Enterprise process modernization across connected digital tools",
-        aspectClass: "aspect-[5/4]",
       },
       {
         src: "/images/capabilities/mutual-fund-operations-trade-processing-0.jpg",
@@ -156,7 +148,7 @@ export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
     "CoralSwift connects project requirements with delivery expertise through strategic collaboration.";
   const primaryCta = cmsHero?.primaryCta ?? {
     label: "Discuss a Project",
-    href: "/contact",
+    href: "/contact?enquiry=services&solution=General+%2F+Multiple+Solutions",
   };
   const secondaryCta = cmsHero?.secondaryCta ?? {
     label: "Collaborate",
@@ -189,19 +181,19 @@ export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
       className="bg-[#080B2E] px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8"
     >
       <div className="mx-auto max-w-[1380px] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_24px_64px_rgba(0,0,0,0.35)] sm:rounded-3xl">
-        <div className="grid grid-cols-1 items-stretch lg:grid-cols-[minmax(0,45%)_minmax(0,55%)]">
-          {/* Left Side (~45%): Static editorial heading, supporting copy, and primary CTAs */}
-          <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-12 lg:py-14 xl:px-14">
-            <h1 className="font-heading text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] text-navy sm:text-[2.65rem] lg:text-[2.85rem] xl:text-[3.35rem]">
+        <div className="grid grid-cols-1 items-stretch lg:grid-cols-[minmax(0,56%)_minmax(0,44%)] xl:grid-cols-[minmax(0,58%)_minmax(0,42%)]">
+          {/* Left Side (~56-58%): Expanded static editorial heading, supporting copy, and primary CTAs */}
+          <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-16 xl:px-16">
+            <h1 className="font-heading text-[2.15rem] font-bold leading-[1.06] tracking-[-0.03em] text-navy sm:text-[2.85rem] lg:text-[3.2rem] xl:text-[3.7rem]">
               <span className="block">{headlineLine1}</span>
               {headlineLine2 && (
-                <span className="mt-1 block bg-gradient-to-r from-[#D8561A] via-[#C83B38] to-[#BC206B] bg-clip-text text-transparent">
+                <span className="mt-1.5 block bg-gradient-to-r from-[#D8561A] via-[#C83B38] to-[#BC206B] bg-clip-text text-transparent">
                   {headlineLine2}
                 </span>
               )}
             </h1>
 
-            <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.65] text-navy2/80 text-pretty sm:mt-6 sm:text-[17px]">
+            <p className="mt-5 max-w-[48ch] text-[15px] leading-[1.65] text-navy2/80 text-pretty sm:mt-6 sm:text-[17px]">
               {supportingText}
             </p>
 
@@ -230,13 +222,13 @@ export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
             </div>
           </div>
 
-          {/* Right Side (~55%): Multi-column continuously scrolling image showcase */}
+          {/* Right Side (~42-44%): Two-column continuously scrolling image showcase */}
           <div
             role="region"
             aria-label="IT and business operations capability showcase"
             className="hero-showcase-group relative h-[320px] overflow-hidden border-t border-navy/10 bg-[#FAF8F4] p-3 sm:h-[400px] sm:p-4 lg:h-[540px] lg:border-l lg:border-t-0 xl:h-[580px]"
           >
-            <div className="grid h-full grid-cols-2 gap-3 overflow-hidden sm:gap-3.5 lg:grid-cols-3">
+            <div className="grid h-full grid-cols-2 gap-3.5 overflow-hidden sm:gap-4">
               {columns.map((column, colIdx) => (
                 <div
                   key={column.id}

@@ -25,7 +25,10 @@ describe("ServicesNewfrontHero", () => {
 
     expect(
       screen.getByRole("link", { name: /Discuss a requirement/i })
-    ).toHaveAttribute("href", "/contact");
+    ).toHaveAttribute(
+      "href",
+      "/contact?enquiry=services&solution=General+%2F+Multiple+Solutions"
+    );
     expect(
       screen.getByRole("link", { name: /Browse all capabilities/i })
     ).toHaveAttribute("href", "#it-solutions");

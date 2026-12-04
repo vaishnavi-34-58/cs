@@ -266,7 +266,11 @@ export default async function HomePage() {
             <h2 className="max-w-2xl text-balance text-section-title font-semibold text-navy">
               Sample project categories
             </h2>
-            <Cta href="/contact" variant="line" arrow>
+            <Cta
+              href="/contact?enquiry=services&solution=General+%2F+Multiple+Solutions"
+              variant="line"
+              arrow
+            >
               Discuss a requirement
             </Cta>
           </div>
@@ -324,13 +328,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Closing CTA band: balanced two-column dark panel with rounded upper corners */}
+      {/* Closing CTA band: balanced two-column navbar-navy panel with symmetrical rounded corners */}
       <section
         id="strategic-routes"
         aria-label="Build What's Next with Coral Swift"
-        className="scroll-mt-24 bg-warm"
+        className="scroll-mt-24 bg-warm pb-8 sm:pb-12 lg:pb-14"
       >
-        <div className="w-full rounded-t-[32px] bg-[#0B0E17] text-white sm:rounded-t-[48px]">
+        <div className="w-full rounded-[32px] bg-[#080B2E] text-white sm:rounded-[48px]">
           <div className="shell py-14 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left Column (~42% width): asymmetrical 3-image collage of IT & Non-IT visuals */}

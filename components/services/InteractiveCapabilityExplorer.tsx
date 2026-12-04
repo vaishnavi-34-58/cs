@@ -169,7 +169,7 @@ export function InteractiveCapabilityExplorer({
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
-                href="/contact"
+                href={`/contact?enquiry=services&solution=${encodeURIComponent(activeService.title)}`}
                 className="inline-flex min-h-[42px] items-center gap-1.5 text-xs font-semibold text-orange hover:text-white"
               >
                 <span>Discuss a requirement</span>

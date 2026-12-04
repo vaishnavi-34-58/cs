@@ -102,16 +102,18 @@ describe("HomeHero split-screen showcase", () => {
 
     expect(
       screen.getByRole("link", { name: /Discuss a Project/i })
-    ).toHaveAttribute("href", "/contact");
+    ).toHaveAttribute(
+      "href",
+      "/contact?enquiry=services&solution=General+%2F+Multiple+Solutions"
+    );
     expect(
       screen.getByRole("link", { name: /Collaborate/i })
     ).toHaveAttribute("href", "/collaborate");
 
     const tracks = container.querySelectorAll(".hero-marquee-track");
-    expect(tracks).toHaveLength(3);
+    expect(tracks).toHaveLength(2);
     expect(tracks[0].className).toContain("animate-hero-marquee-up");
     expect(tracks[1].className).toContain("animate-hero-marquee-down");
-    expect(tracks[2].className).toContain("animate-hero-marquee-up");
 
     const accessibleImages = screen.getAllByRole("img");
     expect(accessibleImages).toHaveLength(12);

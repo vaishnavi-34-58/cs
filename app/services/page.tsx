@@ -144,7 +144,7 @@ export default async function ServicesPage() {
             </div>
             <div className="shrink-0">
               <Link
-                href="/contact"
+                href="/contact?enquiry=services&solution=General+%2F+Multiple+Solutions"
                 className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#080B2E] shadow-sm transition-colors duration-200 hover:bg-orange hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#080B2E]"
               >
                 <span>Contact Us</span>

@@ -53,7 +53,7 @@ export function WhyPartnerTwoColumnGrid() {
               </p>
               <div className="mt-7">
                 <Link
-                  href="/contact"
+                  href="/contact?enquiry=other"
                   className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-xs sm:text-sm font-semibold text-navy transition-colors hover:bg-orange"
                 >
                   <span>Collaborate with us</span>

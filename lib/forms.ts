@@ -3,6 +3,133 @@ import {
   formatPhoneToE164,
   validatePhoneForCountry,
 } from "./phone";
+import { SERVICES } from "./services-data";
+
+export const CONTACT_ENQUIRY_VALUES = [
+  "general_information",
+  "services",
+  "other",
+] as const;
+
+export type ContactEnquiryValue = (typeof CONTACT_ENQUIRY_VALUES)[number];
+
+export const GENERAL_MULTIPLE_SOLUTIONS = "General / Multiple Solutions";
+
+const ENQUIRY_ALIASES: Record<string, ContactEnquiryValue> = {
+  general_information: "general_information",
+  general: "general_information",
+  general_enquiry: "general_information",
+  services: "services",
+  service: "services",
+  solution: "services",
+  solutions: "services",
+  other: "other",
+  collaborate: "other",
+  collaboration: "other",
+  partner: "other",
+  partnerships: "other",
+};
+
+const TOPIC_TO_SOLUTION: Record<string, string> = {
+  erp_implementation: "ERP Solutions",
+  web_app_development: "Web Applications and Business Portals",
+  custom_software: "Custom Software Development",
+  cloud_infrastructure: "Cloud and Infrastructure",
+  testing_maintenance: "Software Testing and Maintenance",
+  medical_coding_billing: "Medical Coding and Billing",
+  healthcare_support: "Healthcare Support",
+  document_processing: "Data Entry and Document Processing",
+  banking_kyc: "Banking KYC Operations",
+  mortgage_processing: "Mortgage Operations",
+  mutual_fund_operations: "Mutual Fund Operations",
+  back_office: "Back Office Support",
+};
+
+function readQueryParam(
+  raw: string | string[] | null | undefined
+): string {
+  const first = Array.isArray(raw) ? raw[0] : raw;
+  return typeof first === "string" ? first.trim() : "";
+}
+
+function matchSolutionOption(candidate: string): string | null {
+  if (!candidate) return null;
+  const lower = candidate.toLowerCase();
+
+  if (lower === GENERAL_MULTIPLE_SOLUTIONS.toLowerCase()) {
+    return GENERAL_MULTIPLE_SOLUTIONS;
+  }
+
+  const fromTopic = TOPIC_TO_SOLUTION[lower];
+  if (fromTopic) return fromTopic;
+
+  for (const svc of SERVICES) {
+    if (
+      svc.title.toLowerCase() === lower ||
+      svc.slug.toLowerCase() === lower
+    ) {
+      return svc.title;
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Resolves initial Contact Us form dropdown values from URL query parameters
+ * while falling back safely to valid options when direct or unknown parameters are passed.
+ */
+export function resolveContactInitialValues(params: {
+  get?: (name: string) => string | null;
+  enquiry?: string | string[];
+  enquiryType?: string | string[];
+  solution?: string | string[];
+  service?: string | string[];
+  topic?: string | string[];
+} | null | undefined): Values {
+  const read = (key: "enquiry" | "enquiryType" | "solution" | "service" | "topic") => {
+    if (!params) return "";
+    if (typeof params.get === "function") {
+      return (params.get(key) ?? "").trim();
+    }
+    return readQueryParam(params[key]);
+  };
+
+  const rawSolution =
+    read("solution") || read("service") || read("topic");
+  const matchedSolution = matchSolutionOption(rawSolution);
+
+  const rawEnquiry = (read("enquiry") || read("enquiryType")).toLowerCase();
+  const mappedEnquiry = ENQUIRY_ALIASES[rawEnquiry];
+
+  let enquiryType: ContactEnquiryValue = "general_information";
+  if (mappedEnquiry) {
+    enquiryType = mappedEnquiry;
+  } else if (matchedSolution) {
+    enquiryType = "services";
+  }
+
+  return matchedSolution
+    ? { enquiryType, solutionInterest: matchedSolution }
+    : { enquiryType };
+}
+
+export function buildContactHref({
+  enquiry,
+  solution,
+  topic,
+}: {
+  enquiry?: ContactEnquiryValue;
+  solution?: string;
+  topic?: string;
+} = {}): string {
+  const sp = new URLSearchParams();
+  if (enquiry) sp.set("enquiry", enquiry);
+  if (topic) sp.set("topic", topic);
+  if (solution) sp.set("solution", solution);
+  const qs = sp.toString();
+  return qs ? `/contact?${qs}` : "/contact";
+}
 
 export type SelectOption = string | { value: string; label: string };
 

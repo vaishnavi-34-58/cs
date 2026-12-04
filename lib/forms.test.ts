@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   type Field,
+  buildContactHref,
   buildPrivacyVerifyPayload,
   buildSubmissionPayload,
   calculateFormProgress,
   normalizeCountryCode,
   normalizePhoneToE164,
   parseBackendFormError,
+  resolveContactInitialValues,
   validate,
   validateNewsletterSubscription,
   validateNewsletterUnsubscribe,
@@ -347,6 +349,69 @@ describe("buildSubmissionPayload() & PrivacyVerify helpers", () => {
         token: "Unsubscribe token is required.",
       });
       expect(validateNewsletterUnsubscribe("valid@example.com", "tok-123")).toEqual({});
+    });
+  });
+
+  describe("resolveContactInitialValues() & buildContactHref()", () => {
+    it("defaults direct Contact visits cleanly to general_information without preselecting a solution", () => {
+      expect(resolveContactInitialValues(undefined)).toEqual({
+        enquiryType: "general_information",
+      });
+      expect(resolveContactInitialValues({ enquiry: "unknown_value" })).toEqual({
+        enquiryType: "general_information",
+      });
+    });
+
+    it("maps Collaborate CTAs to Collaboration & delivery discussion ('other')", () => {
+      expect(resolveContactInitialValues({ enquiry: "other" })).toEqual({
+        enquiryType: "other",
+      });
+      expect(resolveContactInitialValues({ enquiry: "collaborate" })).toEqual({
+        enquiryType: "other",
+      });
+    });
+
+    it("maps Discuss This Service, Solution Contact Us, and topic query params to 'services' and exact solution title", () => {
+      expect(
+        resolveContactInitialValues({
+          enquiry: "services",
+          solution: "ERP Solutions",
+        })
+      ).toEqual({
+        enquiryType: "services",
+        solutionInterest: "ERP Solutions",
+      });
+
+      expect(
+        resolveContactInitialValues({
+          topic: "web_app_development",
+        })
+      ).toEqual({
+        enquiryType: "services",
+        solutionInterest: "Web Applications and Business Portals",
+      });
+
+      expect(
+        resolveContactInitialValues({
+          service: "banking-kyc-operations",
+        })
+      ).toEqual({
+        enquiryType: "services",
+        solutionInterest: "Banking KYC Operations",
+      });
+
+      expect(
+        resolveContactInitialValues(
+          new URLSearchParams("enquiry=services&solution=General+%2F+Multiple+Solutions")
+        )
+      ).toEqual({
+        enquiryType: "services",
+        solutionInterest: "General / Multiple Solutions",
+      });
+
+      expect(
+        buildContactHref({ enquiry: "services", solution: "Custom Software Development" })
+      ).toBe("/contact?enquiry=services&solution=Custom+Software+Development");
     });
   });
 });

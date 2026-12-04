@@ -32,7 +32,7 @@ export function ServicesNewfrontHero() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/contact"
+                href="/contact?enquiry=services&solution=General+%2F+Multiple+Solutions"
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#D8561A] sm:text-sm"
               >
                 <span>Discuss a requirement</span>

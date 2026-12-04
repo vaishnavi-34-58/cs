@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import ContactFormClient from "@/components/ContactFormClient";
 import FormFlow from "@/components/FormFlow";
 import ContactBottomSlot from "@/components/ContactBottomSlot";
 import { getSiteContact } from "@/lib/api";
@@ -120,21 +122,27 @@ export default async function ContactPage() {
       (value) => typeof value === "string" && value.trim().length > 0
     );
 
+  const bottomSlot = hasVerifiedContactDetails ? (
+    <ContactBottomSlot siteContact={siteContactRes} />
+  ) : undefined;
+
   return (
-    <FormFlow
-      formType="contact"
-      submitPath="/api/v1/enquiries/contact"
-      steps={steps}
-      layoutVariant="centered-card"
-      headerTitle="How can we help?"
-      headerDescription="Share your details and project requirements with us. Our team will review your enquiry and get in touch with you."
-      initialValues={{ enquiryType: "general_information" }}
-      submitLabel="Submit"
-      bottomSlot={
-        hasVerifiedContactDetails ? (
-          <ContactBottomSlot siteContact={siteContactRes} />
-        ) : undefined
+    <Suspense
+      fallback={
+        <FormFlow
+          formType="contact"
+          submitPath="/api/v1/enquiries/contact"
+          steps={steps}
+          layoutVariant="centered-card"
+          headerTitle="How can we help?"
+          headerDescription="Share your details and project requirements with us. Our team will review your enquiry and get in touch with you."
+          initialValues={{ enquiryType: "general_information" }}
+          submitLabel="Submit"
+          bottomSlot={bottomSlot}
+        />
       }
-    />
+    >
+      <ContactFormClient steps={steps} bottomSlot={bottomSlot} />
+    </Suspense>
   );
 }

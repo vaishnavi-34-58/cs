@@ -109,9 +109,9 @@ export default function Footer({
 
   return (
     <footer className="border-t border-gray-200 bg-white text-[#080D2E]">
-      <div className="shell py-10 sm:py-12 lg:py-14">
+      <div className="shell pt-6 pb-10 sm:pt-7 sm:pb-12 lg:pt-8 lg:pb-12">
         {/* Top-left company logo aligned with Contact column */}
-        <div className="mb-8 sm:mb-9">
+        <div className="mb-6 sm:mb-7">
           <Link
             href="/"
             aria-label="Coral Swift home"
@@ -129,15 +129,15 @@ export default function Footer({
         </div>
 
         {/* Balanced four-column enterprise layout aligned along a shared heading baseline */}
-        <div className="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-10 md:gap-y-10 lg:flex lg:items-start lg:justify-between lg:gap-10">
+        <div className="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-12 md:gap-y-10 lg:flex lg:items-start lg:justify-between lg:gap-12">
           {/* Column 1: Contact */}
-          <div>
+          <div className="lg:shrink-0">
             <h2 className={FOOTER_HEADING_CLASS}>Contact</h2>
-            <ul className="mt-3.5 space-y-2.5">
+            <ul className="mt-4 space-y-2">
               <li>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-sm sm:text-[13.5px] font-medium text-[#080D2E]/85 transition-colors hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                  className="inline-flex items-center gap-2 py-0.5 text-sm sm:text-[13.5px] font-medium leading-snug text-[#080D2E]/85 transition-colors hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
                 >
                   <ContactIcon kind="chat" className="h-4 w-4 shrink-0 text-orange" />
                   <span>Contact Us</span>
@@ -194,34 +194,45 @@ export default function Footer({
           </div>
 
           {/* Column 2: Solutions (balanced 2-column grid to keep vertical height compact) */}
-          <nav aria-label="Solutions">
-            <h2 className={`${FOOTER_HEADING_CLASS} text-center`}>Solutions</h2>
-            <div className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-1.5">
-              <ul className="space-y-1.5">
-                {solutionsLeft.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={FOOTER_LINK_CLASS}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <ul className="space-y-1.5">
-                {solutionsRight.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={FOOTER_LINK_CLASS}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          <nav aria-label="Solutions" className="min-w-0">
+            <div className="w-full sm:w-fit">
+              <h2 className={`${FOOTER_HEADING_CLASS} text-center`}>Solutions</h2>
+              <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-[auto_auto] sm:gap-x-10">
+                <ul className="space-y-2">
+                  {solutionsLeft.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className={FOOTER_LINK_CLASS}>
+                        {item.href ===
+                        "/services/web-applications-and-business-portals" ? (
+                          <>
+                            Web Applications and{" "}
+                            <br />
+                            Business Portals
+                          </>
+                        ) : (
+                          item.label
+                        )}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="space-y-2">
+                  {solutionsRight.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className={FOOTER_LINK_CLASS}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </nav>
 
           {/* Column 3: Collaborate */}
-          <nav aria-label="Collaborate">
+          <nav aria-label="Collaborate" className="lg:shrink-0">
             <h2 className={FOOTER_HEADING_CLASS}>Collaborate</h2>
-            <ul className="mt-3.5 space-y-1.5">
+            <ul className="mt-4 space-y-2">
               {COLLABORATE_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={FOOTER_LINK_CLASS}>
@@ -233,9 +244,9 @@ export default function Footer({
           </nav>
 
           {/* Column 4: Company */}
-          <nav aria-label="Company">
+          <nav aria-label="Company" className="lg:shrink-0">
             <h2 className={FOOTER_HEADING_CLASS}>Company</h2>
-            <ul className="mt-3.5 space-y-1.5">
+            <ul className="mt-4 space-y-2">
               {COMPANY_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={FOOTER_LINK_CLASS}>
@@ -248,7 +259,7 @@ export default function Footer({
         </div>
 
         {/* Bottom company disclosure bar */}
-        <div className="mt-10 border-t border-gray-200 pt-6">
+        <div className="mt-12 border-t border-gray-200 pt-6 sm:mt-14 sm:pt-7">
           <p className="text-xs sm:text-[13px] font-medium leading-snug text-[#080D2E]/80">
             Officially partnered with{" "}
             <span className="font-semibold text-[#080D2E]">VPD Technologies</span>.

@@ -7,64 +7,49 @@ export function PartnershipsReinhartHero() {
   return (
     <section
       aria-label="Collaboration overview"
-      className="bg-white pb-10 pt-6 sm:pb-14 sm:pt-8 lg:pb-16 lg:pt-10"
+      className="relative flex min-h-[calc(100vh-76px)] items-center overflow-hidden bg-[#080B2E] pt-16 pb-14 text-white sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20"
     >
-      <div className="shell">
-        <div className="relative">
-          {/* Rounded deep navy hero container spanning upper two-column text and upper image half */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 bottom-[16%] rounded-[24px] border border-white/10 bg-[#080B2E] shadow-xl sm:bottom-[26%] sm:rounded-[32px] lg:bottom-[30%]"
-          />
+      {/* Full-width, full-height corporate photograph */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={IMAGES.partnershipsHero.src}
+          alt={IMAGES.partnershipsHero.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center sm:object-[62%_center]"
+        />
+        {/* Deep navy overlay preserving photograph clarity while ensuring strong text contrast */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#080B2E]/60"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#080B2E]/88 via-[#080B2E]/62 to-[#080B2E]/30"
+        />
+      </div>
 
-          <div className="relative z-10 px-6 pt-10 sm:px-10 sm:pt-14 lg:px-14 lg:pt-16">
-            {/* Upper Content Area — Two-Column Layout */}
-            <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start lg:gap-12">
-              <div className="lg:col-span-7">
-                <h1 className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[52px]">
-                  Collaborating for <br />
-                  <span className="text-orange">Stronger Delivery</span>
-                </h1>
-              </div>
+      {/* Left-aligned content vertically positioned slightly below exact midpoint */}
+      <div className="shell relative z-10 w-full">
+        <div className="max-w-xl lg:max-w-2xl">
+          <h1 className="font-bodoni max-w-[14ch] text-4xl font-bold leading-[1.08] tracking-[-0.02em] !text-white sm:text-5xl lg:text-[56px] lg:leading-[1.08] xl:text-[62px]">
+            Collaborating for Stronger Delivery
+          </h1>
 
-              <div className="lg:col-span-5 lg:pt-1">
-                <p className="font-sans text-sm leading-relaxed text-white/80 sm:text-base">
-                  Connecting business requirements with qualified technology and
-                  operations capabilities through structured collaboration.
-                </p>
+          <p className="mt-5 max-w-lg font-sans text-sm leading-relaxed text-white/85 sm:text-base sm:leading-relaxed">
+            Connecting business requirements with qualified technology and
+            operations capabilities through structured collaboration.
+          </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3.5">
-                  <Link
-                    href="#pathways"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded bg-orange px-6 py-2.5 text-xs font-semibold text-navy shadow-md transition-colors hover:bg-white hover:text-navy sm:text-sm"
-                  >
-                    <span>Explore Collaboration</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-
-                  <Link
-                    href="/contact"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-white/30 bg-white/5 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-orange hover:bg-white/10 hover:text-orange sm:text-sm"
-                  >
-                    <span>Collaborate with us</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Large Wide Collaboration Photograph Overlapping Lower Light Backdrop */}
-            <div className="mt-10 sm:mt-12 lg:mt-14">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-navy/10 shadow-[0_24px_60px_rgba(8,11,46,0.16)] sm:aspect-[16/9] sm:rounded-xl lg:aspect-[16/8.2]">
-                <Image
-                  src={IMAGES.partnershipsHero.src}
-                  alt={IMAGES.partnershipsHero.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 94vw, (max-width: 1280px) 92vw, 1200px"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
+          <div className="mt-8">
+            <Link
+              href="#pathways"
+              className="inline-flex min-h-[46px] items-center gap-2.5 rounded-md bg-orange px-6 py-3 text-xs font-semibold text-[#080B2E] shadow-md transition-colors duration-200 hover:bg-white hover:text-[#080B2E] sm:text-sm"
+            >
+              <span>Explore Collaboration</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

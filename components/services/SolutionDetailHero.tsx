@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { buildContactHref } from "@/lib/forms";
 import type { ServiceDetail } from "@/lib/services-data";
 
 interface SolutionDetailHeroProps {
@@ -70,7 +71,10 @@ export function SolutionDetailHero({
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/contact"
+                href={buildContactHref({
+                  enquiry: "services",
+                  solution: service.title,
+                })}
                 className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#9E2414] shadow-md transition-colors duration-200 hover:bg-[#FFF5E0] hover:text-navy"
               >
                 <span>Contact Us</span>

@@ -27,7 +27,7 @@ const CORRIDOR_PANELS: readonly CorridorPanel[] = [
     title: "Entity & Reference Disclosures",
     description:
       "Corporate credentials and project governance records are shared through official business documents when required.",
-    href: "/contact",
+    href: "/contact?enquiry=other",
     ctaLabel: "Contact our team",
     icon: ShieldCheck,
     tone: "orange",

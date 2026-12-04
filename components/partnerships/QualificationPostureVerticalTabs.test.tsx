@@ -42,7 +42,7 @@ describe("QualificationPostureVerticalTabs", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Collaborate on direct delivery/i })
-    ).toHaveAttribute("href", "/contact");
+    ).toHaveAttribute("href", "/contact?enquiry=other");
 
     // Switch to Tab 2: Vendor / Specialist Collaboration
     await user.click(tab2);
@@ -56,6 +56,6 @@ describe("QualificationPostureVerticalTabs", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Collaborate with us/i })
-    ).toHaveAttribute("href", "/contact");
+    ).toHaveAttribute("href", "/contact?enquiry=other");
   });
 });

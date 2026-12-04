@@ -100,7 +100,10 @@ describe("SolutionDetailExperience & SolutionClosingCta", () => {
       expect(heroSection?.querySelectorAll(".rounded-xl")).toHaveLength(0);
       expect(screen.getByRole("link", { name: /Contact Us/i })).toHaveAttribute(
         "href",
-        "/contact"
+        `/contact?${new URLSearchParams({
+          enquiry: "services",
+          solution: service.title,
+        }).toString()}`
       );
       expect(screen.getByRole("link", { name: /Explore capabilities/i })).toHaveAttribute(
         "href",

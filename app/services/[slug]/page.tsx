@@ -108,9 +108,9 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const categoryKey = SERVICE_TO_PROJECT_CATEGORY[service.slug];
-  const enquiryHref = categoryKey
-    ? `/contact?topic=${encodeURIComponent(categoryKey)}`
-    : "/contact";
+  const enquiryHref = `/contact?enquiry=services&${
+    categoryKey ? `topic=${encodeURIComponent(categoryKey)}&` : ""
+  }solution=${encodeURIComponent(service.title)}`;
 
   const heroImage = getServiceImage(service.slug);
   const closingCopy =

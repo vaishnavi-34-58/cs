@@ -46,7 +46,7 @@ describe("CrossBorderDeliveryCorridor", () => {
     ).toHaveLength(1);
     expect(
       screen.getByRole("link", { name: /Contact our team/i })
-    ).toHaveAttribute("href", "/contact");
+    ).toHaveAttribute("href", "/contact?enquiry=other");
     expect(
       screen.queryByRole("link", { name: /Apply as a partner/i })
     ).not.toBeInTheDocument();
