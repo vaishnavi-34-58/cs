@@ -544,7 +544,7 @@ export default function FormFlow({
     if (!isStandalonePage) return receipt;
 
     return (
-      <section className="min-h-screen bg-[radial-gradient(ellipse_at_top,#12184E_0%,#080B2E_60%,#05071F_100%)] py-14 sm:py-20 lg:py-24">
+      <section className="min-h-screen bg-[#080B2E] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[680px] px-5 sm:px-8">
           <div className="rounded-[28px] bg-[#F8F8F5] px-6 py-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:px-12 sm:py-12">
             {receipt}
@@ -752,7 +752,7 @@ export default function FormFlow({
   return (
     <section
       aria-label={headerTitle || "Contact Coral Swift"}
-      className="min-h-screen bg-[radial-gradient(ellipse_at_top,#12184E_0%,#080B2E_60%,#05071F_100%)] py-14 sm:py-20 lg:py-24"
+      className="min-h-screen bg-[#080B2E] py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[680px] px-4 sm:px-8">
         {headerTitle && (

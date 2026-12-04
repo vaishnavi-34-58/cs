@@ -40,16 +40,8 @@ const COLLABORATE_LINKS = [
   { label: "Global delivery model", href: "/collaborate#corridor" },
 ] as const;
 
-const RESOURCES_LINKS = [
-  { label: "Insights", href: "/insights" },
-  { label: "Collaboration Guidelines", href: "/collaboration-guidelines" },
-  { label: "Data Protection Notice", href: "/data-protection" },
-] as const;
-
 const COMPANY_LINKS = [
   { label: "About Coral Swift", href: "/about" },
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms & Conditions", href: "/terms" },
   { label: "Cookie Policy", href: "/cookies" },
 ] as const;
 
@@ -136,10 +128,10 @@ export default function Footer({
           </Link>
         </div>
 
-        {/* Five-column enterprise layout aligned along a shared heading baseline */}
-        <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-12 lg:gap-x-7 lg:gap-y-0">
+        {/* Balanced four-column enterprise layout aligned along a shared heading baseline */}
+        <div className="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-10 md:gap-y-10 lg:flex lg:items-start lg:justify-between lg:gap-10">
           {/* Column 1: Contact */}
-          <div className="lg:col-span-2">
+          <div>
             <h2 className={FOOTER_HEADING_CLASS}>Contact</h2>
             <ul className="mt-3.5 space-y-2.5">
               <li>
@@ -202,12 +194,9 @@ export default function Footer({
           </div>
 
           {/* Column 2: Solutions (balanced 2-column grid to keep vertical height compact) */}
-          <nav
-            aria-label="Solutions"
-            className="sm:col-span-2 md:col-span-2 lg:col-span-4"
-          >
+          <nav aria-label="Solutions">
             <h2 className={`${FOOTER_HEADING_CLASS} text-center`}>Solutions</h2>
-            <div className="mt-3.5 grid grid-cols-2 gap-x-5 gap-y-1.5 sm:gap-x-6">
+            <div className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-1.5">
               <ul className="space-y-1.5">
                 {solutionsLeft.map((item) => (
                   <li key={item.href}>
@@ -230,7 +219,7 @@ export default function Footer({
           </nav>
 
           {/* Column 3: Collaborate */}
-          <nav aria-label="Collaborate" className="lg:col-span-2">
+          <nav aria-label="Collaborate">
             <h2 className={FOOTER_HEADING_CLASS}>Collaborate</h2>
             <ul className="mt-3.5 space-y-1.5">
               {COLLABORATE_LINKS.map((item) => (
@@ -243,22 +232,8 @@ export default function Footer({
             </ul>
           </nav>
 
-          {/* Column 4: Resources */}
-          <nav aria-label="Resources" className="lg:col-span-2">
-            <h2 className={FOOTER_HEADING_CLASS}>Resources</h2>
-            <ul className="mt-3.5 space-y-1.5">
-              {RESOURCES_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={FOOTER_LINK_CLASS}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Column 5: Company */}
-          <nav aria-label="Company" className="lg:col-span-2">
+          {/* Column 4: Company */}
+          <nav aria-label="Company">
             <h2 className={FOOTER_HEADING_CLASS}>Company</h2>
             <ul className="mt-3.5 space-y-1.5">
               {COMPANY_LINKS.map((item) => (

@@ -108,8 +108,8 @@ describe("Footer", () => {
       screen.getByRole("heading", { name: "Collaborate" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Resources" })
-    ).toBeInTheDocument();
+      screen.queryByRole("heading", { name: "Resources" })
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Company" })
     ).toBeInTheDocument();
@@ -126,13 +126,15 @@ describe("Footer", () => {
     expect(
       screen.getByRole("link", { name: "Collaboration overview" })
     ).toHaveAttribute("href", "/collaborate");
-    expect(screen.getByRole("link", { name: "Insights" })).toHaveAttribute(
-      "href",
-      "/insights"
-    );
+    expect(
+      screen.queryByRole("link", { name: "Insights" })
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "About Coral Swift" })
     ).toHaveAttribute("href", "/about");
+    expect(
+      screen.getByRole("link", { name: "Cookie Policy" })
+    ).toHaveAttribute("href", "/cookies");
     // Quick actions strip above footer is completely removed
     expect(
       screen.queryByRole("navigation", { name: "Quick actions" })
@@ -143,16 +145,18 @@ describe("Footer", () => {
     expect(
       screen.queryByRole("link", { name: "Request a Meeting" })
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute(
-      "href",
-      "/privacy"
-    );
     expect(
-      screen.getByRole("link", { name: "Data Protection Notice" })
-    ).toHaveAttribute("href", "/data-protection");
+      screen.queryByRole("link", { name: "Privacy Policy" })
+    ).not.toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Collaboration Guidelines" })
-    ).toHaveAttribute("href", "/collaboration-guidelines");
+      screen.queryByRole("link", { name: "Terms & Conditions" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Data Protection Notice" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Collaboration Guidelines" })
+    ).not.toBeInTheDocument();
 
     // Official partnership statement
     expect(
