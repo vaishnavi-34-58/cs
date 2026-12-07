@@ -103,7 +103,6 @@ describe("Dedicated Partner Application flow & Contact separation", () => {
         layoutVariant="centered-card"
         endpointOverride="https://api.example.test/api/v1/enquiries/partner"
         uploadEndpointOverride="https://api.example.test/api/v1/documents/upload"
-        botTokenOverride="bot-tok-123"
       />
     );
 

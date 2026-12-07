@@ -116,7 +116,6 @@ describe("FormFlow", () => {
         submitPath="/api/v1/enquiries/contact"
         steps={singleSteps}
         endpointOverride="https://api.example.test/api/v1/enquiries/contact"
-        botTokenOverride="test-bot-token"
       />
     );
 
@@ -161,26 +160,43 @@ describe("FormFlow", () => {
     });
 
     const submittedBody = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body));
+    const submittedHeaders = fetchSpy.mock.calls[0]?.[1]?.headers as Record<string, string>;
+    expect(submittedHeaders["X-Bot-Token"]).toBeUndefined();
     expect(submittedBody.phone).toBe("+6561234567");
     expect(submittedBody.country).toBe("IN");
   });
 
-  it("shows honest blocked state and preserves answers when bot verification is unconfigured", async () => {
+  it("renders no Turnstile widget and preserves answers on backend 403/error responses", async () => {
     const user = userEvent.setup();
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          success: false,
+          message: "Bot check failed",
+          error: { code: "BOT_CHECK_FAILED", details: [] },
+        }),
+        { status: 403, headers: { "content-type": "application/json" } }
+      )
+    );
+
     render(
       <FormFlow
         formType="contact"
         submitPath="/api/v1/enquiries/contact"
         steps={singleSteps}
+        endpointOverride="https://api.example.test/api/v1/enquiries/contact"
       />
     );
+
+    expect(screen.queryByText(/Anti-Bot Verification/i)).not.toBeInTheDocument();
+    expect(screen.queryByTestId("turnstile-container")).not.toBeInTheDocument();
 
     await fillValidContact(user);
     await user.click(screen.getByRole("button", { name: "Send enquiry" }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Live submission blocked pending anti-bot verification setup."
-    );
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent("Bot check failed (BOT_CHECK_FAILED)");
+    });
     expect(screen.getByLabelText(/Company name/i)).toHaveValue("Northwind Systems");
     expect(screen.queryByText(/submission was received/i)).not.toBeInTheDocument();
   });
@@ -283,7 +299,6 @@ describe("FormFlow", () => {
         submitPath="/api/v1/enquiries/contact"
         steps={singleSteps}
         endpointOverride="https://api.example.test/api/v1/enquiries/contact"
-        botTokenOverride="test-bot-token"
       />
     );
 
@@ -342,7 +357,6 @@ describe("FormFlow", () => {
         steps={privacySteps}
         submitLabel="Submit privacy request"
         endpointOverride="https://api.example.test/api/v1/privacy/requests"
-        botTokenOverride="bot-tok"
       />
     );
 
@@ -428,7 +442,6 @@ describe("FormFlow", () => {
         headerDescription="Share your details and project requirements with us."
         submitLabel="Submit"
         endpointOverride="https://api.example.test/api/v1/enquiries/contact"
-        botTokenOverride="bot-tok"
       />
     );
 

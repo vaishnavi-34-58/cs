@@ -117,7 +117,7 @@ describe("lib/api", () => {
     }
   });
 
-  it("handles newsletter subscribe and unsubscribe with X-Bot-Token header cleanly", async () => {
+  it("handles newsletter subscribe and unsubscribe without X-Bot-Token header", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       new Response(
         JSON.stringify({
@@ -132,7 +132,7 @@ describe("lib/api", () => {
 
     const subRes = await subscribeNewsletter(
       { email: "partner@example.com", consent: true },
-      { botToken: "turnstile-tok-1", baseUrl: "https://api.example.test" }
+      { baseUrl: "https://api.example.test" }
     );
 
     expect(subRes.ok).toBe(true);
@@ -142,7 +142,7 @@ describe("lib/api", () => {
 
     const [subUrl, subInit] = fetchSpy.mock.calls[0];
     expect(subUrl).toBe("https://api.example.test/api/v1/newsletter/subscribe");
-    expect((subInit?.headers as Record<string, string>)["X-Bot-Token"]).toBe("turnstile-tok-1");
+    expect((subInit?.headers as Record<string, string>)["X-Bot-Token"]).toBeUndefined();
     expect(JSON.parse(String(subInit?.body))).toEqual({
       email: "partner@example.com",
       consent: true,
@@ -162,7 +162,7 @@ describe("lib/api", () => {
 
     const unsubRes = await unsubscribeNewsletter(
       { email: "partner@example.com", token: "tok-12345678" },
-      { botToken: "turnstile-tok-2", baseUrl: "https://api.example.test" }
+      { baseUrl: "https://api.example.test" }
     );
     expect(unsubRes.ok).toBe(true);
   });

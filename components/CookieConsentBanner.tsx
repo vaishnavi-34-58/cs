@@ -80,10 +80,10 @@ export default function CookieConsentBanner() {
           <div className="mt-4 border-t border-navy/10 pt-3.5 text-xs leading-relaxed text-navy2">
             <p className="font-semibold text-navy">Cookie Preference Summary</p>
             <p className="mt-1">
-              Strictly necessary security verification (Cloudflare Turnstile on
-              interactive forms) remains active when submitting forms. Optional
-              analytics and non-essential storage remain disabled unless you
-              select <span className="font-semibold text-navy">Accept All</span>.
+              Essential website functionality remains active when browsing and
+              submitting forms. Optional analytics and non-essential storage
+              remain disabled unless you select{" "}
+              <span className="font-semibold text-navy">Accept All</span>.
             </p>
           </div>
         )}

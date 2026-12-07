@@ -273,9 +273,6 @@ describe("buildSubmissionPayload() & PrivacyVerify helpers", () => {
     );
 
     expect(
-      parseBackendFormError("contact", { code: "BOT_CHECK_FAILED" }, 403).summaryMessage
-    ).toBe("Please complete the verification and try again.");
-    expect(
       parseBackendFormError(
         "contact",
         { message: "Origin not permitted", error: { code: "CORS_FORBIDDEN" } },
@@ -285,10 +282,10 @@ describe("buildSubmissionPayload() & PrivacyVerify helpers", () => {
     expect(
       parseBackendFormError(
         "contact",
-        { message: "Token expired on Cloudflare", error: { code: "BOT_CHECK_FAILED" } },
+        { message: "Bot check failed", error: { code: "BOT_CHECK_FAILED" } },
         403
       ).summaryMessage
-    ).toBe("Token expired on Cloudflare Please complete the verification and try again.");
+    ).toBe("Bot check failed (BOT_CHECK_FAILED)");
   });
 
   describe("calculateFormProgress() & newsletter validators", () => {

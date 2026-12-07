@@ -26,11 +26,6 @@ import {
   type SubmissionOut,
 } from "@/lib/api";
 import {
-  TurnstileWidget,
-  type TurnstileRef,
-  TURNSTILE_SITE_KEY,
-} from "@/components/TurnstileWidget";
-import {
   type ClientReferenceValue,
   type Field,
   type FieldValue,
@@ -59,7 +54,7 @@ import {
   getCountryDialSpec,
 } from "@/lib/phone";
 
-type Status = "idle" | "submitting" | "success" | "error" | "blocked";
+type Status = "idle" | "submitting" | "success" | "error";
 
 class FormSubmissionError extends Error {
   fieldErrors: Record<string, string>;
@@ -164,7 +159,6 @@ export default function FormFlow({
   initialValues,
   endpointOverride,
   uploadEndpointOverride,
-  botTokenOverride,
   requestTimeoutMs = DEFAULT_TIMEOUT_MS,
 }: {
   formType: PublicFormType;
@@ -189,7 +183,6 @@ export default function FormFlow({
   initialValues?: Values;
   endpointOverride?: string;
   uploadEndpointOverride?: string;
-  botTokenOverride?: string;
   requestTimeoutMs?: number;
 }) {
   const [stepIndex, setStepIndex] = useState(0);
@@ -208,7 +201,6 @@ export default function FormFlow({
   const [copiedRef, setCopiedRef] = useState(false);
   const submitLock = useRef(false);
   const idempotencyKeyRef = useRef<string | null>(null);
-  const turnstileRef = useRef<TurnstileRef>(null);
 
   useEffect(() => {
     if (!initialValues) return;
@@ -267,7 +259,7 @@ export default function FormFlow({
 
   const goToStep = (target: number) => {
     setErrors({});
-    if (status === "error" || status === "blocked") {
+    if (status === "error") {
       setStatus("idle");
       setErrorMessage("");
     }
@@ -344,7 +336,7 @@ export default function FormFlow({
       }
       return copy;
     });
-    if (status === "error" || status === "blocked") {
+    if (status === "error") {
       setStatus("idle");
       setErrorMessage("");
     }
@@ -352,8 +344,7 @@ export default function FormFlow({
 
   async function uploadPendingDocuments(
     purpose: UploadPurpose,
-    uploadUrl: string,
-    botToken?: string
+    uploadUrl: string
   ): Promise<string[]> {
     const fileFields = allFields.filter((f) => f.type === "file");
     const queue: Array<{ field: Field; file: File; cacheKey: string }> = [];
@@ -392,23 +383,6 @@ export default function FormFlow({
       }
 
       const headers: Record<string, string> = { Accept: "application/json" };
-      let fileToken = botToken;
-      if (!fileToken && turnstileRef.current?.isConfigured) {
-        try {
-          setSubmittingPhase(`Verifying anti-bot token for document ${idx + 1}…`);
-          fileToken = await turnstileRef.current.getFreshToken();
-        } catch (err) {
-          throw new FormSubmissionError(
-            err instanceof Error
-              ? err.message
-              : "Failed to obtain Turnstile token for document upload.",
-            403
-          );
-        }
-      }
-      if (fileToken) {
-        headers["X-Bot-Token"] = fileToken;
-      }
 
       const res = await fetchWithTimeout(
         uploadUrl,
@@ -485,17 +459,6 @@ export default function FormFlow({
       return;
     }
 
-    const canSubmitLive =
-      Boolean(endpointOverride) ||
-      Boolean(botTokenOverride) ||
-      Boolean(TURNSTILE_SITE_KEY);
-
-    if (!canSubmitLive) {
-      buildSubmissionPayload(formType, values);
-      setStatus("blocked");
-      return;
-    }
-
     submitLock.current = true;
     setStatus("submitting");
     setErrorMessage("");
@@ -516,7 +479,7 @@ export default function FormFlow({
           : `${API_BASE_URL}/api/v1/documents/upload`);
 
       const documentIds = uploadPurpose
-        ? await uploadPendingDocuments(uploadPurpose, uploadUrl, botTokenOverride)
+        ? await uploadPendingDocuments(uploadPurpose, uploadUrl)
         : [];
 
       const payload = buildSubmissionPayload(formType, values, documentIds);
@@ -532,24 +495,6 @@ export default function FormFlow({
       };
       if (formType !== "privacy-request" && idempotencyKeyRef.current) {
         headers["Idempotency-Key"] = idempotencyKeyRef.current;
-      }
-
-      let submissionToken = botTokenOverride;
-      if (!submissionToken && turnstileRef.current?.isConfigured) {
-        try {
-          setSubmittingPhase("Verifying anti-bot token for submission…");
-          submissionToken = await turnstileRef.current.getFreshToken();
-        } catch (err) {
-          throw new FormSubmissionError(
-            err instanceof Error
-              ? err.message
-              : "Failed to obtain Turnstile token for submission.",
-            403
-          );
-        }
-      }
-      if (submissionToken) {
-        headers["X-Bot-Token"] = submissionToken;
       }
 
       const response = await fetchWithTimeout(
@@ -651,7 +596,6 @@ export default function FormFlow({
     } finally {
       setSubmittingPhase("");
       submitLock.current = false;
-      turnstileRef.current?.reset();
     }
   }
 
@@ -1088,13 +1032,6 @@ export default function FormFlow({
         </div>
       )}
 
-      {(!isMultiStep || isReviewStep) && (
-        <TurnstileWidget
-          ref={turnstileRef}
-          action={formType.replace(/-/g, "_")}
-        />
-      )}
-
       {status === "error" && (
         <div
           role="alert"
@@ -1109,28 +1046,6 @@ export default function FormFlow({
             <p className="mt-0.5 text-navy2">
               {errorMessage ||
                 "Your answers remain preserved above. Check your connection and try again."}
-            </p>
-          </div>
-        </div>
-      )}
-
-      {status === "blocked" && (
-        <div
-          role="alert"
-          className="flex items-start gap-2.5 rounded-md border border-orange/40 bg-[#FFF7F0] px-4 py-3.5 text-sm text-navy"
-        >
-          <div>
-            <p className="font-semibold text-navy">
-              Live submission blocked pending anti-bot verification setup.
-            </p>
-            <p className="mt-1 text-navy2">
-              Your inputs are validated and preserved above. Live transmission
-              requires anti-bot verification and CORS origin approval to be
-              active.{" "}
-              <Link href="/contact#status" className="font-semibold underline">
-                Check existing reference status
-              </Link>
-              .
             </p>
           </div>
         </div>

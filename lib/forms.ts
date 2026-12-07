@@ -971,20 +971,13 @@ export function parseBackendFormError(
         ? rec.message.trim()
         : "";
 
-    if (code === "BOT_CHECK_FAILED") {
-      summaryMessage =
-        serverMessage && !/bot check failed/i.test(serverMessage)
-          ? `${serverMessage} Please complete the verification and try again.`
-          : "Please complete the verification and try again.";
-    } else if (serverMessage) {
+    if (serverMessage) {
       summaryMessage = code ? `${serverMessage} (${code})` : serverMessage;
     }
   }
 
   if (!summaryMessage) {
-    if (code === "BOT_CHECK_FAILED" || (httpStatus === 403 && !code)) {
-      summaryMessage = "Please complete the verification and try again.";
-    } else if (httpStatus === 403) {
+    if (httpStatus === 403) {
       summaryMessage = code ? `Access forbidden (${code}).` : "Access forbidden (HTTP 403).";
     } else if (httpStatus === 409) {
       summaryMessage = "A conflicting or duplicate submission was detected. Review your details or wait briefly before retrying.";

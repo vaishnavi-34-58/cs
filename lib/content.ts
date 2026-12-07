@@ -349,7 +349,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       "Until the final approved legal notice is published, Coral Swift applies strict data minimization across all public web forms. Forms request only business contact and capability details and require explicit user consent before submission.",
     points: [
       "Public enquiry and privacy request forms prohibit submitting personal health records (PHI), payment card data, or personal banking details.",
-      "Where public form intake awaits anti-bot verification setup, no submission data is transmitted over the network.",
+      "Public form submissions transmit directly over HTTPS only when you complete and submit the form.",
       "Supporting corporate credentials and reference records are exchanged only during formal due diligence under mutual confidentiality.",
     ],
     pendingItems: [
@@ -398,7 +398,6 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
           "Our public website uses minimal browser technologies:",
         ],
         bullets: [
-          "Cloudflare Turnstile on interactive form pages for anti-bot security verification.",
           "Temporary in-memory browser state while you complete multi-step forms.",
           "Self-hosted website assets (fonts and icons) served directly from the site.",
         ],
@@ -406,7 +405,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       {
         heading: "3. Essential Security",
         paragraphs: [
-          "Interactive contact and privacy request forms use Cloudflare Turnstile, provided by Cloudflare, Inc. Turnstile helps protect our forms from automated spam and abuse. Because it only runs to verify form submissions you initiate, it operates as an essential security measure rather than a marketing tracker.",
+          "Public forms transmit directly over HTTPS to Coral Swift backend endpoints with standard transport and server-side validation controls.",
         ],
       },
       {
@@ -425,15 +424,14 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       {
         heading: "6. Data and Retention",
         paragraphs: [
-          "When you visit the website, standard hosting infrastructure may process basic network request information (such as IP address and browser details) required to deliver pages reliably. On form pages, Cloudflare Turnstile processes technical challenge signals to issue a single-use verification token sent with your submission.",
-          "Coral Swift stores zero persistent first-party cookies on your device. Hosting logs and Cloudflare security verification processing remain subject to standard operational limits rather than long-term behavioral profiling.",
+          "When you visit the website, standard hosting infrastructure may process basic network request information (such as IP address and browser details) required to deliver pages reliably.",
+          "Coral Swift stores zero persistent first-party cookies on your device, and hosting logs remain subject to standard operational limits rather than long-term behavioral profiling.",
         ],
       },
       {
         heading: "7. Managing Cookies",
         paragraphs: [
           "You can manage, block, or clear cookies and site data at any time through your web browser's privacy settings, or browse using a private window.",
-          "Please note that blocking all scripts or third-party security checks may prevent Cloudflare Turnstile from running, which can stop online forms from submitting.",
         ],
       },
       {

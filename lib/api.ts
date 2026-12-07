@@ -2,9 +2,6 @@ export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL || "https://coralswift-backend.onrender.com"
 ).replace(/\/$/, "");
 
-export const BOT_PROTECTION_ENABLED =
-  process.env.NEXT_PUBLIC_BOT_PROTECTION_ENABLED === "true";
-
 export type ApiSuccess<T> = {
   success: true;
   message: string;
@@ -382,46 +379,34 @@ export async function fetchBackendPost<T>(
 
 export function subscribeNewsletter(
   data: NewsletterIn,
-  options?: { botToken?: string; baseUrl?: string }
+  options?: { baseUrl?: string }
 ) {
-  const headers: Record<string, string> = {};
-  if (options?.botToken) {
-    headers["X-Bot-Token"] = options.botToken;
-  }
   return fetchBackendPost<{ email: string; subscribed: boolean }>(
     "/api/v1/newsletter/subscribe",
     data,
-    { headers, baseUrl: options?.baseUrl }
+    { baseUrl: options?.baseUrl }
   );
 }
 
 export function unsubscribeNewsletter(
   data: UnsubscribeIn,
-  options?: { botToken?: string; baseUrl?: string }
+  options?: { baseUrl?: string }
 ) {
-  const headers: Record<string, string> = {};
-  if (options?.botToken) {
-    headers["X-Bot-Token"] = options.botToken;
-  }
   return fetchBackendPost<null>(
     "/api/v1/newsletter/unsubscribe",
     data,
-    { headers, baseUrl: options?.baseUrl }
+    { baseUrl: options?.baseUrl }
   );
 }
 
 export function submitPrivacyRequest(
   data: PrivacyRequestIn,
-  options?: { botToken?: string; baseUrl?: string }
+  options?: { baseUrl?: string }
 ) {
-  const headers: Record<string, string> = {};
-  if (options?.botToken) {
-    headers["X-Bot-Token"] = options.botToken;
-  }
   return fetchBackendPost<Record<string, string>>(
     "/api/v1/privacy/requests",
     data,
-    { headers, baseUrl: options?.baseUrl }
+    { baseUrl: options?.baseUrl }
   );
 }
 

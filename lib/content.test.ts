@@ -47,7 +47,7 @@ describe("Coral Swift service portfolio & content integrity", () => {
     expect(LEGAL_DOCS.cookies.pendingItems).toEqual([]);
     expect(LEGAL_DOCS.cookies.sections).toHaveLength(10);
     const cookieSerialized = JSON.stringify(LEGAL_DOCS.cookies);
-    expect(cookieSerialized).toContain("Cloudflare Turnstile");
+    expect(cookieSerialized).not.toContain("Cloudflare Turnstile");
     expect(cookieSerialized).toContain("localStorage");
     expect(cookieSerialized).toContain("sessionStorage");
     expect(cookieSerialized).toContain("/privacy");
