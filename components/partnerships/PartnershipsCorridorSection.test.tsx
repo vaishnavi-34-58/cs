@@ -30,8 +30,19 @@ describe("CrossBorderDeliveryCorridor", () => {
     ).not.toBeInTheDocument();
 
     expect(
-      screen.getByRole("heading", { name: "Entity & Reference Disclosures" })
+      screen.getByRole("heading", { name: "Project Scoping & Allocation" })
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Once requirements are understood and scoped, Coral Swift allocates suitable project work to capable delivery teams and coordinates the agreed delivery expectations."
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Entity & Reference Disclosures" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Corporate credentials and project governance records/i)
+    ).not.toBeInTheDocument();
 
     expect(container.querySelectorAll("[data-corridor-card]")).toHaveLength(2);
 

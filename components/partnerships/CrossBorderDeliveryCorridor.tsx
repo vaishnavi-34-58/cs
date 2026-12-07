@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Globe, ShieldCheck, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowRight, Globe, Workflow, type LucideIcon } from "lucide-react";
 
 type CorridorPanel = {
   id: string;
@@ -23,13 +23,13 @@ const CORRIDOR_PANELS: readonly CorridorPanel[] = [
     tone: "navy",
   },
   {
-    id: "entity-reference-disclosures",
-    title: "Entity & Reference Disclosures",
+    id: "project-scoping-allocation",
+    title: "Project Scoping & Allocation",
     description:
-      "Corporate credentials and project governance records are shared through official business documents when required.",
+      "Once requirements are understood and scoped, Coral Swift allocates suitable project work to capable delivery teams and coordinates the agreed delivery expectations.",
     href: "/collaborate/apply",
     ctaLabel: "Collaboration Application",
-    icon: ShieldCheck,
+    icon: Workflow,
     tone: "orange",
   },
 ];
@@ -118,7 +118,7 @@ export function CrossBorderDeliveryCorridor() {
             <ArrowDown className="h-6 w-6" />
           </div>
 
-          {/* Panel 2 — Entity & Reference Disclosures (Orange Outline, open left edge on desktop/tablet) */}
+          {/* Panel 2 — Project Scoping & Allocation (Orange Outline, open left edge on desktop/tablet) */}
           <article
             data-corridor-card={rightPanel.id}
             className="relative flex flex-1 flex-col items-center justify-between rounded-[24px] border-2 border-[#E8681C] px-6 py-9 text-center sm:rounded-[28px] sm:px-9 sm:py-10 md:ml-1 md:rounded-l-none md:border-l-0 md:pl-14 lg:px-12 lg:pl-16"
