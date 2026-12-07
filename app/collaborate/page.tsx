@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PartnershipsReinhartHero } from "@/components/partnerships/PartnershipsReinhartHero";
 import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBorderDeliveryCorridor";
+import { OurCollaboratorsSection } from "@/components/partnerships/OurCollaboratorsSection";
 import { QualificationPostureVerticalTabs } from "@/components/partnerships/QualificationPostureVerticalTabs";
 import { WhyPartnerTwoColumnGrid } from "@/components/partnerships/WhyPartnerTwoColumnGrid";
 import { MediaTile } from "@/components/media";
@@ -63,6 +64,8 @@ export default function CollaboratePage() {
       </section>
 
       <QualificationPostureVerticalTabs />
+
+      <OurCollaboratorsSection />
 
       <WhyPartnerTwoColumnGrid />
 
