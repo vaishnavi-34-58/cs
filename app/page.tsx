@@ -6,6 +6,7 @@ import { AccountabilityPanels } from "@/components/AccountabilityPanels";
 import { ItSolutionsCarousel } from "@/components/ItSolutionsCarousel";
 import { NonItServicesCarousel } from "@/components/NonItServicesCarousel";
 import { OpportunityPanels } from "@/components/OpportunityPanels";
+import { HomeCollaboratorsMarquee } from "@/components/HomeCollaboratorsMarquee";
 import { HomeHero } from "@/components/HomeHero";
 import { Cta } from "@/components/ui";
 import { getProjectCategories } from "@/lib/api";
@@ -280,6 +281,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeCollaboratorsMarquee />
 
       {/* Collaboration models: minimal 2-column horizontal elevated cards */}
       <section className="bg-warm">
