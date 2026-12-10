@@ -3,6 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Header from "./Header";
 import Footer from "./Footer";
+import ContactBottomSlot from "./ContactBottomSlot";
 
 afterEach(cleanup);
 
@@ -191,8 +192,15 @@ describe("Footer", () => {
       screen.queryByText(/© Coral Swift\. All rights reserved\./i)
     ).not.toBeInTheDocument();
 
-    // When /api/v1/site/contact is empty or omitted, no empty contact box appears
-    expect(screen.queryByLabelText("Contact information")).not.toBeInTheDocument();
+    // Default confirmed business email and phone render cleanly with clickable links
+    const defaultInfo = screen.getByLabelText("Contact information");
+    expect(defaultInfo).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "info@coralswift.com" })
+    ).toHaveAttribute("href", "mailto:info@coralswift.com");
+    expect(
+      screen.getByRole("link", { name: "+1 412-491-8810" })
+    ).toHaveAttribute("href", "tel:+14124918810");
   });
 
   it("renders CMS contact details in Footer when populated and handles empty data gracefully", () => {
@@ -270,6 +278,17 @@ describe("Footer", () => {
     expect(
       screen.getByRole("link", { name: "ERP Modernization CMS" })
     ).toBeInTheDocument();
+  });
+
+  it("renders confirmed clickable mailto and tel links in ContactBottomSlot", () => {
+    render(<ContactBottomSlot />);
+
+    expect(
+      screen.getByRole("link", { name: "info@coralswift.com" })
+    ).toHaveAttribute("href", "mailto:info@coralswift.com");
+    expect(
+      screen.getByRole("link", { name: "+1 412-491-8810" })
+    ).toHaveAttribute("href", "tel:+14124918810");
   });
 });
 

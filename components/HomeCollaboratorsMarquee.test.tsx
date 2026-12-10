@@ -45,6 +45,9 @@ describe("HomeCollaboratorsMarquee", () => {
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     }
 
+    // No unapproved third-party logo images rendered
+    expect(container.querySelectorAll("img")).toHaveLength(0);
+
     // Marquee classes for smooth scrolling & hover-pause present
     expect(container.querySelector(".collaborator-marquee-group")).not.toBeNull();
     expect(container.querySelector(".animate-collaborator-marquee")).not.toBeNull();

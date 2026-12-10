@@ -206,7 +206,7 @@ export const PARTNER_APPLICATION_STEPS: Step[] = [
           {
             value: "direct_project_engagement",
             label: "Direct Project Engagement",
-            badge: "₹2 Cr+ & 50+ Staff Benchmark",
+            badge: "Full Project Delivery",
             description:
               "Manage end-to-end international client projects from requirement confirmation to final milestone handover under direct Coral Swift coordination.",
           },
@@ -303,7 +303,7 @@ export const PARTNER_APPLICATION_STEPS: Step[] = [
         maxFiles: 3,
         span: 2,
         evidenceCategory: "operating_history",
-        help: "Incorporation timeline or 3+ year operating track record document.",
+        help: "Incorporation timeline or company operating history document.",
       },
       {
         name: "employee_strength_doc",

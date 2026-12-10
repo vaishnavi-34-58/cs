@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 import { getSiteContact } from "@/lib/api";
 import { getPublishedCmsList } from "@/lib/cms";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 const plusJakartaSans = localFont({
   src: [
@@ -45,8 +46,6 @@ const plusJakartaSans = localFont({
   ],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -73,14 +72,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Coral Swift",
     locale: "en_US",
-    images: [
-      {
-        url: "/logo.png",
-        width: 749,
-        height: 556,
-        alt: "Coral Swift Technologies",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary",

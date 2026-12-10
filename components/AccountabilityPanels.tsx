@@ -41,7 +41,11 @@ export function AccountabilityPanels({
             key={item.title}
             onMouseEnter={() => setHoveredIndex(idx)}
             onFocus={() => setHoveredIndex(idx)}
-            onBlur={() => setHoveredIndex(null)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setHoveredIndex(null);
+              }
+            }}
             className={`group relative isolate flex flex-col justify-end overflow-hidden bg-navy text-white transition-all duration-500 ease-in-out ${
               expanded
                 ? "min-h-[300px] md:min-h-0 md:flex-[2]"

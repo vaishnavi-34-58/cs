@@ -43,7 +43,7 @@ export function CrossBorderDeliveryCorridor() {
     <section
       id="corridor"
       aria-label="Global delivery model"
-      className="border-t border-navy/10 bg-[#F4F5F7] py-14 text-navy sm:py-16 lg:py-20"
+      className="scroll-mt-24 border-t border-navy/10 bg-[#F4F5F7] py-14 text-navy sm:py-16 lg:py-20"
     >
       <div className="shell mx-auto max-w-6xl">
         {/* Section Header */}

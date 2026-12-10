@@ -180,7 +180,11 @@ export default function EnquiryStatusLookup({
             htmlFor="lookup-ref"
             className="block text-sm font-medium text-navy"
           >
-            Reference number <span className="text-[#D8561A]">*</span>
+            Reference number{" "}
+            <span className="text-[#D8561A]" aria-hidden="true">
+              *
+            </span>
+            <span className="sr-only"> (required)</span>
           </label>
           <input
             id="lookup-ref"

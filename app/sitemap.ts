@@ -2,10 +2,14 @@ import type { MetadataRoute } from "next";
 import { getContentSitemap } from "@/lib/api";
 import { LEGAL_DOCS } from "@/lib/content";
 import { SERVICES } from "@/lib/services-data";
-
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-).replace(/\/$/, "");
+import {
+  getAvailableProjects,
+  getCaseStudies,
+  getCertifications,
+  getLeadershipMembers,
+  getSecurityItems,
+} from "@/lib/site-sections";
+import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
@@ -16,6 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/services",
     "/collaborate",
     "/collaborate/apply",
+    "/projects",
+    "/certifications",
+    "/case-studies",
+    "/leadership",
+    "/security",
     "/strategic-discussions",
     "/insights",
     "/contact",
@@ -45,7 +54,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.4,
   }));
 
-  const cmsRes = await getContentSitemap();
+  const [cmsRes, projectsRes, certsRes, caseStudiesRes, leadershipRes, securityRes] =
+    await Promise.all([
+      getContentSitemap(),
+      getAvailableProjects({ page: 1, page_size: 100 }),
+      getCertifications({ page: 1, page_size: 100 }),
+      getCaseStudies({ page: 1, page_size: 100 }),
+      getLeadershipMembers({ page: 1, page_size: 100 }),
+      getSecurityItems({ page: 1, page_size: 100 }),
+    ]);
+
   const cmsRoutes =
     cmsRes.ok && Array.isArray(cmsRes.data)
       ? cmsRes.data
@@ -62,5 +80,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           }))
       : [];
 
-  return [...staticRoutes, ...serviceRoutes, ...legalRoutes, ...cmsRoutes];
+  const toDynamicRoutes = (
+    prefix: string,
+    items: Array<{ slug: string; published_at?: string | null }> | null | undefined
+  ) =>
+    Array.isArray(items)
+      ? items
+          .filter((i) => typeof i.slug === "string" && i.slug.trim())
+          .map((i) => ({
+            url: `${SITE_URL}${prefix}/${encodeURIComponent(i.slug)}`,
+            lastModified: i.published_at ? new Date(i.published_at) : now,
+            changeFrequency: "weekly" as const,
+            priority: 0.7,
+          }))
+      : [];
+
+  const dynamicSectionRoutes = [
+    ...toDynamicRoutes("/projects", projectsRes.ok ? projectsRes.data : null),
+    ...toDynamicRoutes("/certifications", certsRes.ok ? certsRes.data : null),
+    ...toDynamicRoutes("/case-studies", caseStudiesRes.ok ? caseStudiesRes.data : null),
+    ...toDynamicRoutes("/leadership", leadershipRes.ok ? leadershipRes.data : null),
+    ...toDynamicRoutes("/security", securityRes.ok ? securityRes.data : null),
+  ];
+
+  return [
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...legalRoutes,
+    ...cmsRoutes,
+    ...dynamicSectionRoutes,
+  ];
 }

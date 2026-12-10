@@ -5,7 +5,9 @@ import { COLLABORATORS, OurCollaboratorsSection } from "./OurCollaboratorsSectio
 describe("OurCollaboratorsSection", () => {
   it("renders heading, description, and all seven confirmed collaborators with official external links", () => {
     cleanup();
-    render(<OurCollaboratorsSection />);
+    const { container } = render(<OurCollaboratorsSection />);
+
+    expect(container.querySelectorAll("img")).toHaveLength(0);
 
     expect(
       screen.getByRole("heading", { level: 2, name: "Our Collaborators" })

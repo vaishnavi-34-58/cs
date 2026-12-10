@@ -134,7 +134,7 @@ function ShowcaseTileMedia({
 }
 
 /**
- * Split-screen Home hero pairing CoralSwift's editorial positioning and CTAs
+ * Split-screen Home hero pairing Coral Swift's editorial positioning and CTAs
  * on the left with a multi-column vertical capability showcase on the right.
  */
 export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
@@ -145,7 +145,7 @@ export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
     : "with Delivery Excellence";
   const supportingText =
     cmsHero?.supportingText ||
-    "CoralSwift connects project requirements with delivery expertise through strategic collaboration.";
+    "Coral Swift connects project requirements with delivery expertise through strategic collaboration.";
   const primaryCta = cmsHero?.primaryCta ?? {
     label: "Discuss a Project",
     href: "/contact?enquiry=services&solution=General+%2F+Multiple+Solutions",
@@ -177,14 +177,14 @@ export function HomeHero({ cmsHero }: { cmsHero?: CmsHeroData | null } = {}) {
 
   return (
     <section
-      aria-label="CoralSwift Overview"
+      aria-label="Coral Swift Overview"
       className="bg-[#080B2E] px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8"
     >
       <div className="mx-auto max-w-[1380px] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_24px_64px_rgba(0,0,0,0.35)] sm:rounded-3xl">
         <div className="grid grid-cols-1 items-stretch lg:grid-cols-[minmax(0,56%)_minmax(0,44%)] xl:grid-cols-[minmax(0,58%)_minmax(0,42%)]">
           {/* Left Side (~56-58%): Expanded static editorial heading, supporting copy, and primary CTAs */}
           <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-16 xl:px-16">
-            <h1 className="font-heading text-[2.15rem] font-bold leading-[1.06] tracking-[-0.03em] text-navy sm:text-[2.85rem] lg:text-[3.2rem] xl:text-[3.7rem]">
+            <h1 className="font-heading text-[2.15rem] font-bold leading-[1.1] tracking-[-0.03em] text-navy sm:text-[2.85rem] sm:leading-[1.08] lg:text-[3.2rem] xl:text-[3.7rem]">
               <span className="block">{headlineLine1}</span>
               {headlineLine2 && (
                 <span className="mt-1.5 block bg-gradient-to-r from-[#D8561A] via-[#C83B38] to-[#BC206B] bg-clip-text text-transparent">

@@ -27,13 +27,13 @@ const BENEFITS = [
   },
   {
     icon: TrendingUp,
-    title: "Dependable Work & Long-Term Growth",
+    title: "Structured Long-Term Collaboration",
   },
 ] as const;
 
 export function WhyPartnerTwoColumnGrid() {
   return (
-    <section id="why-collaborate" className="bg-[#FAFBFD] py-10 sm:py-12 lg:py-14">
+    <section id="why-collaborate" className="scroll-mt-24 bg-[#FAFBFD] py-10 sm:py-12 lg:py-14">
       <div className="shell">
         <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#080B2E] p-8 sm:p-10 lg:p-12 shadow-2xl">
           {/* Subtle atmospheric ambient glow */}

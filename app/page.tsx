@@ -8,9 +8,14 @@ import { NonItServicesCarousel } from "@/components/NonItServicesCarousel";
 import { OpportunityPanels } from "@/components/OpportunityPanels";
 import { HomeCollaboratorsMarquee } from "@/components/HomeCollaboratorsMarquee";
 import { HomeHero } from "@/components/HomeHero";
+import { CompanyStatisticsSection } from "@/components/dynamic/CompanyStatisticsSection";
 import { Cta } from "@/components/ui";
 import { getProjectCategories } from "@/lib/api";
 import { getPublishedCmsItem, getPublishedCmsList, parseCmsHero } from "@/lib/cms";
+import {
+  getCompanyStatistics,
+  hasNonEmptyStatisticValue,
+} from "@/lib/site-sections";
 import {
   OPPS,
   PATHWAYS,
@@ -18,6 +23,7 @@ import {
   PROJECT_CATEGORY_META,
 } from "@/lib/content";
 import { IMAGES } from "@/lib/images";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import {
   IT_SERVICES,
   NON_IT_SERVICES,
@@ -37,6 +43,7 @@ export const metadata: Metadata = {
     description:
       "International IT and business operations solutions built on clear standards, transparent agreements, and dependable delivery.",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -44,22 +51,28 @@ export const metadata: Metadata = {
 const CORRIDOR = [
   {
     step: "01",
-    region: "International markets",
-    title: "Project needs & requirements",
+    region: "Client Requirements",
+    title: "Clients share requirements",
+    summary:
+      "Clients share software, infrastructure, or operational requirements, goals, and delivery timelines with Coral Swift.",
     href: "/contact",
     cta: "Discuss a requirement",
   },
   {
     step: "02",
-    region: "Coral Swift operating core",
-    title: "Review, matching & quality checks",
+    region: "Coral Swift Coordination",
+    title: "Scoping, team selection & oversight",
+    summary:
+      "Coral Swift understands and scopes requirements, selects suitable delivery teams, and coordinates agreed quality expectations.",
     href: "/collaborate",
     cta: "How we work",
   },
   {
     step: "03",
-    region: "Global delivery teams",
-    title: "Qualified delivery teams",
+    region: "Delivery Team Execution",
+    title: "Aligned project delivery",
+    summary:
+      "Assigned engineering and operations teams execute scoped work packages against agreed milestones and standards.",
     href: "/collaborate#pathways",
     cta: "Explore collaboration",
   },
@@ -104,11 +117,16 @@ const PATHWAY_IMAGES: Record<string, { src: string; alt: string }> = {
 };
 
 export default async function HomePage() {
-  const [categoriesRes, heroList, publishedServices] = await Promise.all([
+  const [categoriesRes, heroList, publishedServices, statsRes] = await Promise.all([
     getProjectCategories(),
     getPublishedCmsList("hero"),
     getPublishedCmsList("service"),
+    getCompanyStatistics({ page: 1, page_size: 8 }, { revalidate: 60 }),
   ]);
+  const validStats =
+    statsRes.ok && Array.isArray(statsRes.data)
+      ? statsRes.data.filter(hasNonEmptyStatisticValue)
+      : [];
   const ctaLeftImage = getServiceImage("custom-software-development");
   const ctaTopRightImage = getServiceImage("erp-solutions");
   const ctaBottomRightImage = getServiceImage("banking-kyc-operations");
@@ -137,7 +155,7 @@ export default async function HomePage() {
         .map((item) => {
           const meta = PROJECT_CATEGORY_META[item.value];
           return {
-            domain: item.group === "it" ? "IT" : "Non-IT operations",
+            domain: item.group === "it" ? "IT" : "Non-IT Operations",
             title: meta?.title ?? item.value,
             scope: meta?.scope ?? item.label_note,
             serviceSlug: meta?.serviceSlug ?? "erp-solutions",
@@ -177,6 +195,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <CompanyStatisticsSection initialItems={validStats} hideWhenEmpty />
+
       {/* Delivery corridor: full-width dark global network & three-stage path */}
       <section className="relative isolate overflow-hidden bg-[#061028] py-10 text-white sm:py-12 lg:py-14">
         <Image
@@ -196,6 +216,9 @@ export default async function HomePage() {
             <h2 className="text-balance font-heading text-3xl font-bold leading-tight tracking-tight !text-white sm:text-4xl lg:text-[42px]">
               A clear, dependable path from project need to delivery
             </h2>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-orange sm:text-sm">
+              Client &rarr; Coral Swift &rarr; Delivery Team
+            </p>
           </div>
 
           <div className="mt-8 sm:mt-10 grid grid-cols-1 divide-y divide-white/15 md:grid-cols-3 md:divide-x md:divide-y-0 md:divide-white/20">
@@ -211,8 +234,11 @@ export default async function HomePage() {
                   <h3 className="mt-3 font-heading text-xs font-bold uppercase tracking-[0.16em] !text-white sm:text-[13px]">
                     {node.region}
                   </h3>
-                  <p className="mt-3 max-w-[230px] text-base font-medium leading-snug text-white/95 sm:text-lg">
+                  <p className="mt-2.5 max-w-[240px] text-base font-semibold leading-snug text-white sm:text-lg">
                     {node.title}
+                  </p>
+                  <p className="mt-2 max-w-[260px] text-xs leading-relaxed text-white/80 sm:text-[13px]">
+                    {node.summary}
                   </p>
                 </div>
 

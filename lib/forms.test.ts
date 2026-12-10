@@ -418,6 +418,28 @@ describe("buildSubmissionPayload() & PrivacyVerify helpers", () => {
       });
 
       expect(
+        resolveContactInitialValues({
+          topic: "back_office",
+        })
+      ).toEqual({
+        enquiryType: "services",
+        solutionInterest: "Back-office Support",
+      });
+
+      expect(
+        buildSubmissionPayload("contact", {
+          firstName: "Alex",
+          lastName: "Morgan",
+          email: "alex@example.com",
+          phone: "5552345678",
+          enquiryType: "general_information",
+          solutionInterest: "ERP Solutions",
+          message: "General partnership question.",
+          consent: true,
+        }).message
+      ).toBe("General partnership question.");
+
+      expect(
         buildContactHref({ enquiry: "services", solution: "Custom Software Development" })
       ).toBe("/contact?enquiry=services&solution=Custom+Software+Development");
     });

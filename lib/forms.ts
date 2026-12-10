@@ -67,7 +67,7 @@ const TOPIC_TO_SOLUTION: Record<string, string> = {
   banking_kyc: "Banking KYC Operations",
   mortgage_processing: "Mortgage Operations",
   mutual_fund_operations: "Mutual Fund Operations",
-  back_office: "Back Office Support",
+  back_office: "Back-office Support",
 };
 
 function readQueryParam(
@@ -699,7 +699,9 @@ export function buildSubmissionPayload(
         .join(" ");
       const fullName = combinedName || String(values.contact ?? "").trim();
       const rawMessage = String(values.message ?? "").trim();
-      const solutionInterest = cleanOptString(values.solutionInterest);
+      const enquiryType = String(values.enquiryType ?? "general_information");
+      const solutionInterest =
+        enquiryType === "services" ? cleanOptString(values.solutionInterest) : null;
       const enrichedMessage = solutionInterest
         ? `Solution area: ${solutionInterest}\n\n${rawMessage}`
         : rawMessage;
@@ -712,7 +714,7 @@ export function buildSubmissionPayload(
         company_name: cleanOptString(values.company),
         lead_source: "public_website",
         privacy_consent: values.consent === true,
-        enquiry_type: String(values.enquiryType ?? "general_information"),
+        enquiry_type: enquiryType,
         message: enrichedMessage,
       };
     }

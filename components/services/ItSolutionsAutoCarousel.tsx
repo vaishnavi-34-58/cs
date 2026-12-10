@@ -5,10 +5,10 @@ import { useEffect, useRef } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Database,
   Globe,
   Layers,
   Layout,
+  RefreshCw,
   Shield,
   ShieldCheck,
 } from "lucide-react";
@@ -35,9 +35,9 @@ function getServiceIcon(slug: string) {
       return <Shield className="h-6 w-6" strokeWidth={1.75} />;
     case "cloud-and-infrastructure":
       return <Layers className="h-6 w-6" strokeWidth={1.75} />;
-    case "data-engineering-and-analytics":
-      return <Database className="h-6 w-6" strokeWidth={1.75} />;
-    case "qa-and-software-testing":
+    case "digital-transformation":
+      return <RefreshCw className="h-6 w-6" strokeWidth={1.75} />;
+    case "software-testing-and-maintenance":
     default:
       return <ShieldCheck className="h-6 w-6" strokeWidth={1.75} />;
   }

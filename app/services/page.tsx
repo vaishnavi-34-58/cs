@@ -8,6 +8,7 @@ import { HealthcareAngledPanels } from "@/components/services/HealthcareAngledPa
 import { DocumentProcessingTwoColumnCards } from "@/components/services/DocumentProcessingTwoColumnCards";
 import { getPublishedCmsList } from "@/lib/cms";
 import { IT_SERVICES, SERVICES } from "@/lib/services-data";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     description:
       "6 IT engineering fields, 7 business operations workflows, and clear delivery management.",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

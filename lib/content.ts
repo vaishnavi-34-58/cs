@@ -46,6 +46,11 @@ export const COLLABORATE_MENU = [
     description: "How international demand is scoped and allocated to capable teams.",
   },
   {
+    href: "/projects",
+    label: "Available Projects",
+    description: "Browse published project briefs open for qualified delivery teams.",
+  },
+  {
     href: "/collaborate/apply",
     label: "Collaboration Application",
     description: "Submit your company profile, capabilities, and supporting documents.",
@@ -57,7 +62,7 @@ export const PILLARS = [
     eyebrow: "Client Delivery",
     title: "Project Solutions",
     description:
-      "We help international businesses define their software, cloud, and operational needs, match them with verified teams, and oversee delivery from start to finish.",
+      "We help businesses clarify their software, cloud, and operational requirements, assign suitable delivery teams, and coordinate work from scoping to handover.",
     href: "/services",
     cta: "Explore all solutions",
   },
@@ -65,7 +70,7 @@ export const PILLARS = [
     eyebrow: "Delivery Collaboration",
     title: "Structured Collaboration",
     description:
-      "We review and coordinate experienced engineering and back-office organizations so international projects are delivered with dependable quality.",
+      "Specialist engineering and back-office organizations work within clear engagement tracks aligned to domain capabilities and agreed expectations.",
     href: "/collaborate",
     cta: "Explore collaboration tracks",
   },
@@ -73,7 +78,7 @@ export const PILLARS = [
     eyebrow: "Clear Governance",
     title: "Open & Dependable Operations",
     description:
-      "Clear contracts, transparent pricing, regular progress reports, and strict quality checks ensure every project delivers real value.",
+      "Written scopes, transparent commercial terms, milestone checkpoints, and regular progress reviews keep delivery aligned for both clients and teams.",
     href: "/about",
     cta: "Learn how we work",
   },
@@ -198,10 +203,10 @@ export const PATHWAYS = [
     tag: "",
     title: "Direct project delivery",
     description:
-      "For financially sound delivery organizations meeting our baseline revenue and team size criteria, ready to manage and deliver full client projects.",
+      "For established delivery organizations with end-to-end engineering or operations capability ready to manage complete client projects.",
     href: "/collaborate/apply?pathway=direct_project_engagement",
     cta: "Collaborate on direct delivery",
-    criteriaNote: "Baseline criteria apply",
+    criteriaNote: "End-to-end delivery track",
   },
   {
     key: "vendor_subcontracting",
@@ -211,42 +216,42 @@ export const PATHWAYS = [
       "For specialized technology or operations teams delivering focused project modules with dependable quality and clear service standards.",
     href: "/collaborate/apply?pathway=vendor_subcontracting",
     cta: "Collaborate with us",
-    criteriaNote: "Domain & SLA approval",
+    criteriaNote: "Specialized module delivery",
   },
 ] as const;
 
 export const OPPS = [
   {
     domain: "IT",
-    title: "Enterprise ERP implementation",
-    scope: "HR systems, finance workflows, process automation, reporting, and enterprise software connections.",
+    title: "Enterprise ERP Implementation",
+    scope: "HRMS, finance, workflow automation, reporting, and enterprise integrations.",
     serviceSlug: "erp-solutions",
   },
   {
     domain: "IT",
-    title: "Web and application development",
-    scope: "Business portals, client web apps, internal dashboards, secure APIs, and ongoing technical support.",
+    title: "Web Applications & Business Portals",
+    scope: "Corporate portals, customer-facing applications, APIs, QA, and support.",
     serviceSlug: "web-applications-and-business-portals",
   },
   {
-    domain: "Non-IT operations",
-    title: "Healthcare operations",
+    domain: "Non-IT Operations",
+    title: "Medical Coding & Billing",
     scope:
-      "Medical coding, billing claims, and administrative paperwork workflows under verified quality standards.",
+      "Coding review, charge verification, claims preparation, and billing queues.",
     serviceSlug: "medical-coding-and-billing",
   },
   {
-    domain: "Non-IT operations",
-    title: "Financial process operations",
+    domain: "Non-IT Operations",
+    title: "Banking KYC Operations",
     scope:
-      "Customer identity checks, mortgage file processing, mutual fund recordkeeping, and daily account balancing.",
+      "Entity KYC documentation review, checklist verification, and refresh queues.",
     serviceSlug: "banking-kyc-operations",
   },
   {
-    domain: "Non-IT operations",
-    title: "High-volume document operations",
+    domain: "Non-IT Operations",
+    title: "Document Processing & Conversion",
     scope:
-      "Data entry, digital conversion, file indexing, multi-pass review, and quality control.",
+      "Digitization, XML conversion, indexing, verification, and quality control.",
     serviceSlug: "data-entry-and-document-processing",
   },
 ] as const;
@@ -367,7 +372,7 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
     points: [
       "Illustrative project categories and service descriptions do not represent binding offers, live tenders, or guaranteed project allocations.",
       "Submitting an online enquiry or consultation request does not establish a commercial contract, vendor agreement, or delivery commitment.",
-      "Proposed eligibility criteria (such as 3 years of operations, 50 personnel, and INR 2 crore annual turnover) are indicative screening inputs subject to business confirmation and formal due diligence.",
+      "Indicative capability inputs and operational profiles submitted on this site are subject to business confirmation and formal due diligence.",
     ],
     pendingItems: [
       "Confirmed contracting legal entity and governing law jurisdiction.",

@@ -96,7 +96,7 @@ describe("HomeHero split-screen showcase", () => {
     ).toHaveTextContent("with Delivery Excellence");
     expect(
       screen.getByText(
-        "CoralSwift connects project requirements with delivery expertise through strategic collaboration."
+        "Coral Swift connects project requirements with delivery expertise through strategic collaboration."
       )
     ).toBeInTheDocument();
 

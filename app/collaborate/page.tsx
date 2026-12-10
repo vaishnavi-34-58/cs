@@ -4,9 +4,12 @@ import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBord
 import { OurCollaboratorsSection } from "@/components/partnerships/OurCollaboratorsSection";
 import { QualificationPostureVerticalTabs } from "@/components/partnerships/QualificationPostureVerticalTabs";
 import { WhyPartnerTwoColumnGrid } from "@/components/partnerships/WhyPartnerTwoColumnGrid";
+import { AvailableProjectsPreviewStrip } from "@/components/dynamic/DynamicSectionPreviews";
 import { MediaTile } from "@/components/media";
 import { PATHWAYS } from "@/lib/content";
 import { IMAGES } from "@/lib/images";
+import { getAvailableProjects } from "@/lib/site-sections";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Collaboration",
@@ -17,6 +20,7 @@ export const metadata: Metadata = {
     description:
       "Structured collaboration tracks connecting international client initiatives with capable delivery teams.",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -25,12 +29,20 @@ const PATHWAY_IMAGES: Record<string, { src: string; alt: string }> = {
   vendor_subcontracting: IMAGES.partnershipVendor,
 };
 
-export default function CollaboratePage() {
+export const revalidate = 60;
+
+export default async function CollaboratePage() {
+  const projectsRes = await getAvailableProjects(
+    { page: 1, page_size: 3 },
+    { revalidate: 60 }
+  );
+  const availableProjects =
+    projectsRes.ok && Array.isArray(projectsRes.data) ? projectsRes.data : [];
   return (
     <>
       <PartnershipsReinhartHero />
 
-      <section id="pathways" className="bg-white">
+      <section id="pathways" className="scroll-mt-24 bg-white">
         <div className="shell pt-4 sm:pt-6 lg:pt-8 pb-10 sm:pb-12 lg:pb-14">
           <div>
             <h2 className="max-w-3xl text-balance text-section-title font-semibold text-navy">
@@ -68,6 +80,8 @@ export default function CollaboratePage() {
       <OurCollaboratorsSection />
 
       <WhyPartnerTwoColumnGrid />
+
+      <AvailableProjectsPreviewStrip projects={availableProjects} />
 
       <CrossBorderDeliveryCorridor />
     </>

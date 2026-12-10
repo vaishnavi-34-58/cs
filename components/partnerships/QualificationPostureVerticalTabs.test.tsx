@@ -38,8 +38,11 @@ describe("QualificationPostureVerticalTabs", () => {
       screen.getByText("End-to-end delivery coordination for established teams.")
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Standard criteria apply: 3\+ operating years, 50\+ staff/i)
+      screen.getByText(/Built for established delivery organizations ready to manage complete client engagements/i)
     ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/3\+ operating years|50\+ staff|INR 2 crore/i)
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Collaborate on direct delivery/i })
     ).toHaveAttribute("href", "/collaborate/apply?pathway=direct_project_engagement");

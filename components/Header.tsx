@@ -289,13 +289,22 @@ export default function Header({
                             <span className="text-muted">
                               Team coordination, quality assurance &amp; governance
                             </span>
-                            <Link
-                              href="/collaborate"
-                              onClick={() => setOpenDropdown(null)}
-                              className="font-semibold text-navy hover:text-magenta"
-                            >
-                              Collaboration model →
-                            </Link>
+                            <div className="flex items-center gap-5">
+                              <Link
+                                href="/case-studies"
+                                onClick={() => setOpenDropdown(null)}
+                                className="font-semibold text-navy hover:text-magenta"
+                              >
+                                Case studies &rarr;
+                              </Link>
+                              <Link
+                                href="/collaborate"
+                                onClick={() => setOpenDropdown(null)}
+                                className="font-semibold text-navy hover:text-magenta"
+                              >
+                                Collaboration model &rarr;
+                              </Link>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -478,7 +487,7 @@ export default function Header({
                     </div>
                     <div>
                       <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-                        Non-IT Operations
+                        Non-IT &amp; Business Operations
                       </p>
                       <ul className="grid gap-1 sm:grid-cols-2">
                         {nonItMenuItems.map((item) => (

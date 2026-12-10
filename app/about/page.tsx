@@ -4,12 +4,26 @@ import { AboutWalkerHero } from "@/components/about/AboutWalkerHero";
 import { AboutPrinciplesCards } from "@/components/about/AboutPrinciplesCards";
 import { FlipDimensionCards } from "@/components/about/FlipDimensionCards";
 import { CrossBorderDeliveryCorridor } from "@/components/partnerships/CrossBorderDeliveryCorridor";
+import { CompanyStatisticsSection } from "@/components/dynamic/CompanyStatisticsSection";
+import { CompanyInfoPanel } from "@/components/dynamic/LeadershipAndCompanySection";
+import {
+  CertificationsPreviewStrip,
+  LeadershipPreviewStrip,
+} from "@/components/dynamic/DynamicSectionPreviews";
 import {
   getPublishedCmsItem,
   parseCmsBodyToSections,
   readCmsString,
   resolveSafeUrl,
 } from "@/lib/cms";
+import {
+  getCertifications,
+  getCompanyInfo,
+  getCompanyStatistics,
+  getLeadershipMembers,
+  hasNonEmptyStatisticValue,
+} from "@/lib/site-sections";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -22,12 +36,31 @@ export const metadata: Metadata = {
     description:
       "A platform built on dependable delivery: connecting international clients with capable delivery teams.",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
 export default async function AboutPage() {
-  const cmsAbout = await getPublishedCmsItem("about", "page");
+  const [cmsAbout, companyInfoRes, statsRes, leadershipRes, certsRes] =
+    await Promise.all([
+      getPublishedCmsItem("about", "page"),
+      getCompanyInfo({ revalidate: 60 }),
+      getCompanyStatistics({ page: 1, page_size: 12 }, { revalidate: 60 }),
+      getLeadershipMembers({ page: 1, page_size: 3 }, { revalidate: 60 }),
+      getCertifications({ page: 1, page_size: 3 }, { revalidate: 60 }),
+    ]);
   const cmsData = cmsAbout?.data ?? undefined;
+  const companyInfo = companyInfoRes.ok ? companyInfoRes.data : null;
+  const stats =
+    statsRes.ok && Array.isArray(statsRes.data)
+      ? statsRes.data.filter(hasNonEmptyStatisticValue)
+      : [];
+  const leaders =
+    leadershipRes.ok && Array.isArray(leadershipRes.data)
+      ? leadershipRes.data
+      : [];
+  const certifications =
+    certsRes.ok && Array.isArray(certsRes.data) ? certsRes.data : [];
   const visionCopy =
     readCmsString(cmsData, "vision") ??
     "A trusted international network for qualified delivery.";
@@ -203,6 +236,16 @@ export default async function AboutPage() {
 
       {/* 7. Cross-Border Delivery Corridor & Transparent Disclosures */}
       <CrossBorderDeliveryCorridor />
+
+      {/* 8. Dynamic Admin-Published Company Info, Statistics, Leadership & Certifications */}
+      <CompanyInfoPanel companyInfo={companyInfo} />
+      <CompanyStatisticsSection
+        initialItems={stats}
+        hideWhenEmpty
+        heading="Company Metrics"
+      />
+      <LeadershipPreviewStrip members={leaders} />
+      <CertificationsPreviewStrip certifications={certifications} />
     </>
   );
 }

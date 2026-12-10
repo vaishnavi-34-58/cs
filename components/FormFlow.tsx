@@ -1152,6 +1152,7 @@ export default function FormFlow({
                 href="/contact"
                 className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/75 hover:text-white"
               >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Back to Contact</span>
               </Link>
             )}
@@ -1160,7 +1161,8 @@ export default function FormFlow({
                 href="/collaborate"
                 className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white/75 hover:text-white"
               >
-                <span>← Back to Collaboration</span>
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Back to Collaboration</span>
               </Link>
             )}
             {headerEyebrow && (
@@ -1711,7 +1713,11 @@ function FieldControl({
                     htmlFor={`${id}-${idx}-name`}
                     className="block text-xs font-semibold text-navy2"
                   >
-                    Contact Name *
+                    Contact Name
+                    <span className="ml-1 font-semibold text-[#D8561A]" aria-hidden="true">
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>
                   </label>
                   <input
                     id={`${id}-${idx}-name`}
@@ -1727,7 +1733,11 @@ function FieldControl({
                     htmlFor={`${id}-${idx}-org`}
                     className="block text-xs font-semibold text-navy2"
                   >
-                    Organization *
+                    Organization
+                    <span className="ml-1 font-semibold text-[#D8561A]" aria-hidden="true">
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>
                   </label>
                   <input
                     id={`${id}-${idx}-org`}
@@ -1743,7 +1753,11 @@ function FieldControl({
                     htmlFor={`${id}-${idx}-contact`}
                     className="block text-xs font-semibold text-navy2"
                   >
-                    Email or Phone *
+                    Email or Phone
+                    <span className="ml-1 font-semibold text-[#D8561A]" aria-hidden="true">
+                      *
+                    </span>
+                    <span className="sr-only"> (required)</span>
                   </label>
                   <input
                     id={`${id}-${idx}-contact`}

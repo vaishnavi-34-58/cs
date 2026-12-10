@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import PartnerApplicationClient from "@/components/PartnerApplicationClient";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Collaboration Application",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     description:
       "Multi-step collaboration application intake for established IT and business operations delivery organizations.",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

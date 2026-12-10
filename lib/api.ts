@@ -18,8 +18,22 @@ export type ApiErrorResponse = {
   };
 };
 
+export type ApiPaginationMeta = {
+  page?: number;
+  page_size?: number;
+  total?: number;
+  pages?: number;
+  [key: string]: unknown;
+};
+
 export type ApiResult<T> =
-  | { ok: true; status: number; data: T; message: string }
+  | {
+      ok: true;
+      status: number;
+      data: T;
+      message: string;
+      meta?: ApiPaginationMeta | null;
+    }
   | { ok: false; status: number; message: string; code?: string };
 
 export type ProjectCategoryItem = {
@@ -174,6 +188,7 @@ export async function fetchBackendGet<T>(
     headers?: Record<string, string>;
     baseUrl?: string;
     timeoutMs?: number;
+    signal?: AbortSignal;
   }
 ): Promise<ApiResult<T>> {
   const isLocalhost =
@@ -186,6 +201,15 @@ export async function fetchBackendGet<T>(
   const url = `${base}${path}`;
   const controller =
     typeof AbortController !== "undefined" ? new AbortController() : null;
+  const externalSignal = options?.signal;
+  const abortFromExternal = () => controller?.abort();
+  if (externalSignal && controller) {
+    if (externalSignal.aborted) {
+      controller.abort();
+    } else {
+      externalSignal.addEventListener("abort", abortFromExternal, { once: true });
+    }
+  }
   const timeoutId =
     controller !== null
       ? setTimeout(() => controller.abort(), options?.timeoutMs ?? 8000)
@@ -240,6 +264,7 @@ export async function fetchBackendGet<T>(
         status: res.status,
         data: apiBody.data,
         message: apiBody.message,
+        meta: (apiBody.meta as ApiPaginationMeta | null | undefined) ?? null,
       };
     }
 
@@ -248,7 +273,15 @@ export async function fetchBackendGet<T>(
       status: res.status || 502,
       message: "Unexpected response format from backend API.",
     };
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && err.name === "AbortError") {
+      return {
+        ok: false,
+        status: 0,
+        message: "Request cancelled or timed out.",
+        code: options?.signal?.aborted ? "ABORTED" : "TIMEOUT",
+      };
+    }
     return {
       ok: false,
       status: 0,
@@ -257,6 +290,9 @@ export async function fetchBackendGet<T>(
     };
   } finally {
     if (timeoutId) clearTimeout(timeoutId);
+    if (externalSignal) {
+      externalSignal.removeEventListener("abort", abortFromExternal);
+    }
   }
 }
 

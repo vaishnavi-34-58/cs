@@ -6,6 +6,7 @@ import { Cta, Note, PageHero, Section } from "@/components/ui";
 import { buildCmsLegalDoc, getPublishedCmsItem } from "@/lib/cms";
 import { IMAGES } from "@/lib/images";
 import { LEGAL_DOCS, type LegalSlug } from "@/lib/content";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import type { Step } from "@/lib/forms";
 
 export const dynamicParams = false;
@@ -35,6 +36,7 @@ export async function generateMetadata({
       title: cmsPage?.og_title?.trim() || `${doc.title} | Coral Swift`,
       description: cmsPage?.og_description?.trim() || doc.summary,
       type: "article",
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

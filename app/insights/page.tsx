@@ -6,6 +6,7 @@ import { Cta, Note, PageHero, Section } from "@/components/ui";
 import { getPublishedContent } from "@/lib/api";
 import { INSIGHTS_TOPICS } from "@/lib/content";
 import { IMAGES } from "@/lib/images";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     description:
       "Articles and resource briefs will be published here once reviewed and approved for publication.",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

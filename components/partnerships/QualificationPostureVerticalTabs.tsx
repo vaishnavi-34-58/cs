@@ -30,7 +30,7 @@ export const DEFAULT_QUALIFICATION_TRACKS: readonly QualificationTrack[] = [
     title: "Direct Project Delivery",
     shortSummary: "End-to-end delivery coordination for established teams.",
     detailsParagraph:
-      "Built for financially established delivery organizations ready to execute complete client engagements from scoping through handover. Standard criteria apply: 3+ operating years, 50+ staff, and an INR 2 crore annual revenue benchmark.",
+      "Built for established delivery organizations ready to manage complete client engagements from initial scoping through final milestone handover under clear governance and delivery standards.",
     supportingLabel: "",
     href: "/collaborate/apply?pathway=direct_project_engagement",
     cta: "Collaborate on direct delivery",

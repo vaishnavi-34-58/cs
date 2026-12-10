@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ApiResult, SiteContactData } from "@/lib/api";
+import { resolveDisplayContactEntries } from "@/lib/site";
 
 const FOOTER_LINK_CLASS =
   "inline-block py-1 sm:py-0.5 text-sm sm:text-[13.5px] leading-snug text-[#080D2E]/80 transition-colors hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange";
@@ -38,11 +39,16 @@ const COLLABORATE_LINKS = [
   { label: "Collaboration overview", href: "/collaborate" },
   { label: "Collaboration models", href: "/collaborate#pathways" },
   { label: "Global delivery model", href: "/collaborate#corridor" },
+  { label: "Available Projects", href: "/projects" },
   { label: "Collaboration Application", href: "/collaborate/apply" },
 ] as const;
 
 const COMPANY_LINKS = [
   { label: "About Coral Swift", href: "/about" },
+  { label: "Leadership & Company", href: "/leadership" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Certifications", href: "/certifications" },
+  { label: "Security & Data Handling", href: "/security" },
   { label: "Cookie Policy", href: "/cookies" },
 ] as const;
 
@@ -97,13 +103,7 @@ export default function Footer({
 }: {
   siteContact?: ApiResult<SiteContactData>;
 } = {}) {
-  const contactEntries =
-    siteContact && siteContact.ok
-      ? Object.entries(siteContact.data).filter(
-          (entry): entry is [string, string] =>
-            typeof entry[1] === "string" && entry[1].trim().length > 0
-        )
-      : [];
+  const contactEntries = resolveDisplayContactEntries(siteContact);
 
   const solutionsLeft = SOLUTIONS_LINKS.slice(0, 4);
   const solutionsRight = SOLUTIONS_LINKS.slice(4);
@@ -177,7 +177,7 @@ export default function Footer({
                             </a>
                           ) : lowerKey.includes("phone") || lowerKey.includes("tel") ? (
                             <a
-                              href={`tel:${trimmed.replace(/\s+/g, "")}`}
+                              href={`tel:${trimmed.replace(/[^+\d]/g, "")}`}
                               className="text-[#080D2E]/85 underline underline-offset-2 hover:text-orange"
                             >
                               {trimmed}

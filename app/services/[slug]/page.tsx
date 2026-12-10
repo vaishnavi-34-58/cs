@@ -13,6 +13,7 @@ import {
   getServiceBySlug,
   getServiceImage,
 } from "@/lib/services-data";
+import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 export const dynamicParams = true;
 export const revalidate = 60;
@@ -43,6 +44,7 @@ export async function generateMetadata({
       title: cmsService?.og_title?.trim() || `${service.title} | Coral Swift`,
       description: cmsService?.og_description?.trim() || service.heroLead,
       type: "article",
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

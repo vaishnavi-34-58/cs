@@ -135,6 +135,10 @@ export function ItSolutionsCarousel({
                     {service.title}
                   </h4>
 
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/80">
+                    {service.shortSummary}
+                  </p>
+
                   <span className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-magenta transition-all duration-200 group-hover:translate-x-1 group-hover:text-white">
                     <span>Explore capability</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -217,10 +221,15 @@ export function ItSolutionsCarousel({
                   />
                 </div>
 
-                <div className="flex min-h-[116px] flex-1 items-start justify-between gap-3 bg-white p-5 sm:p-6">
-                  <h4 className="font-heading text-lg font-semibold leading-snug text-navy transition-colors duration-200 group-hover:text-magenta sm:text-xl">
-                    {service.title}
-                  </h4>
+                <div className="flex min-h-[128px] flex-1 items-start justify-between gap-3 bg-white p-5 sm:p-6">
+                  <div className="min-w-0">
+                    <h4 className="font-heading text-lg font-semibold leading-snug text-navy transition-colors duration-200 group-hover:text-magenta sm:text-xl">
+                      {service.title}
+                    </h4>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-navy2/80 sm:text-[13px]">
+                      {service.shortSummary}
+                    </p>
+                  </div>
                   <ArrowRight
                     className="mt-1 h-4 w-4 shrink-0 text-navy/40 transition-all duration-200 group-hover:translate-x-1 group-hover:text-magenta"
                     aria-hidden="true"
