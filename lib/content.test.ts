@@ -46,6 +46,25 @@ describe("Coral Swift service portfolio & content integrity", () => {
     expect(LEGAL_DOCS.cookies.isFinalized).toBe(true);
     expect(LEGAL_DOCS.cookies.pendingItems).toEqual([]);
     expect(LEGAL_DOCS.cookies.sections).toHaveLength(10);
+
+    for (const slug of [
+      "privacy",
+      "terms",
+      "data-protection",
+      "collaboration-guidelines",
+    ] as const) {
+      expect(LEGAL_DOCS[slug].isFinalized).toBe(true);
+      expect(LEGAL_DOCS[slug].pendingItems).toEqual([]);
+      expect(LEGAL_DOCS[slug].lastUpdated).toBe("December 17, 2026");
+      expect(LEGAL_DOCS[slug].richSections?.length).toBeGreaterThan(0);
+    }
+
+    expect(LEGAL_DOCS.terms.title).toBe("Terms & Conditions");
+    expect(LEGAL_DOCS.terms.richSections).toHaveLength(11);
+    expect(LEGAL_DOCS.privacy.richSections).toHaveLength(13);
+    expect(LEGAL_DOCS["collaboration-guidelines"].richSections).toHaveLength(13);
+    expect(LEGAL_DOCS["data-protection"].richSections).toHaveLength(10);
+
     const cookieSerialized = JSON.stringify(LEGAL_DOCS.cookies);
     expect(cookieSerialized).not.toContain("Cloudflare Turnstile");
     expect(cookieSerialized).toContain("localStorage");
@@ -58,6 +77,14 @@ describe("Coral Swift service portfolio & content integrity", () => {
   });
 
   it("never publishes unverified PRD §10 partner names or false certification claims", () => {
+    const serializedWithoutApprovedVpdRef = JSON.stringify({
+      SERVICES,
+      OPPS,
+      PATHWAYS,
+      terms: LEGAL_DOCS.terms,
+      cookies: LEGAL_DOCS.cookies,
+      guidelines: LEGAL_DOCS["collaboration-guidelines"],
+    });
     const serialized = JSON.stringify({
       SERVICES,
       OPPS,
@@ -68,7 +95,6 @@ describe("Coral Swift service portfolio & content integrity", () => {
     const forbiddenPartnerNames = [
       "OPMW",
       "One Place Multi Work",
-      "VPD Technologies",
       "Sivion",
       "Aapthi",
       "Micro D",
@@ -80,6 +106,7 @@ describe("Coral Swift service portfolio & content integrity", () => {
     for (const term of forbiddenPartnerNames) {
       expect(serialized).not.toContain(term);
     }
+    expect(serializedWithoutApprovedVpdRef).not.toContain("VPD Technologies");
 
     expect(serialized).not.toMatch(/\bHIPAA certified\b/i);
     expect(serialized).not.toMatch(/\bSOC 2 certified\b/i);

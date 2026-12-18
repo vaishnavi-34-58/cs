@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { PublicContentItem } from "@/lib/api";
 import { parseCmsPrimaryNav } from "@/lib/cms";
-import { COLLABORATE_MENU, SOLUTIONS_MENU } from "@/lib/content";
+import { COLLABORATE_MENU, PROJECTS_MENU, SOLUTIONS_MENU } from "@/lib/content";
 
-type DropdownKey = "solutions" | "collaborate" | null;
+type DropdownKey = "solutions" | "projects" | "collaborate" | null;
 
 type NavItem = {
   href: string;
@@ -20,6 +20,7 @@ type NavItem = {
 const PRIMARY_NAV: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Solutions", dropdown: "solutions" },
+  { href: "/projects", label: "Projects", dropdown: "projects" },
   { href: "/collaborate", label: "Collaborate", dropdown: "collaborate" },
   { href: "/about", label: "About" },
 ];
@@ -37,7 +38,10 @@ export default function Header({
   const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const headerRef = useRef<HTMLElement>(null);
   const solutionsBtnRef = useRef<HTMLButtonElement>(null);
+  const projectsBtnRef = useRef<HTMLButtonElement>(null);
   const collaborateBtnRef = useRef<HTMLButtonElement>(null);
+  const projectsHoverOpenedRef = useRef(false);
+  const projectsClickPinnedRef = useRef(false);
 
   const parsedNav = cmsNav && cmsNav.length > 0 ? parseCmsPrimaryNav(cmsNav) : null;
   const primaryNav: NavItem[] = parsedNav
@@ -47,9 +51,11 @@ export default function Header({
         dropdown:
           item.href === "/services"
             ? "solutions"
-            : item.href === "/collaborate" || item.href === "/partnerships"
-              ? "collaborate"
-              : undefined,
+            : item.href === "/projects" || item.href === "/case-studies"
+              ? "projects"
+              : item.href === "/collaborate" || item.href === "/partnerships"
+                ? "collaborate"
+                : undefined,
       }))
     : PRIMARY_NAV;
 
@@ -100,6 +106,8 @@ export default function Header({
   useEffect(() => {
     setMobileOpen(false);
     setOpenDropdown(null);
+    projectsHoverOpenedRef.current = false;
+    projectsClickPinnedRef.current = false;
   }, [pathname]);
 
   useEffect(() => {
@@ -109,6 +117,8 @@ export default function Header({
         !headerRef.current.contains(event.target as Node)
       ) {
         setOpenDropdown(null);
+        projectsHoverOpenedRef.current = false;
+        projectsClickPinnedRef.current = false;
       }
     }
 
@@ -116,9 +126,12 @@ export default function Header({
       if (event.key === "Escape") {
         setOpenDropdown((prev) => {
           if (prev === "solutions") solutionsBtnRef.current?.focus();
+          if (prev === "projects") projectsBtnRef.current?.focus();
           if (prev === "collaborate") collaborateBtnRef.current?.focus();
           return null;
         });
+        projectsHoverOpenedRef.current = false;
+        projectsClickPinnedRef.current = false;
         setMobileOpen(false);
       }
     }
@@ -132,7 +145,43 @@ export default function Header({
   }, []);
 
   const toggleDropdown = (key: Exclude<DropdownKey, null>) => {
+    if (key !== "projects") {
+      projectsHoverOpenedRef.current = false;
+      projectsClickPinnedRef.current = false;
+    }
     setOpenDropdown((prev) => (prev === key ? null : key));
+  };
+
+  const handleProjectsMouseEnter = () => {
+    if (openDropdown !== "projects") {
+      projectsHoverOpenedRef.current = true;
+      projectsClickPinnedRef.current = false;
+      setOpenDropdown("projects");
+    }
+  };
+
+  const handleProjectsMouseLeave = () => {
+    if (openDropdown === "projects" && !projectsClickPinnedRef.current) {
+      projectsHoverOpenedRef.current = false;
+      setOpenDropdown(null);
+    }
+  };
+
+  const handleProjectsClick = () => {
+    if (openDropdown === "projects" && projectsHoverOpenedRef.current) {
+      projectsHoverOpenedRef.current = false;
+      projectsClickPinnedRef.current = true;
+      return;
+    }
+    if (openDropdown === "projects") {
+      projectsHoverOpenedRef.current = false;
+      projectsClickPinnedRef.current = false;
+      setOpenDropdown(null);
+      return;
+    }
+    projectsHoverOpenedRef.current = false;
+    projectsClickPinnedRef.current = true;
+    setOpenDropdown("projects");
   };
 
   const handleAnchorLinkClick = (href: string, onClose: () => void) => {
@@ -291,13 +340,6 @@ export default function Header({
                             </span>
                             <div className="flex items-center gap-5">
                               <Link
-                                href="/case-studies"
-                                onClick={() => setOpenDropdown(null)}
-                                className="font-semibold text-navy hover:text-magenta"
-                              >
-                                Case studies &rarr;
-                              </Link>
-                              <Link
                                 href="/collaborate"
                                 onClick={() => setOpenDropdown(null)}
                                 className="font-semibold text-navy hover:text-magenta"
@@ -306,6 +348,84 @@ export default function Header({
                               </Link>
                             </div>
                           </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              if (item.dropdown === "projects") {
+                const projectsActive =
+                  isActive("/projects") || isActive("/case-studies");
+                return (
+                  <div
+                    key={item.label}
+                    className="relative flex items-center"
+                    onMouseEnter={handleProjectsMouseEnter}
+                    onMouseLeave={handleProjectsMouseLeave}
+                  >
+                    <button
+                      ref={projectsBtnRef}
+                      type="button"
+                      aria-expanded={openDropdown === "projects"}
+                      aria-controls="desktop-projects-menu"
+                      aria-haspopup="true"
+                      onClick={handleProjectsClick}
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-5 text-white transition-colors duration-150 ${
+                        projectsActive
+                          ? "font-bold text-white"
+                          : "text-white/90 hover:text-white"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-150 ${
+                          openDropdown === "projects"
+                            ? "rotate-180 text-white"
+                            : "text-white/70"
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {openDropdown === "projects" && (
+                      <div
+                        id="desktop-projects-menu"
+                        className="absolute left-0 top-full w-[380px] pt-1"
+                      >
+                        <div className="border border-line bg-white p-2 shadow-elevated text-navy">
+                          <ul className="divide-y divide-line">
+                            {PROJECTS_MENU.map((menuItem) => {
+                              const current =
+                                menuItem.href === "/projects"
+                                  ? pathname === "/projects"
+                                  : isActive(menuItem.href);
+                              return (
+                                <li key={menuItem.href}>
+                                  <Link
+                                    href={menuItem.href}
+                                    onClick={() => setOpenDropdown(null)}
+                                    aria-current={current ? "page" : undefined}
+                                    className={`group block px-4 py-3 hover:bg-soft ${
+                                      current ? "bg-warm" : ""
+                                    }`}
+                                  >
+                                    <p
+                                      className={`font-heading text-sm font-semibold group-hover:text-magenta ${
+                                        current ? "text-magenta" : "text-navy"
+                                      }`}
+                                    >
+                                      {menuItem.label}
+                                    </p>
+                                    <p className="mt-1 text-xs leading-relaxed text-muted">
+                                      {menuItem.description}
+                                    </p>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
                         </div>
                       </div>
                     )}
@@ -504,6 +624,49 @@ export default function Header({
                       </ul>
                     </div>
                   </div>
+                )}
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  aria-expanded={mobileSection === "projects"}
+                  aria-controls="mobile-projects"
+                  onClick={() =>
+                    setMobileSection((prev) =>
+                      prev === "projects" ? null : "projects"
+                    )
+                  }
+                  className={`flex min-h-[52px] w-full items-center justify-between py-3 text-left text-base font-semibold ${
+                    isActive("/projects") || isActive("/case-studies")
+                      ? "text-magenta"
+                      : "text-navy"
+                  }`}
+                >
+                  <span>Projects</span>
+                  <ChevronDown
+                    className={`h-4 w-4 ${
+                      mobileSection === "projects"
+                        ? "rotate-180 text-magenta"
+                        : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {mobileSection === "projects" && (
+                  <ul id="mobile-projects" className="space-y-1 pb-5">
+                    {PROJECTS_MENU.map((menuItem) => (
+                      <li key={menuItem.href}>
+                        <Link
+                          href={menuItem.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="block py-1.5 text-sm text-navy2 hover:text-navy"
+                        >
+                          {menuItem.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </li>
 

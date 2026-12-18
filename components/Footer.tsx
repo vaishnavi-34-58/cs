@@ -39,16 +39,20 @@ const COLLABORATE_LINKS = [
   { label: "Collaboration overview", href: "/collaborate" },
   { label: "Collaboration models", href: "/collaborate#pathways" },
   { label: "Global delivery model", href: "/collaborate#corridor" },
-  { label: "Available Projects", href: "/projects" },
   { label: "Collaboration Application", href: "/collaborate/apply" },
 ] as const;
 
 const COMPANY_LINKS = [
   { label: "About Coral Swift", href: "/about" },
   { label: "Leadership & Company", href: "/leadership" },
-  { label: "Case Studies", href: "/case-studies" },
   { label: "Certifications", href: "/certifications" },
-  { label: "Security & Data Handling", href: "/security" },
+] as const;
+
+const LEGAL_LINKS = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Data Protection Notice", href: "/data-protection" },
+  { label: "Collaboration Guidelines", href: "/collaboration-guidelines" },
   { label: "Cookie Policy", href: "/cookies" },
 ] as const;
 
@@ -259,12 +263,27 @@ export default function Footer({
           </nav>
         </div>
 
-        {/* Bottom company disclosure bar */}
-        <div className="mt-12 border-t border-gray-200 pt-6 sm:mt-14 sm:pt-7">
+        {/* Bottom company disclosure & legal links bar */}
+        <div className="mt-12 flex flex-col gap-4 border-t border-gray-200 pt-6 sm:mt-14 sm:pt-7 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-xs sm:text-[13px] font-medium leading-snug text-[#080D2E]/80">
             Officially partnered with{" "}
             <span className="font-semibold text-[#080D2E]">VPD Technologies</span>.
           </p>
+
+          <nav
+            aria-label="Legal and governance documents"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2"
+          >
+            {LEGAL_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-xs sm:text-[13px] font-medium text-[#080D2E]/75 transition-colors hover:text-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

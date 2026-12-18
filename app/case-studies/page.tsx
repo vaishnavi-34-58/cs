@@ -4,7 +4,7 @@ import { DynamicSectionHeader } from "@/components/dynamic/SiteSectionPrimitives
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import { getCaseStudies } from "@/lib/site-sections";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Case Studies",
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
 };
 
 export default async function CaseStudiesPage() {
-  const res = await getCaseStudies({ page: 1, page_size: 12 }, { revalidate: 60 });
+  const res = await getCaseStudies({ page: 1, page_size: 12 }, { revalidate: false });
 
   return (
     <>
       <DynamicSectionHeader
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Solutions", href: "/services" },
+          { label: "Projects", href: "/projects" },
           { label: "Case Studies" },
         ]}
         eyebrow="DELIVERY STORIES"

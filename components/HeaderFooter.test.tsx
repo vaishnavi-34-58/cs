@@ -22,6 +22,7 @@ describe("Header", () => {
     const linkLabels = Array.from(links).map((l) => l.textContent?.trim());
     expect(linkLabels[0]).toBe("Home");
     expect(linkLabels).toContain("Solutions");
+    expect(linkLabels).toContain("Projects");
     expect(linkLabels).toContain("Collaborate");
     expect(linkLabels).not.toContain("Partnerships");
     expect(linkLabels).not.toContain("Opportunities");
@@ -42,9 +43,29 @@ describe("Header", () => {
     expect(
       screen.getByRole("link", { name: "Banking KYC Operations" })
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /Case studies/i })
+    ).not.toBeInTheDocument();
 
     await user.keyboard("{Escape}");
     expect(solutionsBtn).toHaveAttribute("aria-expanded", "false");
+
+    const projectsBtn = screen.getByRole("button", { name: "Projects" });
+    await user.hover(projectsBtn);
+    expect(projectsBtn).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByRole("link", { name: /^Available Projects\b/i })
+    ).toHaveAttribute("href", "/projects");
+    expect(
+      screen.getByRole("link", { name: /^Completed Projects\b/i })
+    ).toHaveAttribute("href", "/projects/completed");
+    expect(
+      screen.getByRole("link", { name: /^Case Studies\b/i })
+    ).toHaveAttribute("href", "/case-studies");
+
+    await user.unhover(projectsBtn);
+    await user.click(projectsBtn);
+    expect(projectsBtn).toHaveAttribute("aria-expanded", "true");
 
     const collaborateBtn = screen.getByRole("button", { name: "Collaborate" });
     await user.click(collaborateBtn);
@@ -60,6 +81,9 @@ describe("Header", () => {
     expect(
       screen.getByRole("link", { name: /^Collaboration Application\b/i })
     ).toHaveAttribute("href", "/collaborate/apply");
+    expect(
+      screen.queryByRole("link", { name: /^Available Projects\b/i })
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: /Partner Application/i })
     ).not.toBeInTheDocument();
@@ -80,6 +104,23 @@ describe("Header", () => {
     expect(
       mobileNav.querySelector('a[href="/contact"]')
     ).toHaveTextContent("Contact Us");
+
+    const mobileProjectsBtn = mobileNav.querySelector(
+      'button[aria-controls="mobile-projects"]'
+    );
+    expect(mobileProjectsBtn).not.toBeNull();
+    if (mobileProjectsBtn) {
+      await user.click(mobileProjectsBtn);
+      expect(
+        mobileNav.querySelector('a[href="/projects"]')
+      ).toHaveTextContent("Available Projects");
+      expect(
+        mobileNav.querySelector('a[href="/projects/completed"]')
+      ).toHaveTextContent("Completed Projects");
+      expect(
+        mobileNav.querySelector('a[href="/case-studies"]')
+      ).toHaveTextContent("Case Studies");
+    }
 
     const mobileSolutionsBtn = mobileNav.querySelector("button");
     expect(mobileSolutionsBtn).not.toBeNull();
@@ -140,6 +181,15 @@ describe("Footer", () => {
       screen.getByRole("link", { name: "About Coral Swift" })
     ).toHaveAttribute("href", "/about");
     expect(
+      screen.queryByRole("link", { name: "Security & Data Handling" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Available Projects" })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Case Studies" })
+    ).not.toBeInTheDocument();
+    expect(
       screen.getByRole("link", { name: "Cookie Policy" })
     ).toHaveAttribute("href", "/cookies");
     // Quick actions strip above footer is completely removed
@@ -153,17 +203,20 @@ describe("Footer", () => {
       screen.queryByRole("link", { name: "Request a Meeting" })
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: "Privacy Policy" })
-    ).not.toBeInTheDocument();
+      screen.getByRole("link", { name: "Privacy Policy" })
+    ).toHaveAttribute("href", "/privacy");
     expect(
-      screen.queryByRole("link", { name: "Terms & Conditions" })
-    ).not.toBeInTheDocument();
+      screen.getByRole("link", { name: "Terms & Conditions" })
+    ).toHaveAttribute("href", "/terms");
     expect(
-      screen.queryByRole("link", { name: "Data Protection Notice" })
-    ).not.toBeInTheDocument();
+      screen.getByRole("link", { name: "Data Protection Notice" })
+    ).toHaveAttribute("href", "/data-protection");
     expect(
-      screen.queryByRole("link", { name: "Collaboration Guidelines" })
-    ).not.toBeInTheDocument();
+      screen.getByRole("link", { name: "Collaboration Guidelines" })
+    ).toHaveAttribute("href", "/collaboration-guidelines");
+    expect(
+      screen.getAllByRole("link", { name: "Cookie Policy" })
+    ).toHaveLength(1);
 
     // Official partnership statement
     expect(

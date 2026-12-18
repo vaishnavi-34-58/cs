@@ -1,21 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { Search, X } from "lucide-react";
 import type { ApiPaginationMeta } from "@/lib/api";
 import {
-  formatPublicDate,
   getCertifications,
-  resolveSafeLinkUrl,
   type CertificationPublicOut,
 } from "@/lib/site-sections";
 import {
-  DynamicIcon,
-  SafeMediaImage,
+  CertificateLightboxModal,
+  StaggeredCertificateShowcaseGrid,
+} from "./CertificateShowcaseModal";
+import {
   SiteEmptyState,
   SiteErrorState,
-  SiteListControls,
   SiteLoadingCards,
   SitePaginationControls,
 } from "./SiteSectionPrimitives";
@@ -30,6 +28,9 @@ export function CertificationsExplorer({
   initialMeta?: ApiPaginationMeta | null;
   initialError?: string | null;
 }) {
+  const [selectedCertificate, setSelectedCertificate] =
+    useState<CertificationPublicOut | null>(null);
+
   const {
     items,
     meta,
@@ -73,22 +74,86 @@ export function CertificationsExplorer({
     });
   }, [items]);
 
+  const resultLabel = `${meta.total} ${
+    meta.total === 1 ? "certification" : "certifications"
+  }`;
+
   return (
     <div className="space-y-6">
-      <SiteListControls
-        searchValue={q}
-        onSearchChange={updateSearch}
-        searchPlaceholder="Search certifications by name, code, or issuing body…"
-        categories={knownCategories}
-        selectedCategory={category}
-        onCategoryChange={updateCategory}
-        totalCount={meta.total}
-      />
+      {/* Compact inline filter and search controls */}
+      <div className="flex flex-col gap-3 border-b border-navy/10 pb-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="Filter by category"
+            className="flex flex-wrap items-center gap-2"
+          >
+            <button
+              type="button"
+              onClick={() => updateCategory("")}
+              aria-pressed={!category}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                !category
+                  ? "bg-navy text-white"
+                  : "border border-navy/15 bg-white text-navy2 hover:border-navy hover:text-navy"
+              }`}
+            >
+              All
+            </button>
+            {knownCategories.map((cat) => {
+              const active = category === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => updateCategory(active ? "" : cat)}
+                  aria-pressed={active}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-[#D8561A] text-white"
+                      : "border border-navy/15 bg-white text-navy2 hover:border-navy hover:text-navy"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+          <span className="ml-1 text-xs font-medium text-navy2/70 tabular-nums">
+            {resultLabel}
+          </span>
+        </div>
+
+        <div className="relative w-full md:w-64 lg:w-72">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-navy2/50"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={q}
+            onChange={(event) => updateSearch(event.target.value)}
+            placeholder="Search certifications…"
+            aria-label="Search certifications"
+            className="h-9 w-full rounded-lg border border-navy/15 bg-[#FAFBFD] pr-8 pl-8 text-xs text-navy placeholder:text-navy2/50 focus:border-navy focus:bg-white focus:outline-none"
+          />
+          {q && (
+            <button
+              type="button"
+              onClick={() => updateSearch("")}
+              aria-label="Clear search query"
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-navy2/55 hover:text-navy"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </div>
 
       {error && <SiteErrorState message={error} onRetry={retry} />}
 
       {loading ? (
-        <SiteLoadingCards count={3} />
+        <SiteLoadingCards count={2} />
       ) : items.length === 0 ? (
         <SiteEmptyState
           title={
@@ -108,115 +173,11 @@ export function CertificationsExplorer({
         />
       ) : (
         <>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((cert) => {
-              const issued = formatPublicDate(cert.issued_date);
-              const validUntil = formatPublicDate(cert.valid_until);
-              const verifyHref = resolveSafeLinkUrl(cert.verification_url);
-
-              return (
-                <article
-                  key={cert.id}
-                  className="flex flex-col justify-between rounded-xl border border-navy/12 bg-white p-6 shadow-xs transition-all duration-200 hover:border-navy/35 hover:shadow-md"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-4">
-                      {cert.badge_image_url ? (
-                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-navy/10 bg-[#FAFBFD]">
-                          <SafeMediaImage
-                            src={cert.badge_image_url}
-                            alt={`${cert.name} credential badge`}
-                            className="object-contain p-1.5"
-                            sizes="56px"
-                          />
-                        </div>
-                      ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange/10 text-[#D8561A]">
-                          <DynamicIcon fallback="award" className="h-6 w-6" />
-                        </div>
-                      )}
-
-                      <div className="flex flex-wrap justify-end gap-1.5">
-                        {cert.code && (
-                          <span className="rounded-md bg-navy px-2.5 py-1 font-mono text-[11px] font-semibold text-white">
-                            {cert.code}
-                          </span>
-                        )}
-                        {cert.category && (
-                          <span className="rounded-full bg-[#FAF8F4] px-2.5 py-1 text-[11px] font-semibold text-navy2">
-                            {cert.category}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <h2 className="mt-4 font-heading text-lg font-bold leading-snug text-navy">
-                      <Link
-                        href={`/certifications/${encodeURIComponent(cert.slug)}`}
-                        className="transition-colors hover:text-[#D8561A]"
-                      >
-                        {cert.name}
-                      </Link>
-                    </h2>
-
-                    <p className="mt-1 text-xs font-semibold text-navy2/75">
-                      Issued by {cert.issuing_body}
-                    </p>
-
-                    {(cert.summary || cert.description) && (
-                      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-navy2/85">
-                        {cert.summary || cert.description}
-                      </p>
-                    )}
-
-                    <dl className="mt-4 space-y-1.5 border-t border-navy/10 pt-3.5 text-xs text-navy2/80">
-                      {cert.certificate_number && (
-                        <div className="flex items-center justify-between gap-2">
-                          <dt className="text-navy2/65">Certificate No.</dt>
-                          <dd className="font-mono font-semibold text-navy">
-                            {cert.certificate_number}
-                          </dd>
-                        </div>
-                      )}
-                      {issued && (
-                        <div className="flex items-center justify-between gap-2">
-                          <dt className="text-navy2/65">Issued</dt>
-                          <dd>{issued}</dd>
-                        </div>
-                      )}
-                      {validUntil && (
-                        <div className="flex items-center justify-between gap-2">
-                          <dt className="text-navy2/65">Valid Until</dt>
-                          <dd>{validUntil}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 pt-4">
-                    <Link
-                      href={`/certifications/${encodeURIComponent(cert.slug)}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-[#D8561A]"
-                    >
-                      <span>View details</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-
-                    {verifyHref && (
-                      <a
-                        href={verifyHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D8561A] transition-colors hover:text-navy"
-                      >
-                        <span>Verify credential</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+          <div className="rounded-2xl bg-[#080B2E] px-5 py-10 shadow-[0_24px_60px_rgba(8,11,46,0.12)] sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+            <StaggeredCertificateShowcaseGrid
+              items={items}
+              onSelect={setSelectedCertificate}
+            />
           </div>
 
           <SitePaginationControls
@@ -227,6 +188,11 @@ export function CertificationsExplorer({
           />
         </>
       )}
+
+      <CertificateLightboxModal
+        certificate={selectedCertificate}
+        onClose={() => setSelectedCertificate(null)}
+      />
     </div>
   );
 }

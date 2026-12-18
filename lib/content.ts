@@ -1,4 +1,12 @@
 import { IT_SERVICES, NON_IT_SERVICES } from "./services-data";
+import {
+  COLLABORATION_GUIDELINES_DOC,
+  DATA_PROTECTION_NOTICE_DOC,
+  PRIVACY_POLICY_DOC,
+  TERMS_AND_CONDITIONS_DOC,
+  type LegalRichSection,
+  type LegalTextRun,
+} from "./legal-documents";
 
 export type NavItem = {
   href: string;
@@ -29,6 +37,24 @@ export const SOLUTIONS_MENU = {
   })),
 };
 
+export const PROJECTS_MENU = [
+  {
+    href: "/projects",
+    label: "Available Projects",
+    description: "Explore projects currently available for collaboration.",
+  },
+  {
+    href: "/projects/completed",
+    label: "Completed Projects",
+    description: "View completed delivery projects and outcomes.",
+  },
+  {
+    href: "/case-studies",
+    label: "Case Studies",
+    description: "Read detailed project case studies and success stories.",
+  },
+];
+
 export const COLLABORATE_MENU = [
   {
     href: "/collaborate",
@@ -44,11 +70,6 @@ export const COLLABORATE_MENU = [
     href: "/collaborate#corridor",
     label: "Global Delivery Model",
     description: "How international demand is scoped and allocated to capable teams.",
-  },
-  {
-    href: "/projects",
-    label: "Available Projects",
-    description: "Browse published project briefs open for qualified delivery teams.",
   },
   {
     href: "/collaborate/apply",
@@ -334,6 +355,7 @@ export type LegalDoc = {
   eyebrow: string;
   lead: string;
   summary: string;
+  introRuns?: LegalTextRun[];
   points: string[];
   pendingItems: string[];
   lastUpdated?: string;
@@ -341,45 +363,14 @@ export type LegalDoc = {
   heroCaption?: string;
   overviewHeading?: string;
   sections?: LegalSection[];
+  richSections?: LegalRichSection[];
   noteTitle?: string;
   noteBody?: string;
 };
 
 export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
-  privacy: {
-    title: "Privacy Policy",
-    eyebrow: "Legal & Governance",
-    lead: "This privacy policy is currently pending final legal review and business-owner sign-off prior to commercial launch.",
-    summary:
-      "Until the final approved legal notice is published, Coral Swift applies strict data minimization across all public web forms. Forms request only business contact and capability details and require explicit user consent before submission.",
-    points: [
-      "Public enquiry and privacy request forms prohibit submitting personal health records (PHI), payment card data, or personal banking details.",
-      "Public form submissions transmit directly over HTTPS only when you complete and submit the form.",
-      "Supporting corporate credentials and reference records are exchanged only during formal due diligence under mutual confidentiality.",
-    ],
-    pendingItems: [
-      "Confirmed legal entity name, registered jurisdiction, and designated privacy contact email.",
-      "Approved data retention schedules, purge timelines, and cross-border transfer disclosures.",
-      "Formal data-subject access, correction, and deletion request procedure.",
-    ],
-  },
-  terms: {
-    title: "Terms and Conditions",
-    eyebrow: "Legal & Governance",
-    lead: "Website terms of use are pending final legal counsel review and official entity confirmation.",
-    summary:
-      "Materials presented on this website describe Coral Swift's proposed platform model, service categories, and indicative collaboration workflows for informational purposes only.",
-    points: [
-      "Illustrative project categories and service descriptions do not represent binding offers, live tenders, or guaranteed project allocations.",
-      "Submitting an online enquiry or consultation request does not establish a commercial contract, vendor agreement, or delivery commitment.",
-      "Indicative capability inputs and operational profiles submitted on this site are subject to business confirmation and formal due diligence.",
-    ],
-    pendingItems: [
-      "Confirmed contracting legal entity and governing law jurisdiction.",
-      "Approved intellectual property, liability limitation, and acceptable use clauses.",
-      "Official corporate domain and legal correspondence address.",
-    ],
-  },
+  privacy: PRIVACY_POLICY_DOC,
+  terms: TERMS_AND_CONDITIONS_DOC,
   cookies: {
     title: "Cookie Policy",
     eyebrow: "Legal & Governance",
@@ -464,38 +455,8 @@ export const LEGAL_DOCS: Record<LegalSlug, LegalDoc> = {
       },
     ],
   },
-  "data-protection": {
-    title: "Data Protection Notice",
-    eyebrow: "Legal & Governance",
-    lead: "Operational data-handling controls and regulatory transfer disclosures are pending formal security and legal validation.",
-    summary:
-      "Coral Swift separates public website intake from sensitive corporate diligence records and prohibits the collection of regulated consumer, patient, or banking records via public web forms.",
-    points: [
-      "Confidential collaboration proposals and corporate credential reviews are restricted to authorized reviewers only and excluded from public search indexing.",
-      "Service listings covering healthcare or financial operations do not imply HIPAA, SOC 2, ISO 27001, or PCI DSS certification unless separately verified and authorized.",
-      "Client-specific data-processing addenda (DPAs) or business-associate terms are governed by executed project agreements rather than public web intake.",
-    ],
-    pendingItems: [
-      "Confirmed backend security controls, encryption standards, and automated retention-purge schedules.",
-      "Designated Data Protection Officer / security incident contact.",
-    ],
-  },
-  "collaboration-guidelines": {
-    title: "Collaboration Guidelines",
-    eyebrow: "Legal & Governance",
-    lead: "Basic standards and code of conduct for delivery organizations collaborating with Coral Swift.",
-    summary:
-      "Delivery organizations collaborating on client engagements are asked to share accurate, verifiable corporate information and refrain from sharing confidential third-party client or individual records during initial scoping.",
-    points: [
-      "Authorized representatives should provide verifiable registration, workforce, capability, and reference information during formal due diligence.",
-      "Claims regarding technical capabilities, staffing, and certifications must reflect current verified status.",
-      "Publication of any collaboration relationship, case study, or corporate logo on Coral Swift channels requires prior written verification and mutual approval.",
-    ],
-    pendingItems: [
-      "Business confirmation of uniform vs. pathway-specific eligibility thresholds.",
-      "Approved collaboration portal terms of access and onboarding SLA documentation.",
-    ],
-  },
+  "data-protection": DATA_PROTECTION_NOTICE_DOC,
+  "collaboration-guidelines": COLLABORATION_GUIDELINES_DOC,
 };
 
 export const COUNTRY_OPTIONS = [

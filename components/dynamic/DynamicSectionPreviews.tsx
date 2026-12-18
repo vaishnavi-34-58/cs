@@ -6,7 +6,8 @@ import {
   type CertificationPublicOut,
   type LeadershipMemberPublicOut,
 } from "@/lib/site-sections";
-import { DynamicIcon, SafeMediaImage } from "./SiteSectionPrimitives";
+import { AboutCertificationsShowcase } from "./CertificateShowcaseModal";
+import { SafeMediaImage } from "./SiteSectionPrimitives";
 
 export function AvailableProjectsPreviewStrip({
   projects,
@@ -160,50 +161,5 @@ export function CertificationsPreviewStrip({
 }: {
   certifications: CertificationPublicOut[];
 }) {
-  if (certifications.length === 0) return null;
-
-  return (
-    <section
-      id="certifications"
-      aria-label="Certifications and Compliance"
-      className="scroll-mt-24 border-t border-navy/10 bg-[#FAFBFD] py-12 text-navy sm:py-16"
-    >
-      <div className="shell">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              Certifications &amp; Compliance
-            </h2>
-          </div>
-          <Link
-            href="/certifications"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition-colors hover:text-[#D8561A]"
-          >
-            <span>View all certifications</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {certifications.slice(0, 3).map((cert) => (
-            <Link
-              key={cert.id}
-              href={`/certifications/${encodeURIComponent(cert.slug)}`}
-              className="group flex items-start gap-4 rounded-xl border border-navy/12 bg-white p-5 transition-all hover:border-navy/35 hover:shadow-md"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#FAF8F4] text-[#D8561A]">
-                <DynamicIcon fallback="award" className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="font-heading text-sm font-bold text-navy group-hover:text-[#D8561A]">
-                  {cert.name}
-                </h3>
-                <p className="mt-1 text-xs text-navy2/75">{cert.issuing_body}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <AboutCertificationsShowcase certifications={certifications} />;
 }

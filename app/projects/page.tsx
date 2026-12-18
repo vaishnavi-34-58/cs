@@ -1,49 +1,53 @@
 import type { Metadata } from "next";
-import { AvailableProjectsExplorer } from "@/components/dynamic/AvailableProjectsExplorer";
-import { DynamicSectionHeader } from "@/components/dynamic/SiteSectionPrimitives";
+import { ProjectsEditorialShowcase } from "@/components/projects/ProjectsEditorialShowcase";
+import { fetchBackendGet, type PublicContentItem } from "@/lib/api";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
-import { getAvailableProjects } from "@/lib/site-sections";
+import { getAvailableProjects, getCaseStudies } from "@/lib/site-sections";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Available Projects",
+  title: "Projects",
   description:
-    "Browse currently published client project requirements open for qualified IT and Non-IT delivery teams.",
+    "Explore Coral Swift project collaboration opportunities, completed engagements, and delivery case studies across IT and business operations.",
   openGraph: {
-    title: "Available Projects | Coral Swift",
+    title: "Projects | Coral Swift",
     description:
-      "Published client project requirements, scope highlights, and collaboration entry points.",
+      "Project opportunities, completed deliveries, and enterprise case studies coordinated by Coral Swift Technologies.",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
 };
 
-export default async function AvailableProjectsPage() {
-  const res = await getAvailableProjects({ page: 1, page_size: 12 }, { revalidate: 60 });
+export default async function ProjectsPage({
+  searchParams,
+}: {
+  searchParams?: { tab?: string };
+}) {
+  const [availRes, csRes, cmsCompRes] = await Promise.all([
+    getAvailableProjects({ page: 1, page_size: 20 }, { revalidate: false }),
+    getCaseStudies({ page: 1, page_size: 20 }, { revalidate: false }),
+    fetchBackendGet<PublicContentItem[]>(
+      "/api/v1/content?category=Completed%20Projects&page=1&page_size=20",
+      { revalidate: false }
+    ),
+  ]);
+
+  const availableProjects =
+    availRes.ok && Array.isArray(availRes.data) ? availRes.data : [];
+  const caseStudies =
+    csRes.ok && Array.isArray(csRes.data) ? csRes.data : [];
+  const cmsCompleted =
+    cmsCompRes.ok && Array.isArray(cmsCompRes.data) ? cmsCompRes.data : [];
 
   return (
-    <>
-      <DynamicSectionHeader
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Collaborate", href: "/collaborate" },
-          { label: "Available Projects" },
-        ]}
-        eyebrow="DELIVERY OPPORTUNITIES"
-        title="Available Projects"
-        description="Published project requirements sourced by Coral Swift and aligned for qualified engineering and operations delivery teams."
-      />
-
-      <section className="bg-white py-12 sm:py-16">
-        <div className="shell">
-          <AvailableProjectsExplorer
-            initialItems={res.ok && Array.isArray(res.data) ? res.data : []}
-            initialMeta={res.ok ? res.meta : null}
-            initialError={!res.ok ? res.message : null}
-          />
-        </div>
-      </section>
-    </>
+    <ProjectsEditorialShowcase
+      availableProjects={availableProjects}
+      caseStudies={caseStudies}
+      cmsCompleted={cmsCompleted}
+      availableError={!availRes.ok ? availRes.message : null}
+      caseStudiesError={!csRes.ok ? csRes.message : null}
+      initialTab={searchParams?.tab}
+    />
   );
 }
