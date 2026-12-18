@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import {
-  SafeMediaImage,
-  SiteEmptyState,
-  SiteErrorState,
-} from "@/components/dynamic/SiteSectionPrimitives";
+import { ChevronRight } from "lucide-react";
+import { CompletedProjectsExplorer } from "@/components/projects/CompletedProjectsExplorer";
 import { fetchBackendGet, type PublicContentItem } from "@/lib/api";
-import { resolveProjectVisualSet } from "@/lib/project-media";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
-import { formatPublicDate, getCaseStudies } from "@/lib/site-sections";
+import { getCaseStudies } from "@/lib/site-sections";
 
 export const dynamic = "force-dynamic";
 
@@ -42,39 +37,6 @@ export default async function CompletedProjectsPage() {
     csRes.ok && Array.isArray(csRes.data) ? csRes.data : [];
   const cmsCompleted =
     cmsRes.ok && Array.isArray(cmsRes.data) ? cmsRes.data : [];
-
-  const cards = [
-    ...completedCaseStudies.map((item) => ({
-      key: `cs-${item.id}`,
-      slug: item.slug,
-      title: item.title,
-      category: item.industry || item.category || "Completed project",
-      summary: item.summary || item.outcome,
-      publishedAt: item.published_at,
-      imageSrc: resolveProjectVisualSet({
-        slug: item.slug,
-        title: item.title,
-        category: item.category,
-        industry: item.industry,
-        primaryImageUrl: item.cover_image_url,
-      }).featured,
-    })),
-    ...cmsCompleted.map((item) => ({
-      key: `cms-${item.slug}`,
-      slug: item.slug,
-      title: item.title,
-      category: item.category || "Completed project",
-      summary: item.summary || "",
-      publishedAt: item.published_at,
-      imageSrc: resolveProjectVisualSet({
-        slug: item.slug,
-        title: item.title,
-        category: item.category,
-        primaryImageUrl: item.image_url,
-      }).featured,
-    })),
-  ];
-
   const errorMessage = !csRes.ok ? csRes.message : !cmsRes.ok ? cmsRes.message : null;
 
   return (
@@ -125,72 +87,12 @@ export default async function CompletedProjectsPage() {
 
       <section className="pb-16 sm:pb-24">
         <div className="shell">
-          {errorMessage && cards.length === 0 ? (
-            <SiteErrorState message={errorMessage} />
-          ) : cards.length === 0 ? (
-            <SiteEmptyState
-              title="No completed projects published yet"
-              description="Completed project records will appear here once published from the backend platform."
-              actionHref="/projects"
-              actionLabel="Back to Projects"
-            />
-          ) : (
-            <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              {cards.map((item) => {
-                const publishedDate = formatPublicDate(item.publishedAt);
-                return (
-                  <article key={item.key} className="flex flex-col">
-                    <Link
-                      href={`/projects/completed/${encodeURIComponent(item.slug)}`}
-                      className="group flex flex-1 flex-col rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-navy/10 bg-[#EAECF2]">
-                        <SafeMediaImage
-                          src={item.imageSrc}
-                          alt={item.title}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
-                        />
-                      </div>
-
-                      <div className="mt-2.5 flex flex-1 flex-col justify-between rounded-xl border border-navy/10 bg-white p-5 transition-colors duration-200 group-hover:border-navy/25 sm:p-6">
-                        <div>
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="rounded-full border border-navy/15 bg-[#FAFBFD] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.11em] text-navy2">
-                              {item.category}
-                            </span>
-                            {publishedDate && item.publishedAt && (
-                              <time
-                                dateTime={item.publishedAt}
-                                className="rounded-full border border-navy/15 px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-navy2/75"
-                              >
-                                {publishedDate}
-                              </time>
-                            )}
-                          </div>
-
-                          <h2 className="mt-3.5 font-heading text-lg font-bold leading-snug tracking-tight text-navy transition-colors duration-200 group-hover:text-[#C24018] sm:text-xl">
-                            {item.title}
-                          </h2>
-
-                          {item.summary && (
-                            <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-navy2/75">
-                              {item.summary}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-navy group-hover:text-[#C24018]">
-                          <span>View project details</span>
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </div>
-                      </div>
-                    </Link>
-                  </article>
-                );
-              })}
-            </div>
-          )}
+          <CompletedProjectsExplorer
+            initialCaseStudies={completedCaseStudies}
+            initialCmsCompleted={cmsCompleted}
+            initialMeta={csRes.ok ? csRes.meta : null}
+            initialError={errorMessage}
+          />
         </div>
       </section>
     </div>

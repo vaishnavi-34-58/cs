@@ -11,6 +11,7 @@ import {
 } from "./LeadershipAndCompanySection";
 import { SecurityHandlingExplorer } from "./SecurityHandlingExplorer";
 import { CertificationsPreviewStrip } from "./DynamicSectionPreviews";
+import { CompletedProjectsExplorer } from "@/components/projects/CompletedProjectsExplorer";
 import { ProjectsEditorialShowcase } from "@/components/projects/ProjectsEditorialShowcase";
 
 afterEach(() => {
@@ -161,6 +162,9 @@ describe("Six dynamic CMS UI components", () => {
 
     expect(screen.queryByText(/Hidden MegaBank Ltd/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Confidential Client Engagement/i)).toBeInTheDocument();
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Featured only/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/All industries/i)).not.toBeInTheDocument();
   });
 
   it("never renders personal email addresses in LeadershipExplorer or zero values in Statistics", () => {
@@ -404,14 +408,116 @@ describe("Six dynamic CMS UI components", () => {
         name: "Certifications & Recognition",
       })
     ).toBeInTheDocument();
+    expect(screen.queryByText(/Explore Certifications/i)).not.toBeInTheDocument();
 
     await user.click(
       screen.getAllByRole("button", { name: "View Certificate" })[1]
     );
     expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Zoom in certificate" }));
+    expect(
+      screen.getByRole("button", { name: "Reset certificate zoom" })
+    ).toBeInTheDocument();
     await user.click(
       screen.getByRole("button", { name: "Close certificate preview" })
     );
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    cleanup();
+    render(
+      <CertificationsPreviewStrip
+        certifications={[
+          {
+            ...certs[0],
+            badge_image_url: null,
+            verification_url: null,
+          },
+        ]}
+      />
+    );
+    await user.click(screen.getByRole("button", { name: "View Certificate" }));
+    expect(
+      screen.getByText(/Certificate document is currently unavailable/i)
+    ).toBeInTheDocument();
+  });
+
+  it("supports combined industry, tag, and search filtering with Clear Filters on CompletedProjectsExplorer and ProjectsEditorialShowcase", async () => {
+    const user = userEvent.setup();
+    render(
+      <CompletedProjectsExplorer
+        initialCaseStudies={[
+          {
+            id: "cp-1",
+            slug: "medilink",
+            title: "Medilink",
+            subtitle: null,
+            client_name: null,
+            is_client_anonymized: false,
+            industry: "Healthcare",
+            category: "Completed project",
+            summary: "Clinical patient portal delivery.",
+            challenge: "Fragmented care workflows.",
+            solution: "Unified Next.js portal.",
+            outcome: "Streamlined patient triage.",
+            metrics: [],
+            tags: ["Next.js"],
+            cover_image_url: null,
+            testimonial_quote: null,
+            testimonial_author: null,
+            testimonial_role: null,
+            is_featured: false,
+            display_order: 1,
+            published_at: "2026-12-18T00:00:00Z",
+          },
+          {
+            id: "cp-2",
+            slug: "finbridge",
+            title: "Finbridge",
+            subtitle: null,
+            client_name: null,
+            is_client_anonymized: false,
+            industry: "Financial services",
+            category: "Completed project",
+            summary: "Payment reconciliation operations.",
+            challenge: "Manual ledger delays.",
+            solution: "Automated reconciliation pipeline.",
+            outcome: "Reliable daily settlement.",
+            metrics: [],
+            tags: ["Python"],
+            cover_image_url: null,
+            testimonial_quote: null,
+            testimonial_author: null,
+            testimonial_role: null,
+            is_featured: false,
+            display_order: 2,
+            published_at: "2026-12-18T00:00:00Z",
+          },
+        ]}
+        initialMeta={{ page: 1, page_size: 24, total: 2, pages: 1 }}
+      />
+    );
+
+    expect(screen.getByText("2 completed projects")).toBeInTheDocument();
+
+    await user.selectOptions(
+      screen.getByLabelText("Industry"),
+      "Healthcare"
+    );
+    expect(screen.getByText("Showing 1 of 2 completed projects")).toBeInTheDocument();
+    expect(screen.getByText("Medilink")).toBeInTheDocument();
+    expect(screen.queryByText("Finbridge")).not.toBeInTheDocument();
+
+    // Combine with search that excludes Medilink -> empty state with Clear Filters
+    await user.type(
+      screen.getByLabelText("Search completed projects"),
+      "Finbridge"
+    );
+    expect(
+      screen.getByText(/No matching completed projects found/i)
+    ).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole("button", { name: "Clear Filters" })[0]);
+    expect(screen.getByText("Finbridge")).toBeInTheDocument();
+    expect(screen.getByText("Medilink")).toBeInTheDocument();
   });
 });

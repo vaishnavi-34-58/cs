@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Quote, Star } from "lucide-react";
 import type { ApiPaginationMeta } from "@/lib/api";
 import {
@@ -13,7 +12,6 @@ import {
   SafeMediaImage,
   SiteEmptyState,
   SiteErrorState,
-  SiteListControls,
   SiteLoadingCards,
   SitePaginationControls,
 } from "./SiteSectionPrimitives";
@@ -28,160 +26,33 @@ export function CaseStudiesExplorer({
   initialMeta?: ApiPaginationMeta | null;
   initialError?: string | null;
 }) {
-  const {
-    items,
-    meta,
-    loading,
-    error,
-    q,
-    category,
-    featuredOnly,
-    page,
-    hasActiveFilters,
-    setPage,
-    updateSearch,
-    updateCategory,
-    updateFeaturedOnly,
-    clearFilters,
-    retry,
-  } = useSiteListQuery<CaseStudyPublicOut>({
-    initialItems,
-    initialMeta,
-    initialError,
-    pageSize: 12,
-    fetcher: (params, signal) =>
-      getCaseStudies(params, { revalidate: false, signal }),
-  });
-
-  const [selectedIndustry, setSelectedIndustry] = useState("");
-  const [knownCategories, setKnownCategories] = useState<string[]>(() =>
-    Array.from(
-      new Set(
-        initialItems
-          .map((item) => item.category)
-          .filter((v): v is string => Boolean(v && v.trim()))
-      )
-    )
-  );
-
-  useEffect(() => {
-    setKnownCategories((prev) => {
-      const merged = new Set(prev);
-      for (const item of items) {
-        if (item.category?.trim()) merged.add(item.category.trim());
-      }
-      return Array.from(merged);
+  const { items, meta, loading, error, page, setPage, retry } =
+    useSiteListQuery<CaseStudyPublicOut>({
+      initialItems,
+      initialMeta,
+      initialError,
+      pageSize: 12,
+      fetcher: (params, signal) =>
+        getCaseStudies(params, { revalidate: false, signal }),
     });
-  }, [items]);
-
-  const industries = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          items
-            .map((item) => item.industry)
-            .filter((v): v is string => Boolean(v && v.trim()))
-        )
-      ),
-    [items]
-  );
-
-  const visibleItems = useMemo(
-    () =>
-      selectedIndustry
-        ? items.filter((item) => item.industry?.trim() === selectedIndustry)
-        : items,
-    [items, selectedIndustry]
-  );
-
-  const combinedFiltersActive = hasActiveFilters || Boolean(selectedIndustry);
-
-  const handleClearAll = () => {
-    setSelectedIndustry("");
-    clearFilters();
-  };
 
   return (
-    <div className="space-y-6">
-      <SiteListControls
-        searchValue={q}
-        onSearchChange={updateSearch}
-        searchPlaceholder="Search case studies by title, challenge, outcome, or tag…"
-        categories={knownCategories}
-        selectedCategory={category}
-        onCategoryChange={updateCategory}
-        featuredOnly={featuredOnly}
-        onFeaturedToggle={updateFeaturedOnly}
-        totalCount={selectedIndustry ? visibleItems.length : meta.total}
-      />
-
-      {industries.length > 0 && (
-        <div
-          role="group"
-          aria-label="Filter by industry"
-          className="flex flex-wrap items-center gap-2"
-        >
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-navy2/70">
-            Industry:
-          </span>
-          <button
-            type="button"
-            onClick={() => setSelectedIndustry("")}
-            aria-pressed={!selectedIndustry}
-            className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-              !selectedIndustry
-                ? "bg-navy text-white"
-                : "border border-navy/15 bg-white text-navy2 hover:border-navy"
-            }`}
-          >
-            All industries
-          </button>
-          {industries.map((ind) => {
-            const active = selectedIndustry === ind;
-            return (
-              <button
-                key={ind}
-                type="button"
-                onClick={() => setSelectedIndustry(active ? "" : ind)}
-                aria-pressed={active}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                  active
-                    ? "bg-[#D8561A] text-white"
-                    : "border border-navy/15 bg-white text-navy2 hover:border-navy"
-                }`}
-              >
-                {ind}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
+    <div>
       {error && <SiteErrorState message={error} onRetry={retry} />}
 
       {loading ? (
         <SiteLoadingCards count={3} />
-      ) : visibleItems.length === 0 ? (
+      ) : items.length === 0 ? (
         <SiteEmptyState
-          title={
-            combinedFiltersActive
-              ? "No matching case studies found"
-              : "No published case studies yet"
-          }
-          description={
-            combinedFiltersActive
-              ? "Try adjusting your search query, category, or industry filter."
-              : "Approved project delivery case studies will appear here once finalized and cleared for public release."
-          }
-          hasActiveFilters={combinedFiltersActive}
-          onClearFilters={handleClearAll}
+          title="No published case studies yet"
+          description="Approved project delivery case studies will appear here once finalized and cleared for public release."
           actionHref="/services"
           actionLabel="Explore IT & Non-IT Solutions"
         />
       ) : (
         <>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visibleItems.map((cs) => {
+            {items.map((cs) => {
               const clientDisplay = resolveCaseStudyClientDisplay(cs);
               return (
                 <article

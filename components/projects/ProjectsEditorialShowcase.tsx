@@ -12,6 +12,12 @@ import {
   type CaseStudyPublicOut,
 } from "@/lib/site-sections";
 import { SafeMediaImage, SiteEmptyState, SiteErrorState } from "@/components/dynamic/SiteSectionPrimitives";
+import { normalizeCompletedProjects } from "./CompletedProjectsExplorer";
+import {
+  collectUniqueFilterOptions,
+  matchesSearchFragments,
+  ProjectAttributeFilterBar,
+} from "./ProjectAttributeFilterBar";
 
 export type ProjectCategoryTab =
   | "all"
@@ -45,6 +51,15 @@ function resolveInitialTab(rawTab?: string): ProjectCategoryTab {
   return "all";
 }
 
+function isProjectOpenForCollaboration(
+  project: AvailableProjectPublicOut
+): boolean {
+  if (!project.application_deadline) return true;
+  const deadline = new Date(project.application_deadline);
+  if (Number.isNaN(deadline.getTime())) return true;
+  return deadline.getTime() >= Date.now();
+}
+
 function getAvailabilityStatus(project: AvailableProjectPublicOut): string {
   if (project.application_deadline) {
     const deadline = new Date(project.application_deadline);
@@ -76,6 +91,109 @@ export function ProjectsEditorialShowcase({
     resolveInitialTab(initialTab)
   );
 
+  // Separate filtering state for Available Projects
+  const [availSearch, setAvailSearch] = useState("");
+  const [availCategory, setAvailCategory] = useState("");
+  const [availCapability, setAvailCapability] = useState("");
+  const [availEngagement, setAvailEngagement] = useState("");
+  const [availTimeline, setAvailTimeline] = useState("");
+
+  // Separate filtering state for Completed Projects
+  const [compSearch, setCompSearch] = useState("");
+  const [compIndustry, setCompIndustry] = useState("");
+  const [compCategory, setCompCategory] = useState("");
+  const [compTag, setCompTag] = useState("");
+
+  const openAvailableProjects = useMemo(
+    () => availableProjects.filter(isProjectOpenForCollaboration),
+    [availableProjects]
+  );
+
+  const availCategoryOptions = useMemo(
+    () => collectUniqueFilterOptions(openAvailableProjects.map((p) => p.category)),
+    [openAvailableProjects]
+  );
+  const availCapabilityOptions = useMemo(
+    () =>
+      collectUniqueFilterOptions(
+        openAvailableProjects.flatMap((p) => p.required_capabilities)
+      ),
+    [openAvailableProjects]
+  );
+  const availEngagementOptions = useMemo(
+    () =>
+      collectUniqueFilterOptions(
+        openAvailableProjects.map((p) => p.engagement_type)
+      ),
+    [openAvailableProjects]
+  );
+  const availTimelineOptions = useMemo(
+    () => collectUniqueFilterOptions(openAvailableProjects.map((p) => p.timeline)),
+    [openAvailableProjects]
+  );
+
+  const filteredAvailableProjects = useMemo(
+    () =>
+      openAvailableProjects.filter((p) => {
+        if (availCategory && p.category.trim() !== availCategory) return false;
+        if (
+          availCapability &&
+          !p.required_capabilities.some((c) => c.trim() === availCapability)
+        ) {
+          return false;
+        }
+        if (
+          availEngagement &&
+          (p.engagement_type?.trim() ?? "") !== availEngagement
+        ) {
+          return false;
+        }
+        if (availTimeline && (p.timeline?.trim() ?? "") !== availTimeline) {
+          return false;
+        }
+        if (
+          !matchesSearchFragments(availSearch, [
+            p.title,
+            p.summary,
+            p.description,
+            p.scope,
+            p.category,
+            p.location,
+            p.engagement_type,
+            p.timeline,
+            ...p.required_capabilities,
+          ])
+        ) {
+          return false;
+        }
+        return true;
+      }),
+    [
+      openAvailableProjects,
+      availCategory,
+      availCapability,
+      availEngagement,
+      availTimeline,
+      availSearch,
+    ]
+  );
+
+  const availFiltersActive = Boolean(
+    availSearch.trim() ||
+      availCategory ||
+      availCapability ||
+      availEngagement ||
+      availTimeline
+  );
+
+  const clearAvailableFilters = () => {
+    setAvailSearch("");
+    setAvailCategory("");
+    setAvailCapability("");
+    setAvailEngagement("");
+    setAvailTimeline("");
+  };
+
   // Separate records categorized specifically as completed projects vs broader case studies
   const completedFromBackend = useMemo(
     () =>
@@ -84,6 +202,47 @@ export function ProjectsEditorialShowcase({
       ),
     [caseStudies]
   );
+
+  const completedRecords = useMemo(
+    () => normalizeCompletedProjects(completedFromBackend, cmsCompleted),
+    [completedFromBackend, cmsCompleted]
+  );
+
+  const compIndustryOptions = useMemo(
+    () => collectUniqueFilterOptions(completedRecords.map((r) => r.industry)),
+    [completedRecords]
+  );
+  const compCategoryOptions = useMemo(
+    () => collectUniqueFilterOptions(completedRecords.map((r) => r.category)),
+    [completedRecords]
+  );
+  const compTagOptions = useMemo(
+    () => collectUniqueFilterOptions(completedRecords.flatMap((r) => r.tags)),
+    [completedRecords]
+  );
+
+  const filteredCompletedRecords = useMemo(
+    () =>
+      completedRecords.filter((r) => {
+        if (compIndustry && r.industry !== compIndustry) return false;
+        if (compCategory && r.category !== compCategory) return false;
+        if (compTag && !r.tags.includes(compTag)) return false;
+        if (!matchesSearchFragments(compSearch, r.searchableText)) return false;
+        return true;
+      }),
+    [completedRecords, compIndustry, compCategory, compTag, compSearch]
+  );
+
+  const compFiltersActive = Boolean(
+    compSearch.trim() || compIndustry || compCategory || compTag
+  );
+
+  const clearCompletedFilters = () => {
+    setCompSearch("");
+    setCompIndustry("");
+    setCompCategory("");
+    setCompTag("");
+  };
 
   // Convert live items into unified image-led showcase items (zero fabricated data)
   const availableCards: ShowcaseCardItem[] = useMemo(
@@ -336,18 +495,78 @@ export function ProjectsEditorialShowcase({
                   </p>
                 </div>
 
-                {availableProjects.length === 0 ? (
+                {(openAvailableProjects.length > 0 || availFiltersActive) && (
+                  <div className="mt-6">
+                    <ProjectAttributeFilterBar
+                      searchValue={availSearch}
+                      onSearchChange={setAvailSearch}
+                      searchPlaceholder="Search available projects by title, scope, location, or capability…"
+                      searchAriaLabel="Search available projects"
+                      filters={[
+                        {
+                          id: "avail-filter-category",
+                          label: "Category",
+                          allLabel: "All Categories",
+                          value: availCategory,
+                          options: availCategoryOptions,
+                          onChange: setAvailCategory,
+                        },
+                        {
+                          id: "avail-filter-capabilities",
+                          label: "Required Skills / Capabilities",
+                          allLabel: "All Capabilities",
+                          value: availCapability,
+                          options: availCapabilityOptions,
+                          onChange: setAvailCapability,
+                        },
+                        {
+                          id: "avail-filter-engagement",
+                          label: "Engagement Type",
+                          allLabel: "All Engagement Types",
+                          value: availEngagement,
+                          options: availEngagementOptions,
+                          onChange: setAvailEngagement,
+                        },
+                        {
+                          id: "avail-filter-timeline",
+                          label: "Timeline",
+                          allLabel: "All Timelines",
+                          value: availTimeline,
+                          options: availTimelineOptions,
+                          onChange: setAvailTimeline,
+                        },
+                      ]}
+                      totalCount={openAvailableProjects.length}
+                      filteredCount={filteredAvailableProjects.length}
+                      itemNoun="available projects"
+                      hasActiveFilters={availFiltersActive}
+                      onClearFilters={clearAvailableFilters}
+                    />
+                  </div>
+                )}
+
+                {filteredAvailableProjects.length === 0 ? (
                   <div className="mt-6">
                     <SiteEmptyState
-                      title="No available projects published right now"
-                      description="Published project opportunities will appear here once opened for partner collaboration."
+                      title={
+                        availFiltersActive
+                          ? "No matching available projects found"
+                          : "No available projects published right now"
+                      }
+                      description={
+                        availFiltersActive
+                          ? "Try adjusting your search keywords or selected filter options."
+                          : "Published project opportunities will appear here once opened for partner collaboration."
+                      }
+                      hasActiveFilters={availFiltersActive}
+                      onClearFilters={clearAvailableFilters}
                       actionHref="/collaborate/apply"
                       actionLabel="Submit Collaboration Profile"
                     />
                   </div>
                 ) : (
                   <div className="mt-7 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-                    {availableProjects.map((project) => {
+                    {filteredAvailableProjects.map((project) => {
                       const visuals = resolveProjectVisualSet({
                         slug: project.slug,
                         title: project.title,
@@ -466,21 +685,73 @@ export function ProjectsEditorialShowcase({
                   </Link>
                 </div>
 
-                {completedCards.length === 0 ? (
+                {(completedRecords.length > 0 || compFiltersActive) && (
+                  <div className="mt-6">
+                    <ProjectAttributeFilterBar
+                      searchValue={compSearch}
+                      onSearchChange={setCompSearch}
+                      searchPlaceholder="Search completed projects by title, summary, industry, or tag…"
+                      searchAriaLabel="Search completed projects"
+                      filters={[
+                        {
+                          id: "showcase-comp-industry",
+                          label: "Industry",
+                          allLabel: "All Industries",
+                          value: compIndustry,
+                          options: compIndustryOptions,
+                          onChange: setCompIndustry,
+                        },
+                        {
+                          id: "showcase-comp-category",
+                          label: "Category",
+                          allLabel: "All Categories",
+                          value: compCategory,
+                          options: compCategoryOptions,
+                          onChange: setCompCategory,
+                        },
+                        {
+                          id: "showcase-comp-tag",
+                          label: "Technologies / Tags",
+                          allLabel: "All Technologies",
+                          value: compTag,
+                          options: compTagOptions,
+                          onChange: setCompTag,
+                        },
+                      ]}
+                      totalCount={completedRecords.length}
+                      filteredCount={filteredCompletedRecords.length}
+                      itemNoun="completed projects"
+                      hasActiveFilters={compFiltersActive}
+                      onClearFilters={clearCompletedFilters}
+                    />
+                  </div>
+                )}
+
+                {filteredCompletedRecords.length === 0 ? (
                   <div className="mt-6">
                     <SiteEmptyState
-                      title="No completed projects published yet"
-                      description="Completed delivery engagements will appear here once published."
+                      title={
+                        compFiltersActive
+                          ? "No matching completed projects found"
+                          : "No completed projects published yet"
+                      }
+                      description={
+                        compFiltersActive
+                          ? "Try adjusting your industry, category, or search criteria."
+                          : "Completed delivery engagements will appear here once published."
+                      }
+                      hasActiveFilters={compFiltersActive}
+                      onClearFilters={clearCompletedFilters}
                       actionHref="/collaborate"
                       actionLabel="Explore Collaboration"
                     />
                   </div>
                 ) : (
                   <div className="mt-7 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-                    {completedCards.map((item) => (
+                    {filteredCompletedRecords.map((item) => (
                       <article key={item.key} className="flex flex-col">
                         <Link
-                          href={item.href}
+                          href={`/projects/completed/${encodeURIComponent(item.slug)}`}
                           className="group flex flex-1 flex-col overflow-hidden rounded-xl border border-navy/12 bg-white transition-all duration-200 hover:border-navy/35 hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                         >
                           <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-navy/10 bg-[#EAECF2]">
@@ -494,7 +765,7 @@ export function ProjectsEditorialShowcase({
                           <div className="flex flex-1 flex-col justify-between p-6">
                             <div>
                               <span className="inline-block rounded-full border border-navy/15 bg-[#FAFBFD] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.11em] text-navy2">
-                                {item.categoryLabel}
+                                {item.industry || item.category || "Completed Project"}
                               </span>
                               <h3 className="mt-3 font-heading text-lg font-bold text-navy transition-colors group-hover:text-[#D8561A]">
                                 {item.title}
