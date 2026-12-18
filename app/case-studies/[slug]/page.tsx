@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Quote } from "lucide-react";
+import { ArrowRight, CheckCircle2, Quote } from "lucide-react";
 import {
   DynamicSectionHeader,
-  SafeMediaImage,
   SiteErrorState,
 } from "@/components/dynamic/SiteSectionPrimitives";
 import {
@@ -12,6 +11,7 @@ import {
   type DetailMetadataItem,
   type RelatedProjectLink,
 } from "@/components/projects/ProjectDetailEditorialShell";
+import { parseCaseStudySolution } from "@/lib/project-filters";
 import { resolveProjectVisualSet } from "@/lib/project-media";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import {
@@ -71,7 +71,7 @@ export default async function CaseStudyDetailPage({
           eyebrow="CASE STUDIES"
           title="Case study unavailable"
           description="We could not retrieve this case study from the server right now."
-          backHref="/case-studies"
+          backHref="/projects#case-studies"
           backLabel="Back to Case Studies"
         />
         <section className="bg-white py-12 sm:py-16">
@@ -133,17 +133,19 @@ export default async function CaseStudyDetailPage({
           }))
       : [];
 
+  const parsedSolution = parseCaseStudySolution(cs.solution, cs.tags);
+
   return (
     <ProjectDetailEditorialShell
       categoryLabel="Case Studies"
-      categoryHref="/case-studies"
+      categoryHref="/projects#case-studies"
       title={cs.title}
       intro={cs.subtitle || cs.summary || cs.outcome}
       metadata={metadataItems}
       visuals={visuals}
       relatedHeading="More Case Studies"
       relatedProjects={relatedProjects}
-      backHref="/case-studies"
+      backHref="/projects#case-studies"
       backLabel="Back to Case Studies"
       actions={
         <div className="flex flex-wrap items-center gap-3">
@@ -155,7 +157,7 @@ export default async function CaseStudyDetailPage({
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
-            href="/projects?tab=available"
+            href="/projects#available-projects"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-navy/25 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-navy transition-colors hover:border-navy hover:bg-soft"
           >
             <span>View Open Projects</span>
@@ -171,9 +173,14 @@ export default async function CaseStudyDetailPage({
               01 · Project Overview
             </p>
             <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              Engagement Context
+              Project Overview
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-navy2/85 sm:text-base">
+            {cs.subtitle && (
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.1em] text-muted">
+                {cs.subtitle}
+              </p>
+            )}
+            <p className="mt-3 text-sm leading-relaxed text-navy2/85 sm:text-base">
               {cs.summary ||
                 `Structured ${cs.industry ? `${cs.industry} ` : ""}delivery engagement coordinated through Coral Swift Technologies.`}
             </p>
@@ -184,7 +191,7 @@ export default async function CaseStudyDetailPage({
               02 · Business Challenge
             </p>
             <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              Operational &amp; Technical Need
+              Business Challenge
             </h2>
             <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
               {cs.challenge}
@@ -193,59 +200,122 @@ export default async function CaseStudyDetailPage({
         </div>
       </section>
 
-      {/* 3. CORAL SWIFT'S APPROACH & 4. SOLUTION DELIVERED (Asymmetric Split with Large Image) */}
-      <section className="grid items-center gap-10 rounded-2xl bg-white p-7 shadow-card sm:p-10 lg:grid-cols-12 lg:p-14">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-navy/10 bg-[#EAECF2] lg:col-span-6">
-          <SafeMediaImage
-            src={visuals.gallery[1] ?? visuals.featured}
-            alt={`${cs.title} solution architecture`}
-            sizes="(max-width: 1024px) 100vw, 50vw"
-          />
-        </div>
-
-        <div className="space-y-8 lg:col-span-6 lg:pl-4">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
-              03 · Coral Swift&apos;s Approach
-            </p>
-            <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy">
-              Requirement Scoping &amp; Team Alignment
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-navy2/85 sm:text-base">
-              Coral Swift defined delivery milestones, operational standards, and
-              qualified team alignment tailored to{" "}
-              {cs.industry ? `${cs.industry} ` : ""}requirements before
-              execution.
-            </p>
-          </div>
-
-          <div className="border-t border-line pt-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
-              04 · Solution Delivered
-            </p>
-            <h3 className="mt-2 font-heading text-xl font-bold text-navy">
-              Implemented Solution
-            </h3>
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
-              {cs.solution}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. IMPLEMENTATION & 6. VERIFIED OUTCOMES */}
+      {/* 3. SOLUTION DELIVERED & 4. IMPLEMENTATION AND KEY FEATURES (Content-focused, zero extra images) */}
       <section className="rounded-2xl bg-white p-7 shadow-card sm:p-10 lg:p-14">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
-              05 · Implementation
+              03 · Solution Delivered
             </p>
             <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy">
-              Execution &amp; Governance
+              Solution Delivered
             </h2>
+            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
+              {parsedSolution.overviewNarrative}
+            </p>
+          </div>
 
-            {cs.metrics.length > 0 ? (
-              <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="border-t border-line pt-7 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
+              04 · Delivery Scope
+            </p>
+            <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy">
+              Implementation &amp; Key Features
+            </h2>
+            <dl className="mt-4 space-y-3 text-sm leading-relaxed text-navy2/85 sm:text-base">
+              {cs.industry && (
+                <div>
+                  <dt className="font-semibold text-navy">Domain &amp; Scope</dt>
+                  <dd className="mt-0.5">
+                    {cs.industry} — {cs.category || "Completed project"}
+                  </dd>
+                </div>
+              )}
+              {cs.subtitle && (
+                <div>
+                  <dt className="font-semibold text-navy">Engagement Timeline</dt>
+                  <dd className="mt-0.5">{cs.subtitle}</dd>
+                </div>
+              )}
+              <div>
+                <dt className="font-semibold text-navy">Execution Governance</dt>
+                <dd className="mt-0.5">
+                  Delivered under defined milestone tracking, requirement alignment, and quality assurance coordinated by Coral Swift.
+                </dd>
+              </div>
+            </dl>
+
+            {parsedSolution.keyFeatures.length > 0 && (
+              <ul
+                className="mt-5 grid gap-2.5 sm:grid-cols-2"
+                aria-label="Key features"
+              >
+                {parsedSolution.keyFeatures.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-start gap-2 rounded-lg border border-navy/10 bg-[#FAFBFD] px-3 py-2 text-xs font-semibold text-navy sm:text-sm sm:font-medium"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#D8561A]"
+                      aria-hidden="true"
+                    />
+                    <span className="capitalize">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. TECHNOLOGIES USED & 6. RESULTS AND OUTCOMES */}
+      <section className="rounded-2xl bg-white p-7 shadow-card sm:p-10 lg:p-14">
+        <div className="grid gap-10 lg:grid-cols-12">
+          {parsedSolution.technologies.length > 0 && (
+            <div className="lg:col-span-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
+                05 · Technical Stack
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy">
+                Technologies Used
+              </h2>
+              <ul
+                className="mt-5 flex flex-wrap gap-2"
+                aria-label="Technologies used"
+              >
+                {parsedSolution.technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-md border border-navy/15 bg-[#FAFBFD] px-3 py-1.5 text-xs font-semibold text-navy"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div
+            className={
+              parsedSolution.technologies.length > 0
+                ? "space-y-6 border-t border-line pt-7 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+                : "space-y-6 lg:col-span-12"
+            }
+          >
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
+                06 · Verified Outcomes
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy">
+                Results &amp; Outcomes
+              </h2>
+              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
+                {cs.outcome}
+              </p>
+            </div>
+
+            {cs.metrics.length > 0 && (
+              <dl className="grid gap-3 sm:grid-cols-2">
                 {cs.metrics.map((metric, idx) => {
                   const entry = Object.entries(metric)[0];
                   if (!entry) return null;
@@ -264,42 +334,7 @@ export default async function CaseStudyDetailPage({
                   );
                 })}
               </dl>
-            ) : (
-              <p className="mt-3 text-sm leading-relaxed text-navy2/85">
-                Delivered under written milestone tracking, coordinated quality
-                checkpoints, and direct Coral Swift engagement oversight.
-              </p>
             )}
-
-            {cs.tags.length > 0 && (
-              <ul
-                className="mt-6 flex flex-wrap gap-2"
-                aria-label="Capabilities and deliverables"
-              >
-                {cs.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="rounded-md border border-navy/12 bg-[#FAFBFD] px-3 py-1 text-xs font-medium text-navy"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          <div className="space-y-6 border-t border-line pt-7 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
-                06 · Verified Outcomes
-              </p>
-              <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy">
-                Delivery Results
-              </h2>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
-                {cs.outcome}
-              </p>
-            </div>
 
             {cs.testimonial_quote && (
               <blockquote className="rounded-xl border border-navy/12 bg-[#FAF8F4] p-6">

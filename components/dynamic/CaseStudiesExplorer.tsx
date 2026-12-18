@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Quote, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ApiPaginationMeta } from "@/lib/api";
 import {
   getCaseStudies,
-  resolveCaseStudyClientDisplay,
   type CaseStudyPublicOut,
 } from "@/lib/site-sections";
 import {
@@ -53,118 +52,51 @@ export function CaseStudiesExplorer({
         <>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {items.map((cs) => {
-              const clientDisplay = resolveCaseStudyClientDisplay(cs);
+              const shortDescription = cs.summary || cs.outcome;
+              const detailHref = `/case-studies/${encodeURIComponent(cs.slug)}`;
               return (
                 <article
                   key={cs.id}
                   className="flex flex-col overflow-hidden rounded-xl border border-navy/12 bg-white shadow-xs transition-all duration-200 hover:border-navy/35 hover:shadow-md"
                 >
                   {cs.cover_image_url && (
-                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-navy/10 bg-[#F4F5F7]">
+                    <Link
+                      href={detailHref}
+                      className="group relative block aspect-[16/9] w-full overflow-hidden border-b border-navy/10 bg-[#F4F5F7]"
+                    >
                       <SafeMediaImage
                         src={cs.cover_image_url}
                         alt={cs.title}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
                       />
-                    </div>
+                    </Link>
                   )}
 
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap gap-1.5">
-                          {cs.category && (
-                            <span className="rounded-full bg-[#FAF8F4] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-navy">
-                              {cs.category}
-                            </span>
-                          )}
-                          {cs.industry && (
-                            <span className="rounded-full border border-navy/10 px-2.5 py-0.5 text-[11px] font-medium text-navy2">
-                              {cs.industry}
-                            </span>
-                          )}
-                        </div>
-                        {cs.is_featured && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-orange/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#C24018]">
-                            <Star className="h-3 w-3" aria-hidden="true" />
-                            <span>Featured</span>
-                          </span>
-                        )}
-                      </div>
-
-                      <h2 className="mt-3.5 font-heading text-lg font-bold leading-snug text-navy sm:text-xl">
+                      <h2 className="font-heading text-lg font-bold leading-snug text-navy sm:text-xl">
                         <Link
-                          href={`/case-studies/${encodeURIComponent(cs.slug)}`}
+                          href={detailHref}
                           className="transition-colors hover:text-[#D8561A]"
                         >
                           {cs.title}
                         </Link>
                       </h2>
 
-                      {cs.subtitle && (
-                        <p className="mt-1 text-xs font-semibold text-navy2/75">
-                          {cs.subtitle}
+                      {shortDescription && (
+                        <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-navy2/80">
+                          {shortDescription}
                         </p>
-                      )}
-
-                      <p className="mt-2 text-xs font-medium text-navy2/70">
-                        {clientDisplay
-                          ? `Client: ${clientDisplay}`
-                          : "Confidential Client Engagement"}
-                      </p>
-
-                      {(cs.summary || cs.outcome) && (
-                        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-navy2/85">
-                          {cs.summary || cs.outcome}
-                        </p>
-                      )}
-
-                      {cs.metrics.length > 0 && (
-                        <dl className="mt-4 grid grid-cols-2 gap-2.5 border-t border-navy/10 pt-3.5">
-                          {cs.metrics.slice(0, 2).map((metric, idx) => {
-                            const entry = Object.entries(metric)[0];
-                            if (!entry) return null;
-                            return (
-                              <div key={idx} className="rounded-lg bg-[#FAFBFD] p-2.5">
-                                <dt className="text-[10px] font-semibold uppercase tracking-wider text-navy2/70">
-                                  {entry[0]}
-                                </dt>
-                                <dd className="mt-0.5 font-heading text-sm font-bold text-navy">
-                                  {entry[1]}
-                                </dd>
-                              </div>
-                            );
-                          })}
-                        </dl>
-                      )}
-
-                      {cs.testimonial_quote && (
-                        <blockquote className="mt-4 border-l-2 border-orange pl-3 text-xs italic leading-relaxed text-navy2/85">
-                          <Quote className="mb-1 h-3.5 w-3.5 text-[#D8561A]" aria-hidden="true" />
-                          <p className="line-clamp-2">&ldquo;{cs.testimonial_quote}&rdquo;</p>
-                        </blockquote>
-                      )}
-
-                      {cs.tags.length > 0 && (
-                        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Case study tags">
-                          {cs.tags.slice(0, 4).map((tag) => (
-                            <li
-                              key={tag}
-                              className="rounded border border-navy/10 bg-[#FAFBFD] px-2 py-0.5 text-[11px] font-medium text-navy2"
-                            >
-                              {tag}
-                            </li>
-                          ))}
-                        </ul>
                       )}
                     </div>
 
                     <div className="mt-5 border-t border-navy/10 pt-4">
                       <Link
-                        href={`/case-studies/${encodeURIComponent(cs.slug)}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors hover:text-[#D8561A]"
+                        href={detailHref}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-navy transition-colors hover:text-[#D8561A]"
                       >
-                        <span>Read full case study</span>
+                        <span>Read Case Study</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                     </div>

@@ -13,6 +13,7 @@ import { SecurityHandlingExplorer } from "./SecurityHandlingExplorer";
 import { CertificationsPreviewStrip } from "./DynamicSectionPreviews";
 import { CompletedProjectsExplorer } from "@/components/projects/CompletedProjectsExplorer";
 import { ProjectsEditorialShowcase } from "@/components/projects/ProjectsEditorialShowcase";
+import { parseCaseStudySolution } from "@/lib/project-filters";
 
 afterEach(() => {
   cleanup();
@@ -161,10 +162,29 @@ describe("Six dynamic CMS UI components", () => {
     );
 
     expect(screen.queryByText(/Hidden MegaBank Ltd/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/Confidential Client Engagement/i)).toBeInTheDocument();
+    expect(
+      screen.getByText("Streamlined KYC documentation queues.")
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Read Case Study" })).toHaveAttribute(
+      "href",
+      "/case-studies/banking-kyc-modernization"
+    );
+    expect(screen.queryByText(/Cycle Time/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
     expect(screen.queryByText(/Featured only/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/All industries/i)).not.toBeInTheDocument();
+
+    const parsed = parseCaseStudySolution(
+      "Unified platform.\n\nKey features: online booking, pharmacy.\n\nTechnologies used: Next.js, TypeScript.",
+      ["Healthcare"]
+    );
+    expect(parsed.overviewNarrative).toBe("Unified platform.");
+    expect(parsed.keyFeatures).toEqual(["online booking", "pharmacy"]);
+    expect(parsed.technologies).toEqual([
+      "Next.js",
+      "TypeScript",
+      "Healthcare",
+    ]);
   });
 
   it("never renders personal email addresses in LeadershipExplorer or zero values in Statistics", () => {
@@ -245,8 +265,7 @@ describe("Six dynamic CMS UI components", () => {
     expect(screen.getByText("OWASP ASVS")).toBeInTheDocument();
   });
 
-  it("renders redesigned ProjectsEditorialShowcase with category tabs, 5-item Explore Our Work, and links to detail pages", async () => {
-    const user = userEvent.setup();
+  it("renders enhanced ProjectsEditorialShowcase with anchor navigation, continuous sections, closing CTA, and removes repeated sections", () => {
     render(
       <ProjectsEditorialShowcase
         availableProjects={[
@@ -303,24 +322,54 @@ describe("Six dynamic CMS UI components", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Projects" })
     ).toBeInTheDocument();
+
+    const sectionNav = screen.getByRole("navigation", {
+      name: "Project sections",
+    });
     expect(
-      screen.getByRole("heading", {
-        level: 2,
+      sectionNav.querySelector('a[href="#all-projects"]')
+    ).toHaveTextContent("All Projects");
+    expect(
+      sectionNav.querySelector('a[href="#available-projects"]')
+    ).toHaveTextContent("Available Projects");
+    expect(
+      sectionNav.querySelector('a[href="#completed-projects"]')
+    ).toHaveTextContent("Completed Projects");
+    expect(
+      sectionNav.querySelector('a[href="#case-studies"]')
+    ).toHaveTextContent("Case Studies");
+
+    // Repeated sections removed cleanly
+    expect(
+      screen.queryByRole("heading", {
         name: "Delivering Capabilities Across Industries",
       })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { level: 2, name: "Explore Our Work" })
-    ).toBeInTheDocument();
-
-    // Switch to Completed Projects tab -> hides Available Projects heading, shows Completed Projects
-    await user.click(screen.getByRole("button", { name: "Completed Projects" }));
-    expect(
-      screen.queryByRole("heading", { level: 2, name: "Available Projects" })
     ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Explore Our Work" })
+    ).not.toBeInTheDocument();
+
+    // All directory sections displayed continuously without tabs hiding them
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Available Projects" })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "Completed Projects" })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Case Studies" })
+    ).toBeInTheDocument();
+
+    // Closing CTA linking to Contact page
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /Discuss Your Project With Coral Swift/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Contact Coral Swift" })
+    ).toHaveAttribute("href", "/contact?enquiry=Project+Enquiry");
   });
 
   it("renders staggered two-certificate showcase without Issued by or View Details and opens/closes certificate preview modal", async () => {
@@ -441,8 +490,7 @@ describe("Six dynamic CMS UI components", () => {
     ).toBeInTheDocument();
   });
 
-  it("supports combined industry, tag, and search filtering with Clear Filters on CompletedProjectsExplorer and ProjectsEditorialShowcase", async () => {
-    const user = userEvent.setup();
+  it("renders CompletedProjectsExplorer cards without search or filter controls", () => {
     render(
       <CompletedProjectsExplorer
         initialCaseStudies={[
@@ -497,27 +545,9 @@ describe("Six dynamic CMS UI components", () => {
       />
     );
 
-    expect(screen.getByText("2 completed projects")).toBeInTheDocument();
-
-    await user.selectOptions(
-      screen.getByLabelText("Industry"),
-      "Healthcare"
-    );
-    expect(screen.getByText("Showing 1 of 2 completed projects")).toBeInTheDocument();
+    expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Industry")).not.toBeInTheDocument();
     expect(screen.getByText("Medilink")).toBeInTheDocument();
-    expect(screen.queryByText("Finbridge")).not.toBeInTheDocument();
-
-    // Combine with search that excludes Medilink -> empty state with Clear Filters
-    await user.type(
-      screen.getByLabelText("Search completed projects"),
-      "Finbridge"
-    );
-    expect(
-      screen.getByText(/No matching completed projects found/i)
-    ).toBeInTheDocument();
-
-    await user.click(screen.getAllByRole("button", { name: "Clear Filters" })[0]);
     expect(screen.getByText("Finbridge")).toBeInTheDocument();
-    expect(screen.getByText("Medilink")).toBeInTheDocument();
   });
 });
