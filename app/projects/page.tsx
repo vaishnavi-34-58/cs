@@ -4,7 +4,7 @@ import { fetchBackendGet, type PublicContentItem } from "@/lib/api";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import { getAvailableProjects, getCaseStudies } from "@/lib/site-sections";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -17,6 +17,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects | Coral Swift",
+    description:
+      "Project opportunities, completed deliveries, and enterprise case studies coordinated by Coral Swift Technologies.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export default async function ProjectsPage({
@@ -25,11 +32,11 @@ export default async function ProjectsPage({
   searchParams?: { tab?: string };
 }) {
   const [availRes, csRes, cmsCompRes] = await Promise.all([
-    getAvailableProjects({ page: 1, page_size: 20 }, { revalidate: false }),
-    getCaseStudies({ page: 1, page_size: 20 }, { revalidate: false }),
+    getAvailableProjects({ page: 1, page_size: 20 }, { revalidate: 60 }),
+    getCaseStudies({ page: 1, page_size: 20 }, { revalidate: 60 }),
     fetchBackendGet<PublicContentItem[]>(
       "/api/v1/content?category=Completed%20Projects&page=1&page_size=20",
-      { revalidate: false }
+      { revalidate: 60 }
     ),
   ]);
 

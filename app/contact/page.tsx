@@ -17,6 +17,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | Coral Swift",
+    description:
+      "Connect with Coral Swift for general enquiries, IT and Non-IT collaboration questions, or reference status lookup.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export const revalidate = 60;

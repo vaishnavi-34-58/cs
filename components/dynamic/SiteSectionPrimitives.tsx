@@ -12,7 +12,6 @@ import {
   Briefcase,
   Building2,
   CheckCircle2,
-  ChevronRight,
   Clock,
   FileCheck2,
   FolderOpen,
@@ -154,7 +153,6 @@ export function SafeMediaImage({
 }
 
 export function DynamicSectionHeader({
-  breadcrumbs,
   eyebrow,
   title,
   description,
@@ -171,32 +169,6 @@ export function DynamicSectionHeader({
   return (
     <section className="border-b border-white/10 bg-[#080B2E] py-12 text-white sm:py-16">
       <div className="shell">
-        {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-4">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/65">
-              {breadcrumbs.map((item, idx) => {
-                const isLast = idx === breadcrumbs.length - 1;
-                return (
-                  <li key={`${item.label}-${idx}`} className="flex items-center gap-1.5">
-                    {idx > 0 && (
-                      <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-                    )}
-                    {item.href && !isLast ? (
-                      <Link href={item.href} className="hover:text-white">
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <span aria-current={isLast ? "page" : undefined} className="text-white">
-                        {item.label}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-        )}
-
         {backHref && backLabel && (
           <Link
             href={backHref}

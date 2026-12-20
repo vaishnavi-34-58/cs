@@ -1,6 +1,4 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { ChevronRight } from "lucide-react";
 import { CertificationsExplorer } from "@/components/dynamic/CertificationsExplorer";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import { getCertifications } from "@/lib/site-sections";
@@ -20,12 +18,6 @@ export const metadata: Metadata = {
   },
 };
 
-const BREADCRUMBS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Certifications & Compliance" },
-];
-
 export default async function CertificationsPage() {
   const res = await getCertifications({ page: 1, page_size: 12 }, { revalidate: false });
 
@@ -33,30 +25,6 @@ export default async function CertificationsPage() {
     <>
       <section className="border-b border-navy/10 bg-[#F7F8FB] py-10 text-navy sm:py-14">
         <div className="shell">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-navy2/65">
-              {BREADCRUMBS.map((item, idx) => {
-                const isLast = idx === BREADCRUMBS.length - 1;
-                return (
-                  <li key={item.label} className="flex items-center gap-1.5">
-                    {idx > 0 && (
-                      <ChevronRight className="h-3.5 w-3.5 opacity-55" aria-hidden="true" />
-                    )}
-                    {item.href && !isLast ? (
-                      <Link href={item.href} className="transition-colors hover:text-navy">
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <span aria-current="page" className="font-semibold text-navy">
-                        {item.label}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold tracking-[0.18em] text-[#D8561A] uppercase">

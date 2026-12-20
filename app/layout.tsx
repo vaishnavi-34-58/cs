@@ -75,11 +75,11 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Coral Swift | Connecting Global Opportunities with Delivery Excellence",
     description:
       "International IT and Non-IT project solutions and a structured delivery collaboration platform.",
-    images: ["/logo.png"],
+    images: ["/opengraph-image"],
   },
 };
 

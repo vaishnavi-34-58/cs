@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CaseStudiesExplorer } from "@/components/dynamic/CaseStudiesExplorer";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import { getCaseStudies } from "@/lib/site-sections";
@@ -20,12 +20,6 @@ export const metadata: Metadata = {
   },
 };
 
-const BREADCRUMBS = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Case Studies" },
-];
-
 export default async function CaseStudiesPage() {
   const res = await getCaseStudies({ page: 1, page_size: 12 }, { revalidate: false });
 
@@ -37,30 +31,6 @@ export default async function CaseStudiesPage() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#F37336]"
         />
         <div className="shell">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/65">
-              {BREADCRUMBS.map((item, idx) => {
-                const isLast = idx === BREADCRUMBS.length - 1;
-                return (
-                  <li key={item.label} className="flex items-center gap-1.5">
-                    {idx > 0 && (
-                      <ChevronRight className="h-3.5 w-3.5 opacity-55" aria-hidden="true" />
-                    )}
-                    {item.href && !isLast ? (
-                      <Link href={item.href} className="transition-colors hover:text-white">
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <span aria-current="page" className="font-semibold text-white">
-                        {item.label}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </nav>
-
           <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8">
               <p className="text-xs font-semibold tracking-[0.18em] text-[#FF7A38] uppercase">

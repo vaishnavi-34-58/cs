@@ -320,24 +320,11 @@ describe("Six dynamic CMS UI components", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Projects" })
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Projects we deliver, and projects open to you",
+      })
     ).toBeInTheDocument();
-
-    const sectionNav = screen.getByRole("navigation", {
-      name: "Project sections",
-    });
-    expect(
-      sectionNav.querySelector('a[href="#all-projects"]')
-    ).toHaveTextContent("All Projects");
-    expect(
-      sectionNav.querySelector('a[href="#available-projects"]')
-    ).toHaveTextContent("Available Projects");
-    expect(
-      sectionNav.querySelector('a[href="#completed-projects"]')
-    ).toHaveTextContent("Completed Projects");
-    expect(
-      sectionNav.querySelector('a[href="#case-studies"]')
-    ).toHaveTextContent("Case Studies");
 
     // Repeated sections removed cleanly
     expect(
@@ -351,20 +338,20 @@ describe("Six dynamic CMS UI components", () => {
 
     // All directory sections displayed continuously without tabs hiding them
     expect(
-      screen.getByRole("heading", { level: 2, name: "Available Projects" })
+      screen.getByRole("heading", { level: 2, name: "Available projects" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "Completed Projects" })
+      screen.getByRole("heading", { level: 2, name: "Completed projects" })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "Case Studies" })
+      screen.getByRole("heading", { level: 2, name: "Case studies" })
     ).toBeInTheDocument();
 
     // Closing CTA linking to Contact page
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: /Discuss Your Project With Coral Swift/i,
+        name: /Have a project in mind\?/i,
       })
     ).toBeInTheDocument();
     expect(

@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import {
   DynamicSectionHeader,
   SafeMediaImage,
   SiteErrorState,
 } from "@/components/dynamic/SiteSectionPrimitives";
 import {
-  ProjectDetailEditorialShell,
-  type DetailMetadataItem,
-  type RelatedProjectLink,
-} from "@/components/projects/ProjectDetailEditorialShell";
+  ProjectDetailBottomCta,
+  ProjectPrevNextNav,
+} from "@/components/projects/ProjectDetailPrimitives";
 import { getPublishedCmsItem } from "@/lib/cms";
+import { parseCaseStudySolution } from "@/lib/project-filters";
 import { resolveProjectVisualSet } from "@/lib/project-media";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 import {
@@ -24,6 +24,13 @@ import {
 } from "@/lib/site-sections";
 
 export const dynamic = "force-dynamic";
+
+function extractYear(isoOrDate: string | null | undefined): string | null {
+  if (!isoOrDate) return null;
+  const d = new Date(isoOrDate);
+  if (Number.isNaN(d.getTime())) return null;
+  return String(d.getFullYear());
+}
 
 export async function generateMetadata({
   params,
@@ -58,10 +65,10 @@ export default async function CompletedProjectDetailPage({
 }: {
   params: { slug: string };
 }) {
-  const [csRes, relatedRes] = await Promise.all([
+  const [csRes, listRes] = await Promise.all([
     getCaseStudyBySlug(params.slug, { revalidate: false }),
     getCaseStudies(
-      { category: "Completed project", page: 1, page_size: 4 },
+      { category: "Completed project", page: 1, page_size: 24 },
       { revalidate: false }
     ),
   ]);
@@ -96,12 +103,21 @@ export default async function CompletedProjectDetailPage({
   const cs = csRes.ok ? csRes.data : null;
   const title = cs ? cs.title : cmsFallback!.title;
   const category = cs?.category || cmsFallback?.category || "Completed project";
-  const industry = cs?.industry || "Enterprise Delivery";
+  const industry = cs?.industry || null;
   const summary = cs ? cs.subtitle || cs.summary || cs.outcome : cmsFallback!.summary;
   const clientDisplay = cs ? resolveCaseStudyClientDisplay(cs) : null;
-  const publishedDate = formatPublicDate(
-    cs ? cs.published_at : cmsFallback?.published_at
-  );
+  const publishedRaw = cs ? cs.published_at : cmsFallback?.published_at;
+  const publishedYear = extractYear(publishedRaw);
+  const publishedDate = formatPublicDate(publishedRaw);
+
+  const safeAuthor =
+    cs &&
+    cs.is_client_anonymized &&
+    cs.testimonial_author &&
+    cs.client_name &&
+    cs.testimonial_author.toLowerCase().includes(cs.client_name.toLowerCase())
+      ? "Client Stakeholder"
+      : cs?.testimonial_author;
 
   const visuals = resolveProjectVisualSet({
     slug: params.slug,
@@ -111,189 +127,272 @@ export default async function CompletedProjectDetailPage({
     primaryImageUrl: cs ? cs.cover_image_url : cmsFallback?.image_url,
   });
 
-  const metadataItems: DetailMetadataItem[] = [
-    { label: "Category", value: category },
-    { label: "Industry", value: industry },
-    { label: "Delivery Status", value: "Completed" },
-    {
-      label: clientDisplay ? "Client" : "Published",
-      value: clientDisplay || publishedDate || "Delivered",
-    },
-  ];
+  const parsedSolution = cs
+    ? parseCaseStudySolution(cs.solution, cs.tags)
+    : { overviewNarrative: cmsFallback!.body, keyFeatures: [], technologies: cmsFallback!.tags };
 
-  const relatedProjects: RelatedProjectLink[] =
-    relatedRes.ok && Array.isArray(relatedRes.data)
-      ? relatedRes.data
-          .filter((item) => item.slug !== params.slug)
-          .slice(0, 3)
-          .map((item) => ({
-            slug: item.slug,
-            title: item.title,
-            category: item.industry || item.category || "Completed project",
-            summary: item.summary || item.outcome,
-            href: `/projects/completed/${encodeURIComponent(item.slug)}`,
-            imageSrc: resolveProjectVisualSet({
-              slug: item.slug,
-              title: item.title,
-              category: item.category,
-              industry: item.industry,
-              primaryImageUrl: item.cover_image_url,
-            }).featured,
-          }))
+  const metricEntries =
+    cs && Array.isArray(cs.metrics)
+      ? cs.metrics
+          .map((m) => Object.entries(m)[0])
+          .filter((entry): entry is [string, string] => Boolean(entry && entry[0] && entry[1]))
       : [];
 
+  const sidebarFacts = [
+    industry ? { label: "Industry", value: industry } : null,
+    publishedYear ? { label: "Year", value: publishedYear } : null,
+    !publishedYear && publishedDate
+      ? { label: "Published", value: publishedDate }
+      : null,
+    category ? { label: "Services", value: category } : null,
+    clientDisplay ? { label: "Client", value: clientDisplay } : null,
+  ].filter((item): item is { label: string; value: string } => item !== null);
+
+  // Previous / Next navigation
+  const allCompleted =
+    listRes.ok && Array.isArray(listRes.data) ? listRes.data : [];
+  const currentIdx = allCompleted.findIndex((item) => item.slug === params.slug);
+  const prevItem = currentIdx > 0 ? allCompleted[currentIdx - 1] : null;
+  const nextItem =
+    currentIdx >= 0 && currentIdx < allCompleted.length - 1
+      ? allCompleted[currentIdx + 1]
+      : null;
+
   return (
-    <ProjectDetailEditorialShell
-      categoryLabel="Completed Projects"
-      categoryHref="/projects/completed"
-      title={title}
-      intro={summary}
-      metadata={metadataItems}
-      visuals={visuals}
-      relatedHeading="Related Completed Projects"
-      relatedProjects={relatedProjects}
-      backHref="/projects/completed"
-      backLabel="Back to Completed Projects"
-      actions={
-        <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href="/contact?enquiry=Project+Enquiry"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-navy px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#D8561A]"
-          >
-            <span>Discuss a Similar Project</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          {cs && (
-            <Link
-              href={`/case-studies/${encodeURIComponent(cs.slug)}`}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-navy/25 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-navy transition-colors hover:border-navy hover:bg-soft"
-            >
-              <span>View Case Study View</span>
-            </Link>
-          )}
-        </div>
-      }
-    >
-      {/* SECTION 1: Delivery Overview & Scope of Work */}
-      <section className="rounded-2xl bg-white p-7 shadow-card sm:p-10 lg:p-14">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
-              Project Delivery
-            </p>
-            <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              Overview &amp; Services Delivered
-            </h2>
-
-            <dl className="mt-7 space-y-4 border-t border-line pt-6 text-sm">
-              <div>
-                <dt className="text-xs text-muted">Domain / Industry</dt>
-                <dd className="mt-0.5 font-semibold text-navy">{industry}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted">Services Delivered</dt>
-                <dd className="mt-0.5 font-semibold text-navy">{category}</dd>
-              </div>
-              {publishedDate && (
-                <div>
-                  <dt className="text-xs text-muted">Record Published</dt>
-                  <dd className="mt-0.5 font-medium text-navy">{publishedDate}</dd>
-                </div>
-              )}
-              {cs && cs.tags.length > 0 && (
-                <div>
-                  <dt className="text-xs text-muted">Deliverables &amp; Focus Areas</dt>
-                  <dd className="mt-2 flex flex-wrap gap-1.5">
-                    {cs.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded border border-navy/10 bg-[#FAFBFD] px-2.5 py-1 text-xs font-medium text-navy2"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
-            </dl>
-          </div>
-
-          <div className="space-y-8 lg:col-span-7">
-            <div>
-              <h3 className="font-heading text-lg font-bold text-navy">
-                Project Overview
-              </h3>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
-                {cs ? cs.summary || cs.outcome : cmsFallback!.body}
-              </p>
-            </div>
-
-            {cs && (
-              <div className="border-t border-line pt-7">
-                <h3 className="font-heading text-lg font-bold text-navy">
-                  Scope of Work
-                </h3>
-                <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
-                  {cs.challenge}
-                </p>
-              </div>
+    <div className="bg-[#EEF1F5] text-navy">
+      {/* DARK NAVY HERO */}
+      <section
+        className={`relative overflow-hidden bg-[#080B2E] pt-8 text-white sm:pt-12 ${
+          metricEntries.length > 0 ? "pb-24 sm:pb-28" : "pb-14 sm:pb-16"
+        }`}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,41,77,0.75),rgba(8,11,46,1)_70%)]"
+        />
+        <div className="shell relative">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
+              {publishedYear ? `Completed ${publishedYear}` : "Completed"}
+            </span>
+            {(industry || category) && (
+              <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
+                {industry || category}
+              </span>
             )}
           </div>
+
+          <h1 className="mt-4 max-w-3xl font-heading text-3xl font-bold leading-[1.12] tracking-tight !text-white sm:text-4xl lg:text-[44px]">
+            {title}
+          </h1>
+
+          {summary && (
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+              {summary}
+            </p>
+          )}
         </div>
       </section>
 
-      {/* SECTION 2: Execution Approach & Supporting Project Gallery */}
-      <section className="rounded-2xl bg-white p-7 shadow-card sm:p-10 lg:p-14">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-6">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C24018]">
-                Delivery Execution
-              </p>
-              <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-                Execution Approach &amp; Completion
-              </h2>
-            </div>
+      {/* OVERLAPPING VERIFIED METRICS CARD */}
+      {metricEntries.length > 0 && (
+        <div className="shell relative z-10 -mt-12 sm:-mt-14">
+          <dl
+            className={`grid divide-y divide-line overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-elevated sm:divide-x sm:divide-y-0 ${
+              metricEntries.length === 1
+                ? "grid-cols-1"
+                : metricEntries.length === 2
+                  ? "sm:grid-cols-2"
+                  : "sm:grid-cols-3"
+            }`}
+          >
+            {metricEntries.slice(0, 3).map(([label, value], idx) => (
+              <div key={`${label}-${idx}`} className="px-7 py-6 sm:px-8 sm:py-7">
+                <dd className="font-heading text-3xl font-bold tracking-tight text-[#D8561A] sm:text-4xl">
+                  {value}
+                </dd>
+                <dt className="mt-1.5 text-xs font-medium text-muted sm:text-sm">
+                  {label}
+                </dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
 
-            {cs && (
-              <>
-                <div>
-                  <h3 className="font-heading text-base font-bold text-navy">
-                    Execution Approach
-                  </h3>
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
-                    {cs.solution}
+      {/* MAIN CONTENT + SIDEBAR */}
+      <div className="shell py-12 sm:py-16">
+        <div className="grid items-start gap-10 lg:grid-cols-12">
+          {/* LEFT MAIN EDITORIAL COLUMN */}
+          <div className="space-y-10 lg:col-span-8">
+            {/* CHALLENGE */}
+            {cs?.challenge && (
+              <section className="flex flex-col gap-3 sm:flex-row sm:gap-8">
+                <h2 className="shrink-0 font-heading text-sm font-bold text-[#C24018] sm:w-36">
+                  Challenge
+                </h2>
+                <div className="flex-1">
+                  <p className="whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
+                    {cs.challenge}
                   </p>
                 </div>
+              </section>
+            )}
 
-                <div className="border-t border-line pt-5">
-                  <h3 className="font-heading text-base font-bold text-navy">
-                    Completion Summary
-                  </h3>
-                  <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
+            {/* WHAT WE DELIVERED */}
+            {parsedSolution.overviewNarrative && (
+              <section className="flex flex-col gap-3 sm:flex-row sm:gap-8">
+                <h2 className="shrink-0 font-heading text-sm font-bold text-[#C24018] sm:w-36">
+                  What we delivered
+                </h2>
+                <div className="flex-1 space-y-5">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-navy/10 bg-[#080B2E]">
+                    <SafeMediaImage
+                      src={visuals.featured}
+                      alt={title}
+                      sizes="(max-width: 1024px) 100vw, 620px"
+                    />
+                  </div>
+
+                  <p className="whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
+                    {parsedSolution.overviewNarrative}
+                  </p>
+
+                  {parsedSolution.keyFeatures.length > 0 && (
+                    <ul
+                      className="grid gap-2.5 sm:grid-cols-2"
+                      aria-label="Implementation details"
+                    >
+                      {parsedSolution.keyFeatures.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-2 rounded-lg border border-navy/10 bg-white px-3.5 py-2.5 text-xs font-medium text-navy sm:text-sm"
+                        >
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
+                            aria-hidden="true"
+                          />
+                          <span className="capitalize">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* RESULT */}
+            {cs?.outcome && (
+              <section className="flex flex-col gap-3 sm:flex-row sm:gap-8">
+                <h2 className="shrink-0 font-heading text-sm font-bold text-[#C24018] sm:w-36">
+                  Result
+                </h2>
+                <div className="flex-1">
+                  <p className="whitespace-pre-line text-sm leading-relaxed text-navy2/90 sm:text-base">
                     {cs.outcome}
                   </p>
                 </div>
-              </>
+              </section>
+            )}
+
+            {/* CLIENT TESTIMONIAL (ONLY IF APPROVED / PRESENT) */}
+            {cs?.testimonial_quote && (
+              <blockquote className="rounded-2xl bg-[#080B2E] p-7 text-white shadow-card sm:p-9">
+                <p className="font-heading text-lg font-medium leading-relaxed text-white sm:text-xl">
+                  &ldquo;{cs.testimonial_quote}&rdquo;
+                </p>
+                {(safeAuthor || cs.testimonial_role) && (
+                  <footer className="mt-4 text-xs font-medium text-white/65">
+                    {[safeAuthor, cs.testimonial_role].filter(Boolean).join(", ")}
+                  </footer>
+                )}
+              </blockquote>
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
-            {visuals.gallery.slice(1, 3).map((imgSrc, idx) => (
-              <div
-                key={`${imgSrc}-${idx}`}
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-navy/10 bg-[#EAECF2]"
-              >
-                <SafeMediaImage
-                  src={imgSrc}
-                  alt={`${title} supporting view ${idx + 1}`}
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                />
+          {/* RIGHT SIDEBAR */}
+          <aside className="lg:col-span-4">
+            <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-card lg:sticky lg:top-24">
+              {sidebarFacts.length > 0 && (
+                <dl className="divide-y divide-line text-sm">
+                  {sidebarFacts.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="flex items-center justify-between gap-4 py-3 first:pt-0"
+                    >
+                      <dt className="text-muted">{fact.label}</dt>
+                      <dd className="text-right font-semibold text-navy">
+                        {fact.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              {parsedSolution.technologies.length > 0 && (
+                <div
+                  className={
+                    sidebarFacts.length > 0
+                      ? "mt-5 border-t border-line pt-5"
+                      : ""
+                  }
+                >
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+                    Technologies used
+                  </p>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {parsedSolution.technologies.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-md border border-navy/12 bg-[#FAFBFD] px-2.5 py-1 text-xs font-medium text-navy2"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="mt-6">
+                <Link
+                  href="/contact?enquiry=Project+Enquiry"
+                  className="inline-flex w-full items-center justify-center rounded-lg bg-[#F37336] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D8561A]"
+                >
+                  Discuss a similar project
+                </Link>
               </div>
-            ))}
-          </div>
+            </div>
+          </aside>
         </div>
-      </section>
-    </ProjectDetailEditorialShell>
+
+        {/* PREVIOUS / NEXT PROJECT NAVIGATION */}
+        <div className="mt-14">
+          <ProjectPrevNextNav
+            previous={
+              prevItem
+                ? {
+                    title: prevItem.title,
+                    href: `/projects/completed/${encodeURIComponent(prevItem.slug)}`,
+                  }
+                : null
+            }
+            next={
+              nextItem
+                ? {
+                    title: nextItem.title,
+                    href: `/projects/completed/${encodeURIComponent(nextItem.slug)}`,
+                  }
+                : null
+            }
+          />
+        </div>
+      </div>
+
+      {/* BOTTOM CTA */}
+      <ProjectDetailBottomCta
+        heading="Need something similar?"
+        description="Tell us your requirements and we'll scope timelines and team fit."
+      />
+    </div>
   );
 }

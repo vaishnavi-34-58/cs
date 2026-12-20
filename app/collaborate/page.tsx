@@ -22,6 +22,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [DEFAULT_OG_IMAGE],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Collaboration | Coral Swift",
+    description:
+      "Structured collaboration tracks connecting international client initiatives with capable delivery teams.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 const PATHWAY_IMAGES: Record<string, { src: string; alt: string }> = {

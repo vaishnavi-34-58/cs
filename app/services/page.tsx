@@ -17,11 +17,18 @@ export const metadata: Metadata = {
   description:
     "Explore Coral Swift's IT solutions, Non-IT business operations, and delivery management services provided through qualified collaboration teams.",
   openGraph: {
-    title: "IT & Non-IT Solutions | Coral Swift",
+    title: "Solutions | Coral Swift",
     description:
       "6 IT engineering fields, 7 business operations workflows, and clear delivery management.",
     type: "website",
     images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Solutions | Coral Swift",
+    description:
+      "6 IT engineering fields, 7 business operations workflows, and clear delivery management.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

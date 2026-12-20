@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { CompletedProjectsExplorer } from "@/components/projects/CompletedProjectsExplorer";
 import { fetchBackendGet, type PublicContentItem } from "@/lib/api";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
@@ -43,28 +42,6 @@ export default async function CompletedProjectsPage() {
     <div className="min-h-[70vh] bg-[#EEF1F5]">
       <section className="pt-8 pb-6 sm:pt-12 sm:pb-8">
         <div className="shell">
-          <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-navy2/65">
-              <li className="flex items-center gap-1.5">
-                <Link href="/" className="transition-colors hover:text-navy">
-                  Home
-                </Link>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-                <Link href="/projects" className="transition-colors hover:text-navy">
-                  Projects
-                </Link>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <ChevronRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
-                <span aria-current="page" className="font-semibold text-navy">
-                  Completed Projects
-                </span>
-              </li>
-            </ol>
-          </nav>
-
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h1 className="font-heading text-4xl font-bold tracking-tight text-navy sm:text-5xl lg:text-[54px] lg:leading-[1.06]">

@@ -10,14 +10,12 @@ const SANS =
 
 const CARDS_DATA = [
   {
-    num: "01",
     slug: "data-entry-and-document-processing",
     title: "Data Entry and Document Processing",
     shortSummary:
       "High-volume data digitization, XML conversion, document indexing, metadata tagging, and multi-pass verification workflows.",
   },
   {
-    num: "02",
     slug: "back-office-support",
     title: "Back-office Support",
     shortSummary:
@@ -70,16 +68,11 @@ export function DocumentProcessingTwoColumnCards({
                 className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 rounded-full bg-gradient-to-tl from-purple-200/30 via-cyan-200/20 to-transparent blur-2xl"
               />
 
-              {/* Top-Left Content: Number, Service Title, Description & Action */}
+              {/* Top-Left Content: Service Title, Description & Action */}
               <div className="relative z-10 max-w-[56%] sm:max-w-[54%] md:max-w-[52%] lg:max-w-[56%]">
-                <div className="flex items-baseline gap-2 sm:gap-2.5">
-                  <span className="text-xl sm:text-2xl font-bold text-slate-900 shrink-0">
-                    {card.num}
-                  </span>
-                  <h4 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 leading-snug group-hover:text-orange transition-colors">
-                    {card.title}
-                  </h4>
-                </div>
+                <h4 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 leading-snug group-hover:text-orange transition-colors">
+                  {card.title}
+                </h4>
 
                 <p className="mt-3 text-xs sm:text-[13.5px] lg:text-[14px] leading-relaxed text-slate-600 line-clamp-3 sm:line-clamp-4">
                   {card.shortSummary}

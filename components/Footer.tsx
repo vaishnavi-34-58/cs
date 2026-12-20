@@ -107,7 +107,12 @@ export default function Footer({
 }: {
   siteContact?: ApiResult<SiteContactData>;
 } = {}) {
-  const contactEntries = resolveDisplayContactEntries(siteContact);
+  const contactEntries = resolveDisplayContactEntries(siteContact).filter(
+    ([key]) => {
+      const lower = key.toLowerCase();
+      return !lower.includes("domain") && !lower.includes("website");
+    }
+  );
 
   const solutionsLeft = SOLUTIONS_LINKS.slice(0, 4);
   const solutionsRight = SOLUTIONS_LINKS.slice(4);
@@ -136,7 +141,7 @@ export default function Footer({
         {/* Balanced four-column enterprise layout aligned along a shared heading baseline */}
         <div className="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-12 md:gap-y-10 lg:flex lg:items-start lg:justify-between lg:gap-12">
           {/* Column 1: Contact */}
-          <div className="lg:shrink-0">
+          <div className="max-w-[260px] lg:shrink-0">
             <h2 className={FOOTER_HEADING_CLASS}>Contact</h2>
             <ul className="mt-4 space-y-2">
               <li>
@@ -187,7 +192,9 @@ export default function Footer({
                               {trimmed}
                             </a>
                           ) : (
-                            <span>{trimmed}</span>
+                            <span className="block max-w-[220px] leading-relaxed">
+                              {trimmed}
+                            </span>
                           )}
                         </dd>
                       </div>

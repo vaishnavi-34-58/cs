@@ -231,7 +231,18 @@ export async function fetchBackendGet<T>(
       init.next = { revalidate: options?.revalidate ?? 60 };
     }
 
-    const res = await fetch(url, init);
+    let res = await fetch(url, init);
+    for (let attempt = 0; attempt < 2 && res.status === 429; attempt += 1) {
+      const retryAfterRaw = res.headers.get("retry-after");
+      const retryAfterSec = retryAfterRaw ? Number(retryAfterRaw) : NaN;
+      const delayMs =
+        Number.isFinite(retryAfterSec) && retryAfterSec > 0
+          ? Math.min(2000, retryAfterSec * 1000)
+          : 400 * (attempt + 1);
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      if (controller?.signal.aborted) break;
+      res = await fetch(url, init);
+    }
     if (timeoutId) clearTimeout(timeoutId);
     const contentType = res.headers.get("content-type") ?? "";
     const parsed = contentType.includes("application/json")

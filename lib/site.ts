@@ -21,9 +21,9 @@ function resolveSiteUrl(): string {
 export const SITE_URL = resolveSiteUrl();
 
 export const DEFAULT_OG_IMAGE = {
-  url: "/logo.png",
-  width: 749,
-  height: 556,
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
   alt: "Coral Swift Technologies",
 } as const;
 
