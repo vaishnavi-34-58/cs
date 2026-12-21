@@ -292,7 +292,9 @@ describe("Project detail pages", () => {
       })
     ).toBeInTheDocument();
     expect(screen.getByText("Featured · Healthcare")).toBeInTheDocument();
-    expect(screen.getByText("Regional Billing Corp")).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Regional Billing Corp").length
+    ).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("98%")).toBeInTheDocument();
     expect(screen.getByText("ERP finance close, redesigned")).toBeInTheDocument();
   });

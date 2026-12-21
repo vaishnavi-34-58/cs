@@ -251,6 +251,7 @@ export default async function CompletedProjectDetailPage({
                       src={visuals.featured}
                       alt={title}
                       sizes="(max-width: 1024px) 100vw, 620px"
+                      className="object-contain"
                     />
                   </div>
 

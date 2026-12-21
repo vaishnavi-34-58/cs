@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import {
   DynamicSectionHeader,
   SafeMediaImage,
@@ -169,44 +169,204 @@ export default async function CaseStudyDetailPage({
     publishedDate ? { label: "Published", value: publishedDate } : null,
   ].filter((item): item is { label: string; value: string } => item !== null);
 
+  const scopePills =
+    parsedSolution.technologies.length > 0
+      ? parsedSolution.technologies.slice(0, 4)
+      : cs.tags.slice(0, 4);
+
   return (
     <div className="bg-white text-navy">
-      {/* LARGE VISUAL HERO BANNER */}
-      <div className="relative h-56 w-full overflow-hidden bg-[#080B2E] sm:h-72 lg:h-80">
-        <SafeMediaImage
-          src={visuals.featured}
-          alt={cs.title}
-          sizes="100vw"
-          className="object-cover"
+      {/* DARK NAVY 2-COLUMN HERO */}
+      <section className="relative overflow-hidden bg-[#080B2E] pb-20 pt-10 text-white sm:pb-24 sm:pt-14">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
         />
-      </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(62,53,138,0.45),rgba(8,11,46,0.96)_65%)]"
+        />
 
-      {/* DARK NAVY HEADER */}
-      <section className="border-t border-white/10 bg-[#080B2E] py-10 text-white sm:py-14">
-        <div className="shell">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
-              {badgeText}
-            </span>
+        <div className="shell relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* LEFT COLUMN */}
+          <div className="lg:col-span-6">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/90">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[#2DD4BF]"
+                  aria-hidden="true"
+                />
+                <span>{badgeText}</span>
+              </span>
+            </div>
+
+            <h1 className="mt-4 max-w-xl font-heading text-3xl font-bold leading-[1.08] tracking-tight !text-white sm:text-4xl lg:text-[48px]">
+              {cs.title}
+            </h1>
+
+            {(cs.subtitle || cs.summary) && (
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+                {cs.subtitle || cs.summary}
+              </p>
+            )}
+
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="/contact?enquiry=Project+Enquiry"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#F37336] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#D8561A] sm:text-sm"
+              >
+                <span>Discuss a similar project</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/case-studies"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/[0.09] sm:text-sm"
+              >
+                All case studies
+              </Link>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-white/65">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#F37336] to-[#D21D61] text-[10px] font-bold text-white"
+              >
+                CS
+              </span>
+              <span>Coral Swift delivery team</span>
+              {publishedDate && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>Published {publishedDate}</span>
+                </>
+              )}
+              <span aria-hidden="true">·</span>
+              <span>{readingMins} min read</span>
+            </div>
           </div>
 
-          <h1 className="mt-4 max-w-3xl font-heading text-3xl font-bold leading-[1.12] tracking-tight !text-white sm:text-4xl lg:text-[44px]">
-            {cs.title}
-          </h1>
+          {/* RIGHT COLUMN: FRAMED BROWSER VISUAL */}
+          <div className="relative lg:col-span-6">
+            {scopePills[0] && (
+              <div className="absolute -left-2 -top-3 z-20 hidden items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-navy shadow-lg sm:inline-flex">
+                <span
+                  className="h-2 w-2 rounded-full bg-[#2DD4BF]"
+                  aria-hidden="true"
+                />
+                <span>{scopePills[0]}</span>
+              </div>
+            )}
 
-          {(cs.subtitle || cs.summary) && (
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-              {cs.subtitle || cs.summary}
-            </p>
-          )}
+            {scopePills[1] && (
+              <div className="absolute -top-3 right-4 z-20 hidden items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-navy shadow-lg sm:inline-flex">
+                <span
+                  className="h-2 w-2 rounded-full bg-[#818CF8]"
+                  aria-hidden="true"
+                />
+                <span>{scopePills[1]}</span>
+              </div>
+            )}
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/65">
-            <span>Coral Swift delivery team</span>
-            {publishedDate && <span>Published {publishedDate}</span>}
-            <span>{readingMins} min read</span>
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0D1338] shadow-[0_28px_70px_-20px_rgba(0,0,0,0.65)]">
+              <div className="flex items-center justify-between border-b border-white/10 bg-[#111842] px-4 py-2.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#F37336]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#2DD4BF]" />
+                </div>
+                <span className="rounded-md bg-white/[0.06] px-3 py-0.5 text-[11px] font-medium text-white/60">
+                  {cs.slug}
+                </span>
+                <span className="w-8" aria-hidden="true" />
+              </div>
+
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#080B2E]">
+                <SafeMediaImage
+                  src={visuals.featured}
+                  alt={cs.title}
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                  className="object-contain"
+                />
+              </div>
+            </div>
+
+            {publishedDate && (
+              <div className="mt-3 inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#0B0F38]/95 px-4 py-2.5 shadow-xl backdrop-blur-md sm:absolute sm:-bottom-5 sm:left-4 sm:mt-0">
+                <span
+                  className="h-2 w-2 rounded-full bg-[#2DD4BF]"
+                  aria-hidden="true"
+                />
+                <div className="text-xs">
+                  <p className="font-semibold text-white">
+                    {(cs.category ?? "").toLowerCase().includes("completed")
+                      ? "Completed"
+                      : "Published"}
+                  </p>
+                  <p className="text-[11px] text-white/65">{publishedDate}</p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
+
+      {/* OVERLAPPING WHITE SUMMARY STRIP */}
+      <div className="shell relative z-10 -mt-10 sm:-mt-12">
+        <dl className="grid grid-cols-1 divide-y divide-line overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-elevated sm:grid-cols-2 sm:divide-x lg:grid-cols-4 lg:divide-y-0">
+          <div className="px-6 py-5">
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+              Industry
+            </dt>
+            <dd className="mt-1.5 font-heading text-sm font-bold text-navy sm:text-base">
+              {cs.industry || "Enterprise Delivery"}
+            </dd>
+          </div>
+          <div className="px-6 py-5">
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+              Project type
+            </dt>
+            <dd className="mt-1.5 font-heading text-sm font-bold text-navy sm:text-base">
+              {cs.category || "Case Study"}
+            </dd>
+          </div>
+          <div className="px-6 py-5">
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+              Published
+            </dt>
+            <dd className="mt-1.5 font-heading text-sm font-bold text-navy sm:text-base">
+              {publishedDate || "Verified"}
+            </dd>
+          </div>
+          <div className="px-6 py-5">
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
+              Scope
+            </dt>
+            <dd className="mt-1.5">
+              {scopePills.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {scopePills.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-line bg-[#FAFBFD] px-2.5 py-0.5 text-[11px] font-medium text-navy2"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <span className="font-heading text-sm font-bold text-navy sm:text-base">
+                  {clientDisplay ?? "Confidential Client"}
+                </span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </div>
 
       {/* MAIN 3-COLUMN CONTENT AREA */}
       <div className="bg-white py-12 sm:py-16">
@@ -454,7 +614,7 @@ export default async function CaseStudyDetailPage({
                           src={itemVisuals.featured}
                           alt={item.title}
                           sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
+                          className="object-contain transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
                         />
                       </div>
                       <div className="p-5">

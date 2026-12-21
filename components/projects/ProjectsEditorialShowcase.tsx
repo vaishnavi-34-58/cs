@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import type { PublicContentItem } from "@/lib/api";
 import { resolveProjectVisualSet } from "@/lib/project-media";
@@ -194,17 +194,18 @@ export function ProjectsEditorialShowcase({
     return map;
   }, [caseStudies]);
 
-  const featuredCaseStudy = useMemo(
-    () => caseStudies.find((cs) => cs.is_featured) ?? caseStudies[0] ?? null,
-    [caseStudies]
-  );
+  const [caseStudyPage, setCaseStudyPage] = useState<number>(1);
+  const CASE_STUDIES_PER_PAGE = 3;
 
-  const secondaryCaseStudies = useMemo(() => {
-    if (!featuredCaseStudy) return [];
-    return caseStudies
-      .filter((cs) => cs.id !== featuredCaseStudy.id)
-      .slice(0, 2);
-  }, [caseStudies, featuredCaseStudy]);
+  const totalCaseStudyPages = Math.max(
+    1,
+    Math.ceil(caseStudies.length / CASE_STUDIES_PER_PAGE)
+  );
+  const safeCaseStudyPage = Math.min(caseStudyPage, totalCaseStudyPages);
+  const paginatedCaseStudies = useMemo(() => {
+    const start = (safeCaseStudyPage - 1) * CASE_STUDIES_PER_PAGE;
+    return caseStudies.slice(start, start + CASE_STUDIES_PER_PAGE);
+  }, [caseStudies, safeCaseStudyPage]);
 
   return (
     <div className="bg-[#EEF1F5] text-navy">
@@ -668,33 +669,37 @@ export function ProjectsEditorialShowcase({
           )}
         </section>
 
-        {/* 3. CASE STUDIES (Bento Grid: Featured Dark Card + 2 Clean Right Cards) */}
+        {/* 3. CASE STUDIES (3-Column Grid with Category Pills & Pagination) */}
         <section
           id="case-studies"
           aria-labelledby="case-studies-heading"
           className="scroll-mt-24"
         >
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2
                 id="case-studies-heading"
-                className="font-heading text-2xl font-bold tracking-tight text-navy"
+                className="font-heading text-2xl font-bold tracking-tight text-navy sm:text-3xl"
               >
                 Case studies
               </h2>
               <p className="mt-1 text-xs text-muted sm:text-sm">
-                The outcomes behind our delivery work.
+                Real builds, with what we delivered and how.
               </p>
             </div>
             <Link
               href="/case-studies"
-              className="text-xs font-semibold text-[#C24018] transition-colors hover:text-navy"
+              className="inline-flex w-fit items-center gap-2.5 rounded-full border border-navy/15 bg-white px-4 py-2 text-xs font-semibold text-navy shadow-xs transition-colors hover:border-navy/35"
             >
-              All case studies
+              <span>View all case studies</span>
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-navy px-1.5 text-[11px] font-bold text-white tabular-nums">
+                {caseStudiesCount}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
-          {!featuredCaseStudy ? (
+          {caseStudies.length === 0 ? (
             <div className="mt-6">
               <SiteEmptyState
                 title="No published case studies yet"
@@ -704,70 +709,43 @@ export function ProjectsEditorialShowcase({
               />
             </div>
           ) : (
-            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              {/* Featured Left Dark Card */}
-              <article className="flex flex-col overflow-hidden rounded-2xl bg-[#080B2E] text-white shadow-elevated lg:col-span-7">
-                <Link
-                  href={`/case-studies/${encodeURIComponent(featuredCaseStudy.slug)}`}
-                  className="group relative block h-48 w-full overflow-hidden sm:h-56"
-                >
-                  <SafeMediaImage
-                    src={
-                      resolveProjectVisualSet({
-                        slug: featuredCaseStudy.slug,
-                        title: featuredCaseStudy.title,
-                        category: featuredCaseStudy.category,
-                        industry: featuredCaseStudy.industry,
-                        primaryImageUrl: featuredCaseStudy.cover_image_url,
-                      }).featured
-                    }
-                    alt={featuredCaseStudy.title}
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
-                  />
-                </Link>
+            <>
+              {/* 3-Column Case Study Cards */}
+              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {paginatedCaseStudies.map((cs) => {
+                  const visuals = resolveProjectVisualSet({
+                    slug: cs.slug,
+                    title: cs.title,
+                    category: cs.category,
+                    industry: cs.industry,
+                    primaryImageUrl: cs.cover_image_url,
+                  });
+                  const shortDescription = cs.summary || cs.outcome;
+                  const eyebrow = (cs.industry || cs.category || "Case study").toUpperCase();
 
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-                  <div>
-                    <h3 className="font-heading text-xl font-bold leading-snug !text-white sm:text-2xl">
-                      <Link
-                        href={`/case-studies/${encodeURIComponent(featuredCaseStudy.slug)}`}
-                        className="transition-colors hover:text-[#F37336]"
-                      >
-                        {featuredCaseStudy.title}
-                      </Link>
-                    </h3>
-
-                    {(featuredCaseStudy.summary || featuredCaseStudy.outcome) && (
-                      <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-white/75 sm:text-sm">
-                        {featuredCaseStudy.summary || featuredCaseStudy.outcome}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-6">
-                    <Link
-                      href={`/case-studies/${encodeURIComponent(featuredCaseStudy.slug)}`}
-                      className="inline-flex items-center justify-center rounded-lg bg-[#F37336] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#D8561A]"
+                  return (
+                    <article
+                      key={cs.id}
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-card transition-all hover:border-navy/25 hover:shadow-elevated"
                     >
-                      Read case study
-                    </Link>
-                  </div>
-                </div>
-              </article>
-
-              {/* Right Column: Up to 2 Clean White Cards */}
-              {secondaryCaseStudies.length > 0 && (
-                <div className="flex flex-col gap-6 lg:col-span-5">
-                  {secondaryCaseStudies.map((cs) => {
-                    const shortDescription = cs.summary || cs.outcome;
-                    return (
-                      <article
-                        key={cs.id}
-                        className="flex flex-1 flex-col justify-between rounded-2xl border border-navy/10 bg-white p-6 shadow-card transition-all hover:border-navy/25 hover:shadow-elevated"
+                      <Link
+                        href={`/case-studies/${encodeURIComponent(cs.slug)}`}
+                        className="relative block aspect-[16/10] w-full overflow-hidden border-b border-line bg-[#080B2E]"
                       >
+                        <SafeMediaImage
+                          src={visuals.featured}
+                          alt={cs.title}
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.02]"
+                        />
+                      </Link>
+
+                      <div className="flex flex-1 flex-col justify-between p-6">
                         <div>
-                          <h3 className="font-heading text-lg font-bold text-navy">
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C24018]">
+                            {eyebrow}
+                          </p>
+                          <h3 className="mt-1.5 font-heading text-lg font-bold text-navy">
                             <Link
                               href={`/case-studies/${encodeURIComponent(cs.slug)}`}
                               className="transition-colors hover:text-[#D8561A]"
@@ -775,28 +753,94 @@ export function ProjectsEditorialShowcase({
                               {cs.title}
                             </Link>
                           </h3>
-
                           {shortDescription && (
-                            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted sm:text-sm">
+                            <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted sm:text-sm">
                               {shortDescription}
                             </p>
                           )}
+
+                          {cs.tags.length > 0 && (
+                            <ul className="mt-4 flex flex-wrap gap-1.5">
+                              {cs.tags.slice(0, 3).map((tag) => (
+                                <li
+                                  key={tag}
+                                  className="rounded-full border border-line bg-[#FAFBFD] px-2.5 py-0.5 text-[11px] font-medium text-muted"
+                                >
+                                  {tag}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
 
-                        <div className="mt-5">
+                        <div className="mt-5 border-t border-line pt-4">
                           <Link
                             href={`/case-studies/${encodeURIComponent(cs.slug)}`}
-                            className="inline-flex items-center text-xs font-semibold text-[#C24018] transition-colors hover:text-navy"
+                            className="flex items-center justify-between text-xs font-semibold text-[#C24018] transition-colors hover:text-navy"
                           >
-                            Read case study
+                            <span>Read case study</span>
+                            <ArrowRight
+                              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
                           </Link>
                         </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Pagination Footer */}
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-xs text-muted sm:text-sm">
+                  Showing {paginatedCaseStudies.length} of {caseStudies.length}{" "}
+                  case studies
+                </p>
+
+                {totalCaseStudyPages > 1 && (
+                  <nav
+                    aria-label="Case studies pagination"
+                    className="flex items-center gap-1.5"
+                  >
+                    {Array.from(
+                      { length: totalCaseStudyPages },
+                      (_, idx) => idx + 1
+                    ).map((pageNum) => {
+                      const active = pageNum === safeCaseStudyPage;
+                      return (
+                        <button
+                          key={pageNum}
+                          type="button"
+                          onClick={() => setCaseStudyPage(pageNum)}
+                          aria-current={active ? "page" : undefined}
+                          className={`inline-flex h-9 w-9 items-center justify-center rounded-lg text-xs font-semibold transition-colors ${
+                            active
+                              ? "bg-navy text-white shadow-xs"
+                              : "border border-navy/15 bg-white text-navy hover:border-navy/35"
+                          }`}
+                        >
+                          {pageNum}
+                        </button>
+                      );
+                    })}
+                    <button
+                      type="button"
+                      disabled={safeCaseStudyPage >= totalCaseStudyPages}
+                      onClick={() =>
+                        setCaseStudyPage((p) =>
+                          Math.min(totalCaseStudyPages, p + 1)
+                        )
+                      }
+                      aria-label="Next case studies page"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-navy/15 bg-white text-navy transition-colors hover:border-navy/35 disabled:cursor-not-allowed disabled:opacity-45"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </nav>
+                )}
+              </div>
+            </>
           )}
         </section>
       </div>
