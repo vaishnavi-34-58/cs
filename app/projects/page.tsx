@@ -32,10 +32,10 @@ export default async function ProjectsPage({
   searchParams?: { tab?: string };
 }) {
   const [availRes, csRes, cmsCompRes] = await Promise.all([
-    getAvailableProjects({ page: 1, page_size: 20 }, { revalidate: 60 }),
-    getCaseStudies({ page: 1, page_size: 20 }, { revalidate: 60 }),
+    getAvailableProjects({ page: 1, page_size: 100 }, { revalidate: 60 }),
+    getCaseStudies({ page: 1, page_size: 100 }, { revalidate: 60 }),
     fetchBackendGet<PublicContentItem[]>(
-      "/api/v1/content?category=Completed%20Projects&page=1&page_size=20",
+      "/api/v1/content?category=Completed%20Projects&page=1&page_size=100",
       { revalidate: 60 }
     ),
   ]);
@@ -47,11 +47,27 @@ export default async function ProjectsPage({
   const cmsCompleted =
     cmsCompRes.ok && Array.isArray(cmsCompRes.data) ? cmsCompRes.data : [];
 
+  const availableTotal =
+    availRes.ok && typeof availRes.meta?.total === "number"
+      ? availRes.meta.total
+      : undefined;
+  const caseStudiesTotal =
+    csRes.ok && typeof csRes.meta?.total === "number"
+      ? csRes.meta.total
+      : undefined;
+  const cmsCompletedTotal =
+    cmsCompRes.ok && typeof cmsCompRes.meta?.total === "number"
+      ? cmsCompRes.meta.total
+      : undefined;
+
   return (
     <ProjectsEditorialShowcase
       availableProjects={availableProjects}
       caseStudies={caseStudies}
       cmsCompleted={cmsCompleted}
+      availableTotal={availableTotal}
+      caseStudiesTotal={caseStudiesTotal}
+      cmsCompletedTotal={cmsCompletedTotal}
       availableError={!availRes.ok ? availRes.message : null}
       caseStudiesError={!csRes.ok ? csRes.message : null}
       initialTab={searchParams?.tab}
